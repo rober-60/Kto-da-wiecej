@@ -1,4 +1,5 @@
 import express from 'express';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Server } from 'socket.io';
@@ -9,7 +10,17 @@ const PORT = Number(process.env.PORT ?? 3000);
 const CODE_LETTERS = 'ABCDEFGHJKLMNPRSTUWXYZ'; // bez I, O, Q, V – łatwe do pomylenia
 
 const app = express();
-app.use(express.static(fileURLToPath(new URL('../public/', import.meta.url))));
+// Na hostingu (np. Render) serwer stoi za proxy: dzięki temu req.protocol to https.
+app.set('trust proxy', true);
+
+// Strona główna z pełnym adresem w znacznikach podglądu linku (og:image musi być
+// bezwzględnym adresem, a domena zależy od tego, gdzie gra jest wdrożona).
+const PUBLIC_DIR = fileURLToPath(new URL('../public/', import.meta.url));
+const INDEX_HTML = readFileSync(`${PUBLIC_DIR}index.html`, 'utf8');
+app.get(['/', '/index.html'], (req, res) => {
+  res.type('html').send(INDEX_HTML.replaceAll('%ORIGIN%', `${req.protocol}://${req.get('host')}`));
+});
+app.use(express.static(PUBLIC_DIR, { index: false }));
 app.get('/health', (_req, res) => {
   res.json({ ok: true, rooms: rooms.size, topics: TOPICS.length });
 });

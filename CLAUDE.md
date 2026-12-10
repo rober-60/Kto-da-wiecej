@@ -33,7 +33,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - **Voting:** it covers the `pending` answers. It is skipped when it cannot change the outcome. With no pending answers it becomes a short "review" window, so the final answers can still be challenged. A tie in the vote counts in the answerer's favour.
   - **Tie at game end:** one tiebreak round with only the tied players (`round.tiebreak`).
   - **What clients get:** `publicState()` is the only thing sent to them. It deliberately leaves out the topic's answer list (anti-cheating), apart from the "missed" sample shown after a round.
-- **`server/index.ts`** sets up Express (static `public/`) and Socket.IO. Socket events:
+- **`server/index.ts`** sets up Express (static `public/`) and Socket.IO. It serves `/` itself: it replaces `%ORIGIN%` in `index.html` with the request's origin, so the link-preview tags (`og:image` → `public/og.png`) get an absolute URL on any domain (`trust proxy` makes it `https` behind Render). `/health` is the hosting health check. Deployment to Render is described in README. Socket events:
   - `create` and `join` (with an ack) put a player in a room.
   - `act` carries every in-game action.
   - `leave` removes the player from the room.
