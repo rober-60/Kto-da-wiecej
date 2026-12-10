@@ -128,14 +128,10 @@
       }
       if (s.phase === 'result' && r?.result) play(r.result.success ? 'win' : 'lose');
       if (s.phase === 'gameover') {
-        // Zgrane z animacją podium: 1. miejsce w 1,2 s, stuknięcia młotka w 2,4 i 2,95 s.
+        // Fanfara razem z wyskoczeniem 1. miejsca (1,2 s).
         fxTimers.forEach(clearTimeout);
         fxTimers.length = 0;
-        fxTimers.push(
-          setTimeout(() => play('fanfare'), 1200),
-          setTimeout(() => play('gavel'), 2420),
-          setTimeout(() => play('gavel', true), 2950),
-        );
+        fxTimers.push(setTimeout(() => play('fanfare'), 1200));
         if (s.winners.includes(me)) fxTimers.push(setTimeout(() => vibrate([100, 60, 100, 60, 250]), 1200));
       }
     }
@@ -396,10 +392,6 @@
         <path d="M5 36 L8 10 L20 22 L30 4 L40 22 L52 10 L55 36 Z" fill="#ffe81a"/>
         <circle cx="8" cy="8" r="3.5" fill="#fff"/><circle cx="30" cy="3" r="3.5" fill="#fff"/><circle cx="52" cy="8" r="3.5" fill="#fff"/>
       </g></svg>`;
-  // Funkcja, bo gavelShapes jest zdefiniowane niżej w pliku.
-  const goGavel = () => `<svg class="go-gavel" viewBox="-48 -40 172 80" aria-hidden="true">
-      <g transform="translate(4 5)" stroke="#141414" stroke-width="4" stroke-linejoin="round">${gavelShapes('#141414')}</g>
-      <g stroke="#141414" stroke-width="4" stroke-linejoin="round">${gavelShapes('#ffe81a')}</g></svg>`;
 
   // Kolejność wyskakiwania: 3. miejsce, potem 2., na końcu 1. (sekundy).
   const POP = [1.2, 0.7, 0.2];
@@ -420,7 +412,6 @@
           <div class="slot-nick">${esc(p.nick)}${p.id === me ? ' <span class="tag">ty</span>' : ''}</div>
           <div class="slot-score">${p.score} pkt</div>
           <div class="block"><span class="outlined">${pl}</span></div>
-          ${pos === 0 ? goGavel() : ''}
         </div>`;
       })
       .join('');

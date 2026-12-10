@@ -457,26 +457,6 @@ details li { margin-bottom: 4px; }
 .podium + * { margin-top: 0; }
 .podium { border-bottom: 3px solid var(--ink); }
 
-/* Młotek stuka dwa razy w zwycięzcę (uderzenia w ok. 2,42 s i 2,95 s). */
-.go-gavel {
-  position: absolute;
-  width: 96px;
-  right: -62px;
-  top: -14px;
-  overflow: visible;
-  transform-origin: 92% 50%;
-  animation: go-gavel 1.5s ease-in-out 1.75s both;
-  z-index: 2;
-}
-@keyframes go-gavel {
-  0% { opacity: 0; transform: rotate(40deg); }
-  20% { opacity: 1; transform: rotate(32deg); }
-  45% { transform: rotate(-10deg); animation-timing-function: ease-out; }
-  60% { transform: rotate(20deg); animation-timing-function: ease-in; }
-  80% { transform: rotate(-10deg); animation-timing-function: ease-out; }
-  100% { opacity: 1; transform: rotate(18deg); }
-}
-
 .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 .confetti i {
   position: absolute;
@@ -502,9 +482,8 @@ details li { margin-bottom: 4px; }
 .fact-value { font-weight: 800; font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .go-title, .slot, .champ, .crown, .go-gavel { animation: none; }
+  .go-title, .slot, .champ, .crown { animation: none; }
   .crown { transform: rotate(-8deg); }
-  .go-gavel { transform: rotate(18deg); }
   .confetti { display: none; }
 }
 

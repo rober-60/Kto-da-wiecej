@@ -63,7 +63,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - On big screens `#app` is enlarged with CSS `zoom` (`--zoom`: 1.15 at ≥1100×820, 1.3 at ≥1500×980).
   - During your bidding turn, Space, ↑ or Enter bids the minimum and P or ↓ passes. The hint (`.kbd-hint`) shows only with a fine pointer.
 - **Game-over screen (`renderGameover`):** a separate screen, no longer part of the lobby.
-  - The podium shows the top 3. Blocks pop in 3 → 2 → 1, the winner gets a crown, the gavel taps the winner twice and confetti falls.
+  - The podium shows the top 3. Blocks pop in 3 → 2 → 1, the winner gets a crown and confetti falls.
   - It is built once per `view` key. Later state updates re-render only `#goBottom` (results, stats and buttons), so the animation never restarts.
   - Sounds are timed to it in `sounds()`.
   - A walkover shows only the winner on the podium.
