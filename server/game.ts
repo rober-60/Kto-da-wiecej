@@ -114,6 +114,18 @@ export const MAX_PLAYERS = 10;
 export const POINTS_TO_WIN = 30;
 const MAX_BID = 99;
 
+/** Ciekawostki z całej gry, pokazywane na ekranie końcowym. */
+export interface GameStats {
+  /** Najwyższa stawka, za którą ktoś wygrał licytację. */
+  highestBid: { playerId: string; amount: number; topic: string } | null;
+  /** Najwięcej zaliczonych odpowiedzi w jednej rundzie. */
+  bestRound: { playerId: string; ok: number; topic: string } | null;
+  /** Największa różnica między stawką a wynikiem w przegranej rundzie. */
+  biggestFail: { playerId: string; target: number; ok: number; topic: string } | null;
+}
+
+const emptyStats = (): GameStats => ({ highestBid: null, bestRound: null, biggestFail: null });
+
 export class Room {
   code: string;
   players: Player[] = [];
@@ -130,6 +142,7 @@ export class Room {
   round: Round | null = null;
   winners: string[] = [];
   walkover = false;
+  stats: GameStats = emptyStats();
   paused = false;
   lastActive = Date.now();
 
@@ -410,6 +423,7 @@ export class Room {
     this.usedTopics.clear();
     this.winners = [];
     this.walkover = false;
+    this.stats = emptyStats();
     this.round = null;
     this.paused = false;
     this.nextRound();
@@ -755,6 +769,8 @@ export class Room {
       .slice(0, 12)
       .map((x) => x.name);
 
+    this.recordStats(answerer.id, r.target, ok, success, r.topic.nazwa);
+
     r.result = {
       success,
       answererId: answerer.id,
@@ -769,6 +785,16 @@ export class Room {
     };
     this.phase = 'result';
     this.schedule(ms(T.result), () => this.nextRound());
+  }
+
+  private recordStats(playerId: string, target: number, ok: number, success: boolean, topic: string) {
+    const st = this.stats;
+    if (!st.highestBid || target > st.highestBid.amount) st.highestBid = { playerId, amount: target, topic };
+    if (ok > 0 && (!st.bestRound || ok > st.bestRound.ok)) st.bestRound = { playerId, ok, topic };
+    const gap = target - ok;
+    if (!success && gap > 0 && (!st.biggestFail || gap > st.biggestFail.target - st.biggestFail.ok)) {
+      st.biggestFail = { playerId, target, ok, topic };
+    }
   }
 
   private finishGame() {
@@ -803,6 +829,7 @@ export class Room {
       totalRounds: this.totalRounds,
       winners: this.winners,
       walkover: this.walkover,
+      stats: this.stats,
       aloneDeadline: this.aloneDeadline,
       players: this.players.map((p) => ({
         id: p.id,

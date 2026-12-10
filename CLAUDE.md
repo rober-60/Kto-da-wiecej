@@ -32,6 +32,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - **Walkover:** if only one connected player is left mid-game, `checkAlone()` starts its own timer (`T.alone`, 30 s), separate from the phase timer and the pause. A player coming back cancels it. When it fires, the remaining player wins (`walkover: true`) and becomes host, whatever the scores. When every absent player clicked "Wyjdź" (`left`), the walkover happens at once.
   - **Voting:** it covers the `pending` answers. It is skipped when it cannot change the outcome. With no pending answers it becomes a short "review" window, so the final answers can still be challenged. A tie in the vote counts in the answerer's favour.
   - **Tie at game end:** one tiebreak round with only the tied players (`round.tiebreak`).
+  - **Game stats:** `recordStats()` in `finishRound` keeps `stats` for the end screen: the highest winning bid, the best round (most accepted answers) and the biggest fail (largest bid minus accepted answers). They reset in `start()`.
   - **What clients get:** `publicState()` is the only thing sent to them. It deliberately leaves out the topic's answer list (anti-cheating), apart from the "missed" sample shown after a round.
 - **`server/index.ts`** sets up Express (static `public/`) and Socket.IO. It serves `/` itself: it replaces `%ORIGIN%` in `index.html` with the request's origin, so the link-preview tags (`og:image` → `public/og.png`) get an absolute URL on any domain (`trust proxy` makes it `https` behind Render). `/health` is the hosting health check. Deployment to Render is described in README. Socket events:
   - `create` and `join` (with an ack) put a player in a room.
@@ -61,6 +62,12 @@ The server is authoritative. All game state and all timers live in the server pr
   - At ≥1000 px width, `public/deco.js` draws decorative stickers in the side margins (`.deco`, hidden on phones).
   - On big screens `#app` is enlarged with CSS `zoom` (`--zoom`: 1.15 at ≥1100×820, 1.3 at ≥1500×980).
   - During your bidding turn, Space, ↑ or Enter bids the minimum and P or ↓ passes. The hint (`.kbd-hint`) shows only with a fine pointer.
+- **Game-over screen (`renderGameover`):** a separate screen, no longer part of the lobby.
+  - The podium shows the top 3. Blocks pop in 3 → 2 → 1, the winner gets a crown, the gavel taps the winner twice and confetti falls.
+  - It is built once per `view` key. Later state updates re-render only `#goBottom` (results, stats and buttons), so the animation never restarts.
+  - Sounds are timed to it in `sounds()`.
+  - A walkover shows only the winner on the podium.
+  - The host chooses "Zagraj jeszcze raz" (`start`) or "Wróć do pokoju" (`lobby`).
 - **Player identity:** a random token in `sessionStorage`. Refreshing the tab rejoins as the same player, and a new tab becomes a new player. The room code is also in `sessionStorage` and in the `?pokoj=CODE` URL.
 
 ## Topics data

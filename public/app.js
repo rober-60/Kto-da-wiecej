@@ -102,7 +102,7 @@
 
   // ---------- dźwięki ze zmian stanu ----------
 
-  const soldTimers = [];
+  const fxTimers = [];
   function sounds(prev, s) {
     if (!prev || !window.Sfx) return;
     const { play, vibrate } = window.Sfx;
@@ -114,9 +114,9 @@
       if (s.phase === 'topic') play('topic');
       if (s.phase === 'sold') {
         // Uderzenia zgrane z animacją młotka (trzecie w 1,834 s).
-        soldTimers.forEach(clearTimeout);
-        soldTimers.length = 0;
-        soldTimers.push(
+        fxTimers.forEach(clearTimeout);
+        fxTimers.length = 0;
+        fxTimers.push(
           setTimeout(() => play('gavel'), 434),
           setTimeout(() => play('gavel'), 1134),
           setTimeout(() => {
@@ -128,8 +128,15 @@
       }
       if (s.phase === 'result' && r?.result) play(r.result.success ? 'win' : 'lose');
       if (s.phase === 'gameover') {
-        play('fanfare');
-        if (s.winners.includes(me)) vibrate([100, 60, 100, 60, 250]);
+        // Zgrane z animacją podium: 1. miejsce w 1,2 s, stuknięcia młotka w 2,4 i 2,95 s.
+        fxTimers.forEach(clearTimeout);
+        fxTimers.length = 0;
+        fxTimers.push(
+          setTimeout(() => play('fanfare'), 1200),
+          setTimeout(() => play('gavel'), 2420),
+          setTimeout(() => play('gavel', true), 2950),
+        );
+        if (s.winners.includes(me)) fxTimers.push(setTimeout(() => vibrate([100, 60, 100, 60, 250]), 1200));
       }
     }
 
@@ -351,12 +358,9 @@
   function renderLobby() {
     const host = isHost();
     const link = `${location.origin}${location.pathname}?pokoj=${S.code}`;
-    const gameover = S.phase === 'gameover';
-
     app.innerHTML = `
       ${topbar()}
       <div class="stack">
-        ${gameover ? renderGameoverBlock() : ''}
         <div class="card stack center">
           <div class="muted small">Kod pokoju</div>
           <div class="room-code outlined">${esc(S.code)}</div>
@@ -368,7 +372,7 @@
         <div class="stack">
           <h3>Gracze <span class="muted">${S.players.length}/10</span></h3>
           <div class="players">${S.players
-            .map((p) => `<div class="player"><span class="dot ${p.connected ? '' : 'off'}"></span><span class="nick">${esc(p.nick)}${playerTags(p)}</span>${gameover ? `<span class="val">${p.score}</span>` : ''}</div>`)
+            .map((p) => `<div class="player"><span class="dot ${p.connected ? '' : 'off'}"></span><span class="nick">${esc(p.nick)}${playerTags(p)}</span></div>`)
             .join('')}</div>
         </div>
         ${host ? settingsCard() : ''}
@@ -377,28 +381,128 @@
       <div class="dock">
         ${
           host
-            ? `<button class="btn primary big" style="width:100%" data-act="start" ${S.players.filter((p) => p.connected).length < 2 ? 'disabled' : ''}>
-                 ${gameover ? 'Zagraj jeszcze raz' : 'Zaczynamy'}</button>
-               ${gameover ? '<div class="spacer"></div><button class="btn ghost" style="width:100%" data-act="lobby">Wróć do lobby (nowi gracze mogą dołączyć)</button>' : ''}
+            ? `<button class="btn primary big" style="width:100%" data-act="start" ${S.players.filter((p) => p.connected).length < 2 ? 'disabled' : ''}>Zaczynamy</button>
                ${S.players.length < 2 ? '<p class="muted small center">Wyślij znajomym kod albo link. Do gry potrzeba co najmniej 2 osób.</p>' : ''}`
             : '<p class="muted center">Czekamy, aż gospodarz rozpocznie grę…</p>'
         }
       </div>`;
   }
 
-  function renderGameoverBlock() {
-    const names = S.winners.map(nick).join(' i ');
-    if (S.walkover) {
-      const mine = S.winners[0] === me;
-      return `
-      <div class="verdict win"><div class="big">${mine ? 'Wygrana walkowerem!' : 'Walkower'}</div>
-        <div>${mine ? 'Pozostali gracze wyszli z gry.' : `Wygrywa ${names}, bo pozostali wyszli z gry.`}</div></div>
-      ${scoreboard()}`;
+  // ---------- koniec gry: podium i podsumowanie ----------
+
+  const CROWN = `<svg class="crown" viewBox="-4 -4 68 48" aria-hidden="true">
+      <g stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+        <path transform="translate(3 4)" d="M5 36 L8 10 L20 22 L30 4 L40 22 L52 10 L55 36 Z" fill="#141414"/>
+        <path d="M5 36 L8 10 L20 22 L30 4 L40 22 L52 10 L55 36 Z" fill="#ffe81a"/>
+        <circle cx="8" cy="8" r="3.5" fill="#fff"/><circle cx="30" cy="3" r="3.5" fill="#fff"/><circle cx="52" cy="8" r="3.5" fill="#fff"/>
+      </g></svg>`;
+  // Funkcja, bo gavelShapes jest zdefiniowane niżej w pliku.
+  const goGavel = () => `<svg class="go-gavel" viewBox="-48 -40 172 80" aria-hidden="true">
+      <g transform="translate(4 5)" stroke="#141414" stroke-width="4" stroke-linejoin="round">${gavelShapes('#141414')}</g>
+      <g stroke="#141414" stroke-width="4" stroke-linejoin="round">${gavelShapes('#ffe81a')}</g></svg>`;
+
+  // Kolejność wyskakiwania: 3. miejsce, potem 2., na końcu 1. (sekundy).
+  const POP = [1.2, 0.7, 0.2];
+
+  function podiumHtml() {
+    const ranked = [...S.players].sort((a, b) => b.score - a.score);
+    const place = (p) => 1 + S.players.filter((q) => q.score > p.score).length;
+    const top = S.walkover ? S.winners.map(player).filter(Boolean).slice(0, 1) : ranked.slice(0, 3);
+    // Na podium: 2. miejsce z lewej, 1. w środku, 3. z prawej.
+    const order = top.length === 1 ? [0] : top.length === 2 ? [1, 0] : [1, 0, 2];
+    return order
+      .map((pos) => {
+        const p = top[pos];
+        const pl = S.walkover ? 1 : place(p);
+        const initial = esc([...p.nick.trim()][0]?.toUpperCase() ?? '?');
+        return `<div class="slot pos${pos}" style="--d:${POP[pos]}s">
+          <div class="champ">${S.winners.includes(p.id) ? CROWN : ''}<div class="token">${initial}</div></div>
+          <div class="slot-nick">${esc(p.nick)}${p.id === me ? ' <span class="tag">ty</span>' : ''}</div>
+          <div class="slot-score">${p.score} pkt</div>
+          <div class="block"><span class="outlined">${pl}</span></div>
+          ${pos === 0 ? goGavel() : ''}
+        </div>`;
+      })
+      .join('');
+  }
+
+  function confettiHtml() {
+    const colors = ['#ffe81a', '#ffe81a', '#ffffff', '#ffffff', '#141414'];
+    let html = '';
+    for (let i = 0; i < 42; i++) {
+      const w = 6 + Math.random() * 6;
+      const h = w * (1.4 + Math.random());
+      html += `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background:${colors[i % colors.length]};
+        animation-delay:${(1.2 + Math.random() * 1.8).toFixed(2)}s;animation-duration:${(2.6 + Math.random() * 1.8).toFixed(2)}s;--spin:${Math.random() < 0.5 ? -1 : 1}"></i>`;
     }
+    return `<div class="confetti" aria-hidden="true">${html}</div>`;
+  }
+
+  function gameoverTitle() {
+    const names = S.winners.map(nick).join(' i ');
+    const mine = S.winners.includes(me);
+    if (S.walkover) {
+      return { big: mine ? 'Wygrana walkowerem!' : 'Walkower!', sub: mine ? 'Pozostali gracze wyszli z gry.' : `Wygrywa ${names}, bo pozostali wyszli z gry.` };
+    }
+    if (S.winners.length > 1) return { big: 'Remis!', sub: `Wygrywają: ${names}` };
+    return { big: mine ? 'Wygrywasz!' : `Wygrywa ${names}!`, sub: mine ? 'Gratulacje, nikt nie dał więcej.' : 'Gratulacje dla zwycięzcy!' };
+  }
+
+  function statsHtml() {
+    const st = S.stats || {};
+    const items = [];
+    if (st.highestBid) {
+      items.push(['Najwyższa wygrana licytacja', `${nick(st.highestBid.playerId)}: stawka ${st.highestBid.amount}`, st.highestBid.topic]);
+    }
+    if (st.bestRound) items.push(['Najlepsza runda', `${nick(st.bestRound.playerId)}: ${st.bestRound.ok} trafionych`, st.bestRound.topic]);
+    if (st.biggestFail) {
+      items.push(['Największa wtopa', `${nick(st.biggestFail.playerId)}: stawka ${st.biggestFail.target}, trafione ${st.biggestFail.ok}`, st.biggestFail.topic]);
+    }
+    if (!items.length) return '';
+    return `<h3>Ciekawostki</h3>
+      <div class="facts">${items
+        .map(([label, value, topic]) => `<div class="fact"><div class="fact-label">${label}</div><div class="fact-value">${value}</div><div class="muted small">${esc(topic)}</div></div>`)
+        .join('')}</div>`;
+  }
+
+  function gameoverBottom() {
+    const host = isHost();
+    const enough = S.players.filter((p) => p.connected).length >= 2;
     return `
-      <div class="verdict win"><div class="big">${S.winners.length > 1 ? 'Remis!' : 'Koniec gry!'}</div>
-        <div>${S.winners.length > 1 ? `Wygrywają: ${names}` : `Wygrywa ${names}`}</div></div>
-      ${scoreboard()}`;
+      <div class="stack">
+        <h3>Wyniki</h3>
+        ${scoreboard()}
+        ${statsHtml()}
+      </div>
+      <div class="dock">
+        ${
+          host
+            ? `<button class="btn primary big" style="width:100%" data-act="start" ${enough ? '' : 'disabled'}>Zagraj jeszcze raz</button>
+               <div class="spacer"></div>
+               <button class="btn" style="width:100%" data-act="lobby">Wróć do pokoju</button>
+               ${enough ? '' : '<p class="muted small center">Do nowej gry potrzeba co najmniej 2 osób w pokoju.</p>'}`
+            : `<p class="muted center">Gospodarz zdecyduje, czy gramy dalej…</p>
+               <button class="btn" style="width:100%" data-act="leave">Wyjdź do menu</button>`
+        }
+      </div>`;
+  }
+
+  function renderGameover(rebuild) {
+    if (!rebuild && document.getElementById('goBottom')) {
+      // Nie restartuj animacji podium: odśwież tylko dolną część.
+      document.getElementById('goBottom').innerHTML = gameoverBottom();
+      return;
+    }
+    const t = gameoverTitle();
+    app.innerHTML = `
+      ${topbar()}
+      <div class="go-hero">
+        ${confettiHtml()}
+        <div class="go-title outlined">${t.big}</div>
+        <div class="go-sub">${t.sub}</div>
+        <div class="podium">${podiumHtml()}</div>
+      </div>
+      <div id="goBottom" class="go-bottom">${gameoverBottom()}</div>`;
   }
 
   function renderTopic() {
@@ -736,9 +840,11 @@
     view = key;
     switch (S.phase) {
       case 'lobby':
-      case 'gameover':
         if (dragging) break; // nie zrywaj przeciągania suwaka
         renderLobby();
+        break;
+      case 'gameover':
+        renderGameover(rebuild);
         break;
       case 'topic':
         renderTopic();

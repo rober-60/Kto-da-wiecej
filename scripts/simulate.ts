@@ -164,6 +164,9 @@ try {
   s = await until(A, (s) => s.phase === 'gameover', 150000);
   check(s.winners.length >= 1, `koniec gry, wygrywa: ${s.winners.map((id: string) => s.players.find((p: any) => p.id === id).nick).join(', ')}`);
   console.log('Wyniki:', s.players.map((p: any) => `${p.nick} ${p.score}`).join(', '));
+  check(s.stats?.highestBid && s.stats.highestBid.amount >= 5, `ciekawostka: najwyższa stawka ${s.stats?.highestBid?.amount}`);
+  check(s.stats?.bestRound?.playerId === A.id && s.stats.bestRound.ok >= 3, 'ciekawostka: najlepsza runda Ani (3 trafione)');
+  check(s.stats?.biggestFail && s.stats.biggestFail.target - s.stats.biggestFail.ok >= 1, 'ciekawostka: największa wtopa zapisana');
 
   for (const b of [A, B, C2]) b.socket.disconnect();
 
