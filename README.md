@@ -26,7 +26,7 @@ Gra potrzebuje serwera, który działa cały czas (pokoje i timery są w jego pa
    - **Start Command:** `npm start`
    - **Instance Type:** Free
 5. W **Advanced** ustaw **Health Check Path** na `/health`.
-6. Kliknij **Deploy**. Po kilku minutach gra działa pod adresem w stylu `https://ktodawiecej.onrender.com`.
+6. Kliknij **Deploy**. Po kilku minutach gra działa pod adresem w stylu `https://kto-da-wiecej.onrender.com`.
 
 Wersję Node (24) Render bierze z pliku `.node-version`. Każdy kolejny `git push` sam wdraża nową wersję.
 
