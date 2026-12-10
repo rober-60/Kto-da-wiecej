@@ -1,0 +1,59 @@
+[
+  {
+    "id": "kierunki-studiow",
+    "nazwa": "Kierunki studiów",
+    "kategoria": "studia",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Informatyka"], ["Medycyna", "Kierunek lekarski"], ["Prawo"], ["Ekonomia"], ["Zarządzanie"],
+      ["Finanse i rachunkowość", "Finanse"], ["Psychologia"], ["Socjologia"], ["Filozofia"], ["Historia"],
+      ["Filologia polska", "Polonistyka"], ["Filologia angielska", "Anglistyka"], ["Germanistyka"],
+      ["Romanistyka"], ["Matematyka"], ["Fizyka"], ["Chemia"], ["Biologia"], ["Biotechnologia"],
+      ["Geografia"], ["Geologia"], ["Astronomia"], ["Architektura"], ["Budownictwo"],
+      ["Mechanika i budowa maszyn", "Mechanika"], ["Automatyka i robotyka"], ["Elektrotechnika"],
+      ["Elektronika"], ["Telekomunikacja"], ["Energetyka"], ["Inżynieria materiałowa"], ["Transport"],
+      ["Logistyka"], ["Pielęgniarstwo"], ["Farmacja"], ["Stomatologia", "Kierunek lekarsko-dentystyczny"],
+      ["Fizjoterapia"], ["Ratownictwo medyczne"], ["Dietetyka"], ["Weterynaria"], ["Rolnictwo"],
+      ["Leśnictwo"], ["Ogrodnictwo"], ["Ochrona środowiska"], ["Pedagogika"], ["Politologia"],
+      ["Stosunki międzynarodowe"], ["Dziennikarstwo"], ["Kulturoznawstwo"], ["Europeistyka"],
+      ["Bezpieczeństwo narodowe"], ["Administracja"], ["Kryminologia"], ["Archeologia"], ["Historia sztuki"],
+      ["Muzykologia"], ["Grafika"], ["Malarstwo"], ["Aktorstwo"], ["Reżyseria"], ["Wzornictwo", "Design"],
+      ["Kognitywistyka"], ["Gospodarka przestrzenna"], ["Turystyka i rekreacja", "Turystyka"],
+      ["Wychowanie fizyczne", "WF"], ["Cyberbezpieczeństwo"], ["Data science", "Analiza danych"], ["Teologia"],
+      ["Oceanografia"], ["Górnictwo"], ["Lotnictwo i kosmonautyka", "Lotnictwo"], ["Mechatronika"],
+      ["Inżynieria biomedyczna"], ["Japonistyka"], ["Sinologia"], ["Lingwistyka stosowana"], ["Kosmetologia"],
+      ["Logopedia"], ["Zdrowie publiczne"], ["Bioinformatyka"], ["Marketing"]
+    ]
+  },
+  {
+    "id": "polskie-uczelnie",
+    "nazwa": "Polskie uczelnie (pełna nazwa albo skrót)",
+    "kategoria": "studia",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Uniwersytet Warszawski", "UW"], ["Uniwersytet Jagielloński", "UJ"], ["Politechnika Warszawska", "PW"],
+      ["Akademia Górniczo-Hutnicza", "AGH"], ["Politechnika Wrocławska", "PWr"], ["Uniwersytet Wrocławski", "UWr"],
+      ["Uniwersytet im. Adama Mickiewicza", "UAM", "Uniwersytet Adama Mickiewicza"], ["Politechnika Gdańska", "PG"],
+      ["Uniwersytet Gdański", "UG"], ["Politechnika Poznańska", "PP", "PUT"], ["Politechnika Łódzka", "PŁ"],
+      ["Uniwersytet Łódzki", "UŁ"], ["Uniwersytet Mikołaja Kopernika", "UMK"], ["Uniwersytet Śląski", "UŚ"],
+      ["Politechnika Śląska", "PŚ"], ["Szkoła Główna Handlowa", "SGH"], ["Szkoła Główna Gospodarstwa Wiejskiego", "SGGW"],
+      ["Uniwersytet Ekonomiczny w Krakowie", "UEK"], ["Uniwersytet Ekonomiczny w Poznaniu", "UEP"],
+      ["Uniwersytet Ekonomiczny we Wrocławiu", "UEW"], ["Uniwersytet Ekonomiczny w Katowicach", "UE Katowice"],
+      ["Akademia Leona Koźmińskiego", "Koźmiński", "ALK"], ["Uniwersytet SWPS", "SWPS"],
+      ["Warszawski Uniwersytet Medyczny", "WUM"], ["Uniwersytet Medyczny w Łodzi", "UMED"],
+      ["Gdański Uniwersytet Medyczny", "GUMed"], ["Uniwersytet Medyczny we Wrocławiu", "UMW"],
+      ["Uniwersytet Medyczny w Poznaniu", "UMP"], ["Uniwersytet Marii Curie-Skłodowskiej", "UMCS"],
+      ["Katolicki Uniwersytet Lubelski", "KUL"], ["Politechnika Lubelska"], ["Uniwersytet w Białymstoku", "UwB"],
+      ["Politechnika Białostocka"], ["Uniwersytet Rzeszowski"], ["Politechnika Rzeszowska"],
+      ["Uniwersytet Szczeciński"], ["Zachodniopomorski Uniwersytet Technologiczny", "ZUT"],
+      ["Uniwersytet Opolski"], ["Politechnika Krakowska", "PK"], ["Uniwersytet Komisji Edukacji Narodowej", "UKEN", "Uniwersytet Pedagogiczny"],
+      ["Uniwersytet Kardynała Stefana Wyszyńskiego", "UKSW"], ["Akademia Sztuk Pięknych", "ASP"],
+      ["Akademia Wychowania Fizycznego", "AWF"], ["Wojskowa Akademia Techniczna", "WAT"],
+      ["Uniwersytet Warmińsko-Mazurski", "UWM"], ["Uniwersytet Zielonogórski"],
+      ["Uniwersytet Przyrodniczy we Wrocławiu", "UPWr"], ["Uniwersytet Rolniczy w Krakowie", "URK"],
+      ["Uniwersytet Jana Kochanowskiego", "UJK"], ["Politechnika Świętokrzyska"],
+      ["Uniwersytet Kazimierza Wielkiego", "UKW"], ["Uniwersytet Morski w Gdyni"], ["Politechnika Opolska"],
+      ["Politechnika Częstochowska"], ["Akademia Muzyczna"], ["Akademia Teatralna"], ["Szkoła Filmowa w Łodzi", "Filmówka"]
+    ]
+  }
+]

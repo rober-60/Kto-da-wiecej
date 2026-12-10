@@ -1,0 +1,55 @@
+[
+  {
+    "id": "aplikacje-serwisy",
+    "nazwa": "Serwisy i aplikacje internetowe",
+    "kategoria": "internet",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Facebook", "FB"], ["Instagram", "Insta"], ["TikTok"], ["YouTube", "YT"], ["Twitter", "X"],
+      ["Snapchat"], ["WhatsApp"], ["Messenger"], ["Telegram"], ["Signal"], ["Discord"], ["Reddit"],
+      ["Pinterest"], ["LinkedIn"], ["Twitch"], ["Spotify"], ["Netflix"], ["Tinder"], ["Allegro"], ["OLX"],
+      ["Amazon"], ["eBay"], ["Google"], ["Gmail"], ["Wikipedia", "Wiki"], ["Wykop"], ["Pudelek"], ["Onet"],
+      ["Wirtualna Polska", "WP"], ["Interia"], ["Zoom"], ["Microsoft Teams", "Teams"], ["Skype"],
+      ["Gadu-Gadu", "GG"], ["Nasza Klasa", "NK"], ["Tumblr"], ["Steam"], ["Duolingo"], ["Uber"], ["Bolt"],
+      ["Glovo"], ["Pyszne.pl", "Pyszne"], ["Vinted"], ["Booking"], ["Airbnb"], ["ChatGPT"], ["Claude"],
+      ["Shazam"], ["Canva"], ["Dropbox"], ["Mapy Google", "Google Maps"], ["Waze"], ["Threads"], ["BeReal"],
+      ["Revolut"], ["Notion"], ["Trello"], ["Slack"], ["Pepper"], ["Filmweb"], ["Kwejk"], ["Demotywatory"],
+      ["Joe Monster"], ["Chomikuj"], ["Kick"], ["Patreon"], ["Quora"], ["Stack Overflow"], ["GitHub"],
+      ["Disney+", "Disney Plus"], ["HBO Max", "Max"], ["Player"], ["Temu"], ["AliExpress"], ["Shein"],
+      ["Bluesky"], ["Mastodon"], ["Wolt"], ["Endomondo"], ["Strava"], ["Goodreads"], ["Lubimyczytać"]
+    ]
+  },
+  {
+    "id": "jezyki-programowania",
+    "nazwa": "Języki programowania",
+    "kategoria": "internet",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Python"], ["JavaScript", "JS"], ["TypeScript", "TS"], ["Java"], ["C"], ["C++", "cpp"],
+      ["C#", "C sharp"], ["Go", "Golang"], ["Rust"], ["Ruby"], ["PHP"], ["Swift"], ["Kotlin"], ["Scala"],
+      ["Haskell"], ["Lisp"], ["Clojure"], ["Erlang"], ["Elixir"], ["Perl"], ["Lua"], ["R"], ["MATLAB"],
+      ["Julia"], ["Fortran"], ["COBOL"], ["Pascal"], ["Delphi"], ["Visual Basic", "VB"],
+      ["Asembler", "Assembler", "Assembly"], ["Dart"], ["Objective-C"], ["F#"], ["Prolog"], ["SQL"],
+      ["Bash"], ["PowerShell"], ["Groovy"], ["Zig"], ["Ada"], ["Smalltalk"], ["OCaml"], ["Scratch"],
+      ["BASIC"], ["Logo"], ["Solidity"], ["Elm"], ["Crystal"], ["Nim"], ["Mojo"], ["Racket"], ["Scheme"],
+      ["VBA"], ["Apex"], ["ABAP"], ["Verilog"], ["VHDL"]
+    ]
+  },
+  {
+    "id": "firmy-technologiczne",
+    "nazwa": "Firmy technologiczne",
+    "kategoria": "internet",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Apple"], ["Samsung"], ["Google", "Alphabet"], ["Microsoft"], ["Amazon"], ["Meta"], ["Sony"], ["LG"],
+      ["Huawei"], ["Xiaomi"], ["Lenovo"], ["Dell"], ["HP", "Hewlett-Packard"], ["Asus"], ["Acer"], ["Intel"],
+      ["AMD"], ["Nvidia"], ["IBM"], ["Oracle"], ["Cisco"], ["Tesla"], ["Netflix"], ["Nokia"], ["Motorola"],
+      ["Philips"], ["Panasonic"], ["Toshiba"], ["Canon"], ["Nikon"], ["Logitech"], ["Razer"], ["OnePlus"],
+      ["Oppo"], ["Realme"], ["Vivo"], ["Honor"], ["Qualcomm"], ["Siemens"], ["Spotify"], ["Uber"], ["Adobe"],
+      ["SAP"], ["Salesforce"], ["OpenAI"], ["Anthropic"], ["ByteDance"], ["Tencent"], ["Alibaba"], ["Baidu"],
+      ["Nintendo"], ["Valve"], ["CD Projekt", "CD Projekt Red", "CDPR"], ["Allegro"], ["Asseco"], ["Comarch"],
+      ["Ericsson"], ["Sharp"], ["Hitachi"], ["Western Digital"], ["Seagate"], ["Kingston"], ["Garmin"],
+      ["GoPro"], ["Fujitsu"], ["ZTE"], ["Xerox"], ["TSMC"], ["ASML"], ["Arm"], ["Dyson"]
+    ]
+  }
+]

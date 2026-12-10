@@ -1,0 +1,84 @@
+[
+  {
+    "id": "owady",
+    "nazwa": "Owady",
+    "kategoria": "nauka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Mucha"], ["Komar"], ["Pszczoła"], ["Osa"], ["Szerszeń"], ["Trzmiel"], ["Mrówka"], ["Motyl"], ["Ćma"],
+      ["Biedronka"], ["Chrząszcz"], ["Żuk"], ["Karaluch", "Karaczan"], ["Prusak"], ["Konik polny"], ["Szarańcza"],
+      ["Świerszcz"], ["Ważka"], ["Modliszka"], ["Pluskwa"], ["Wesz"], ["Pchła"], ["Termit"], ["Jętka"],
+      ["Chrabąszcz"], ["Jelonek rogacz"], ["Stonka"], ["Kornik"], ["Mól"], ["Muszka owocówka", "Owocówka"],
+      ["Bąk"], ["Świetlik"], ["Skorek"], ["Cykada"], ["Patyczak"], ["Złotook"], ["Pasikonik"],
+      ["Kowal bezskrzydły", "Kowal"], ["Biegacz"], ["Mszyca"], ["Rybik cukrowy"], ["Bzyg"], ["Meszka"],
+      ["Gnojarz"], ["Paź królowej"], ["Rusałka pawik", "Pawik"], ["Cytrynek"], ["Bielinek"]
+      
+    ]
+  },
+  {
+    "id": "ryby",
+    "nazwa": "Ryby",
+    "kategoria": "nauka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Karp"], ["Szczupak"], ["Okoń"], ["Sum"], ["Węgorz"], ["Pstrąg"], ["Łosoś"], ["Dorsz"], ["Śledź"],
+      ["Makrela"], ["Tuńczyk"], ["Sardynka"], ["Flądra"], ["Halibut"], ["Sola"], ["Mintaj"], ["Morszczuk"],
+      ["Płotka"], ["Leszcz"], ["Lin"], ["Karaś"], ["Sandacz"], ["Jesiotr"], ["Miętus"], ["Troć"], ["Lipień"],
+      ["Sielawa"], ["Sieja"], ["Amur"], ["Tołpyga"], ["Rekin"], ["Płaszczka"], ["Miecznik"], ["Marlin"],
+      ["Barakuda"], ["Pirania"], ["Złota rybka"], ["Gupik"], ["Neonek"], ["Skalar"], ["Welon"], ["Molinezja"],
+      ["Mieczyk"], ["Błazenek"], ["Murena"], ["Konik morski"], ["Szprot"], ["Sardela"], ["Tilapia"], ["Panga"],
+      ["Dorada"], ["Labraks"], ["Ciernik"], ["Kiełb"], ["Jaź"], ["Boleń"], ["Brzana"], ["Okoń nilowy"],
+      ["Ryba piła"], ["Turbot"], ["Bojownik"]
+    ]
+  },
+  {
+    "id": "czesci-ciala",
+    "nazwa": "Części ciała",
+    "kategoria": "nauka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Głowa"], ["Szyja"], ["Ramię"], ["Ręka"], ["Dłoń"], ["Palec"], ["Kciuk"], ["Paznokieć"], ["Łokieć"],
+      ["Nadgarstek"], ["Pacha"], ["Plecy"], ["Brzuch"], ["Pępek"], ["Klatka piersiowa"], ["Pierś"], ["Biodro"],
+      ["Pośladek"], ["Udo"], ["Kolano"], ["Łydka"], ["Kostka"], ["Stopa"], ["Pięta"], ["Noga"], ["Twarz"],
+      ["Czoło"], ["Oko"], ["Brew"], ["Rzęsy", "Rzęsa"], ["Powieka"], ["Nos"], ["Usta"], ["Warga"], ["Ząb"],
+      ["Język"], ["Policzek"], ["Podbródek", "Broda"], ["Ucho"], ["Włosy"], ["Skóra"], ["Serce"], ["Płuca"],
+      ["Wątroba"], ["Nerki", "Nerka"], ["Żołądek"], ["Jelita", "Jelito"], ["Mózg"], ["Trzustka"], ["Śledziona"],
+      ["Pęcherz"], ["Kręgosłup"], ["Żebra", "Żebro"], ["Czaszka"], ["Mięsień"], ["Kość"], ["Żyła"], ["Tętnica"],
+      ["Gardło"], ["Krtań"], ["Przełyk"], ["Migdałki"], ["Tchawica"], ["Skroń"], ["Kark"], ["Łopatka"],
+      ["Obojczyk"], ["Kość ogonowa"], ["Ścięgno Achillesa"], ["Przepona"], ["Pępowina"], ["Dziąsła"]
+    ]
+  },
+  {
+    "id": "drzewa",
+    "nazwa": "Drzewa",
+    "kategoria": "nauka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Dąb"], ["Buk"], ["Brzoza"], ["Sosna"], ["Świerk"], ["Jodła"], ["Modrzew"], ["Klon"], ["Jawor"],
+      ["Jesion"], ["Lipa"], ["Wierzba"], ["Topola"], ["Osika"], ["Olcha"], ["Grab"], ["Wiąz"], ["Kasztanowiec", "Kasztan"],
+      ["Cis"], ["Jarzębina", "Jarząb"], ["Akacja", "Robinia"], ["Platan"], ["Cyprys"], ["Cedr"], ["Sekwoja"],
+      ["Baobab"], ["Eukaliptus"], ["Palma"], ["Magnolia"], ["Miłorząb"], ["Jabłoń"], ["Grusza"], ["Śliwa"],
+      ["Wiśnia"], ["Czereśnia"], ["Orzech włoski", "Orzech"], ["Leszczyna"], ["Oliwka", "Drzewo oliwne"],
+      ["Figowiec"], ["Mahoń"], ["Heban"], ["Tek"], ["Tuja", "Żywotnik"], ["Daglezja"], ["Limba"],
+      ["Kosodrzewina"], ["Głóg"], ["Czeremcha"], ["Korkowiec"], ["Mangowiec"], ["Sykomora"], ["Bukszpan"],
+      ["Wierzba płacząca"] 
+    ]
+  },
+  {
+    "id": "kwiaty",
+    "nazwa": "Kwiaty",
+    "kategoria": "nauka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Róża"], ["Tulipan"], ["Stokrotka"], ["Słonecznik"], ["Mak"], ["Chaber"], ["Bratek"], ["Fiołek"], ["Lilia"],
+      ["Storczyk", "Orchidea"], ["Żonkil", "Narcyz"], ["Konwalia"], ["Hiacynt"], ["Krokus"], ["Przebiśnieg"],
+      ["Niezapominajka"], ["Rumianek"], ["Mlecz", "Mniszek", "Dmuchawiec"], ["Goździk"], ["Gerbera"], ["Frezja"],
+      ["Lawenda"], ["Piwonia"], ["Hortensja"], ["Bez", "Lilak"], ["Jaśmin"], ["Magnolia"], ["Azalia"],
+      ["Rododendron"], ["Begonia"], ["Pelargonia", "Geranium"], ["Petunia"], ["Aksamitka"], ["Nagietek"],
+      ["Aster", "Astry"], ["Chryzantema"], ["Dalia"], ["Mieczyk", "Gladiola"], ["Irys", "Kosaciec"], ["Lotos"],
+      ["Grzybień", "Lilia wodna"], ["Nasturcja"], ["Malwa"], ["Groszek pachnący"], ["Zawilec"], ["Pierwiosnek"],
+      ["Sasanka"], ["Szarotka"], ["Lwia paszcza"], ["Cynia"], ["Kalia"], ["Amarylis"], ["Gwiazda betlejemska"],
+      ["Fuksja"], ["Wrzos"], ["Ostróżka"], ["Dzwonek"], ["Łubin"], ["Koniczyna"], ["Kamelia"], ["Zawciąg"]
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+# Zależności (odtwarzane przez `npm install`)
+node_modules/
+
+# Logi
+*.log
+npm-debug.log*
+
+# Zmienne środowiskowe i sekrety
+.env
+.env.*
+
+# Prywatne ustawienia Claude Code (launch.json jest wspólny, więc zostaje)
+.claude/settings.local.json
+
+# Pliki systemowe i edytorów
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Pliki niezwiązane z grą
+*.pdf

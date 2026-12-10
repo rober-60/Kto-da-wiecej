@@ -1,0 +1,163 @@
+# Licytacja – zasady gry i plan
+
+Dec 4, 2026 · @Anna
+
+## Założenia
+
+Licytacja to przeglądarkowa gra po polsku dla 2–10 graczy: gracze licytują, kto wymieni więcej rzeczy z danego tematu, a zwycięzca licytacji musi to udowodnić w limicie czasu.
+
+- **Platforma:** przeglądarka, telefon i komputer, bez instalacji i bez zakładania konta. Wejście do pokoju przez link lub 4-literowy kod.
+- **Dla kogo:** znajomi na Discordzie lub na imprezie oraz studenci grający po cichu na wykładach.
+- **Podstawowy tryb na start:** odpowiedzi wpisywane w grze. Inne tryby sprawdzania dochodzą później (sekcja Sprawdzanie odpowiedzi).
+- **Długość:** runda trwa 1–2 minuty, cała gra 10–20 minut.
+
+## Przebieg rundy
+
+Każda runda ma trzy etapy, a na końcu jest jedno rozstrzygnięcie: licytujący wymienił tyle, ile obiecał, albo nie.
+
+&#91;embedded content: przebieg rundy · 3 etapy, 1 decyzja\]
+
+Odpowiedzi spoza listy rozstrzyga głosowanie, zanim gra zdecyduje „tak” albo „nie”. Potem licytację zaczyna następny gracz.
+
+## Licytacja
+
+Gracze po kolei podbijają stawkę albo pasują. Licytację wygrywa ostatnia osoba, która nie spasowała.
+
+1. Licytację zaczyna gracz po lewej od zaczynającego poprzednią rundę, więc każdy po kolei ma przewagę pierwszego ruchu.
+2. Pierwsza stawka to co najmniej 1. Każda kolejna musi być wyższa co najmniej o 1.
+3. Kto spasuje, odpada z licytacji w tej rundzie.
+4. Na decyzję jest 10 sekund. Brak decyzji oznacza pas, żeby nikt nie blokował gry, kiedy wykładowca patrzy.
+5. Jeśli wszyscy poza zaczynającym spasują od razu, zaczynający gra o swoją stawkę.
+
+Przed licytacją wszyscy widzą temat przez 5 sekund, żeby mieli chwilę na ocenę, ile wiedzą.
+
+## Wymienianie
+
+Zwycięzca licytacji wpisuje odpowiedzi jedna po drugiej, a czas zależy od stawki: **15 s + 4 s za każdą zadeklarowaną pozycję** (stawka 5 → 35 s, stawka 12 → 63 s).
+
+- Każda odpowiedź po Enterze od razu pojawia się u wszystkich, z oznaczeniem: zaliczona, odrzucona albo do sprawdzenia.
+- Licznik na górze pokazuje postęp, np. 7/10. Po osiągnięciu stawki runda kończy się od razu.
+- Powtórzenia i różne zapisy tej samej rzeczy („USA”, „Stany Zjednoczone”) liczą się raz.
+- Pozostali gracze patrzą na żywo i mogą zakwestionować odpowiedź jednym kliknięciem.
+- Wklejanie tekstu jest zablokowane w polu odpowiedzi.
+
+## Sprawdzanie odpowiedzi
+
+Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a resztę rozstrzygają gracze głosowaniem. Tryb głosowy dochodzi później.
+
+| Tryb | Jak działa | Do czego | Kiedy |
+| --- | --- | --- | --- |
+| Automatyczny + głosowanie | Odpowiedź z listy tematu jest zaliczana od razu. Odpowiedzi spoza listy trafiają pod głosowanie po rundzie. | Wykład, gra z nieznajomymi | MVP |
+| Tylko głosowanie | Każdą odpowiedź oceniają pozostali gracze. Wystarczą tematy bez listy. | Tematy otwarte i własne tematy graczy | Wersja 2 |
+| Głosowy | Gracze mówią na callu. Strona prowadzi licytację i timer, a pozostali klikają „zalicz” lub „odrzuć”. | Discord, impreza | Wersja 2 |
+
+**Głosowanie:** decyduje większość pozostałych graczy, remis jest na korzyść odpowiadającego, a na głos jest 10 sekund.
+
+**Dopasowanie polskich odpowiedzi** działa w tej kolejności:
+
+1. Normalizacja: małe litery, bez spacji na końcach, bez interpunkcji. Polskie znaki są opcjonalne, więc „zolw” = „żółw”.
+2. Aliasy w danych tematu: „USA”, „Stany”, „Stany Zjednoczone” to jedna pozycja.
+3. Literówki: odległość Levenshteina do 1 dla słów do 6 liter, do 2 dla dłuższych.
+4. Odmiana: tematy proszą o mianownik, a typowe formy można dopisać jako aliasy. Nie potrzeba do tego pełnego słownika fleksyjnego.
+
+## Punktacja i koniec gry
+
+Za udaną licytację dostaje się tyle punktów, ile wynosiła stawka. Nieudana kosztuje połowę stawki, zaokrągloną w górę, więc ryzyko się opłaca, ale nie za wszelką cenę.
+
+| Wynik | Licytujący | Pozostali gracze |
+| --- | --- | --- |
+| Wymienił co najmniej tyle, ile zadeklarował | + stawka | 0 |
+| Nie zdążył | − połowa stawki (w górę) | +1 dla gracza, który dał drugą najwyższą stawkę |
+
+- Odpowiedzi „do sprawdzenia” liczą się w liczniku warunkowo. Po rundzie odbywa się głosowanie i dopiero wtedy jest wynik.
+- Wynik może zejść poniżej zera.
+- **Koniec gry:** domyślnie po tym, jak każdy gracz dwa razy zaczynał licytację. Opcjonalnie gra kończy się, gdy ktoś dobije do 30 punktów.
+- Przy remisie decyduje jedna dogrywka z jednym tematem dla remisujących.
+
+## Tryb wykładowy i uczciwość
+
+Na wykładzie gra musi być cicha, działać jedną ręką na telefonie i przetrwać zrywające się Wi-Fi. Największe ryzyko to sprawdzanie odpowiedzi w Google.
+
+**Cicha gra na telefonie**
+
+- Brak dźwięków i wibracji, chyba że ktoś je włączy.
+- Ciemny, stonowany wygląd i duże przyciski „+1” i „Pas” w zasięgu kciuka.
+- Po zerwaniu połączenia gracz wraca do pokoju automatycznie. Gdy jego nie ma, w licytacji liczy się jako pas.
+- Gospodarz może wstrzymać grę jednym przyciskiem.
+
+**Ograniczanie ściągania**
+
+W pełni się tego nie zablokuje, ale można to utrudnić i uczynić widocznym:
+
+- Krótki limit czasu (4 s na pozycję) zostawia mało miejsca na szukanie.
+- Zablokowane wklejanie w polu odpowiedzi.
+- Wyjście z karty w trakcie wymieniania jest widoczne dla wszystkich jako ikonka przy nicku. Można to też ustawić jako automatyczną porażkę.
+- Wśród znajomych działa kontrola społeczna: wszyscy widzą odpowiedzi na żywo i mogą je zakwestionować.
+
+## Tematy
+
+Na start potrzeba około 150 tematów z listami odpowiedzi. Przy 10 rundach na grę to 15 gier bez powtórek, a tematy decydują o tym, czy gra bawi.
+
+- **Dobry temat** ma znacznie więcej poprawnych odpowiedzi, niż ktokolwiek wymieni: „Państwa Europy” (ok. 45), „Marki samochodów”, „Polscy raperzy”. Tematy typu „Planety” (8) są za małe.
+- **Kategorie:** geografia, jedzenie, sport, muzyka, filmy i seriale, internet, nauka, Polska, studia. Gospodarz może wyłączyć kategorie.
+- **Trudność** 1–3, liczona później ze średniej wygrywającej stawki w prawdziwych grach.
+- **Format danych:** jeden plik JSON na temat albo jedna tabela, np.:
+
+```json
+{
+  "id": "panstwa-europy",
+  "nazwa": "Państwa Europy",
+  "kategoria": "geografia",
+  "trudnosc": 1,
+  "odpowiedzi": [
+    ["Polska"],
+    ["Niemcy", "RFN"],
+    ["Wielka Brytania", "UK", "Zjednoczone Królestwo"]
+  ]
+}
+```
+
+Każda pozycja to lista zapisów tej samej rzeczy. Pierwszy zapis jest wyświetlany, a reszta to aliasy. Pierwsze listy można wygenerować z pomocą AI, ale trzeba je ręcznie przejrzeć.
+
+## Plan techniczny
+
+Stan gry trzyma serwer, a przeglądarki tylko go wyświetlają i wysyłają ruchy. Dzięki temu nikt nie oszuka timera ani punktów, a po odświeżeniu strony gracz wraca do tego samego stanu.
+
+| Warstwa | Propozycja | Uwagi |
+| --- | --- | --- |
+| Frontend | React lub Svelte + Vite, TypeScript | Mobile-first, PWA opcjonalnie |
+| Komunikacja na żywo | WebSockety (np. Socket.IO) | Serwer wysyła pełny stan pokoju po każdej zmianie |
+| Serwer | Node.js + TypeScript, jeden proces | Pokoje trzymane w pamięci, wystarczy na start |
+| Tematy | Pliki JSON w repo | Baza danych dopiero przy tematach od graczy |
+| Hosting | Usługa obsługująca WebSockety (np. Fly.io, Railway, Render) | Frontend może stoić na tym samym serwerze |
+| Konta | Brak, tylko nick | Konta dopiero przy rankingach |
+
+**Zasada:** serwer jest jedynym źródłem prawdy dla czasu. Klient pokazuje odliczanie, ale o końcu rundy decyduje serwer.
+
+## Pierwsza wersja i dalej
+
+Pierwsza wersja ma obejmować jedną pełną grę w trybie wpisywania dla znajomych w prywatnym pokoju. Reszta przychodzi, gdy ludzie zaczną grać.
+
+**MVP**
+
+- [ ] Tworzenie pokoju, kod i link, dołączanie z nickiem (2–10 osób)
+- [ ] Licytacja z timerem i pasem
+- [ ] Wymienianie z licznikiem, automatycznym sprawdzaniem i podglądem na żywo
+- [ ] Głosowanie nad odpowiedziami spoza listy
+- [ ] Punktacja, tabela wyników, ekran końca gry
+- [ ] Ok. 150 tematów
+- [ ] Powrót do pokoju po zerwaniu połączenia
+
+**Kolejne wersje**
+
+- Tryb głosowy i tryb „tylko głosowanie”
+- Własne tematy w pokoju, potem zgłaszanie tematów do bazy
+- Publiczne pokoje i szybka gra
+- Tryb drużynowy
+- Udostępnianie wyniku jako obrazka (darmowa reklama)
+
+**Otwarte pytania**
+
+- [ ] Nazwa gry i domena
+- [ ] Czy po nieudanej licytacji gracz z drugą stawką może spróbować swojej deklaracji?
+- [ ] Czy limit 4 s na pozycję nie jest za krótki dla wolniej piszących na telefonie? Do sprawdzenia w testach.

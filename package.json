@@ -1,0 +1,26 @@
+{
+  "name": "licytacja",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kto da więcej – przeglądarkowa gra w licytowanie, kto wymieni więcej",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "dev": "node --watch server/index.ts",
+    "check": "tsc && node scripts/check-topics.ts",
+    "test": "node scripts/simulate.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.0.2"
+  }
+}

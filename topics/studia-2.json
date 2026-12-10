@@ -1,0 +1,81 @@
+[
+  {
+    "id": "przedmioty-szkolne",
+    "nazwa": "Przedmioty szkolne",
+    "kategoria": "studia",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Matematyka", "Matma"], ["Język polski", "Polski"], ["Język angielski", "Angielski"],
+      ["Język niemiecki", "Niemiecki"], ["Język francuski", "Francuski"], ["Język hiszpański", "Hiszpański"],
+      ["Język rosyjski", "Rosyjski"], ["Język włoski", "Włoski"], ["Łacina"], ["Historia"],
+      ["Wiedza o społeczeństwie", "WOS"], ["Geografia"], ["Biologia"], ["Chemia"], ["Fizyka"], ["Informatyka"],
+      ["Wychowanie fizyczne", "WF"], ["Plastyka"], ["Muzyka"], ["Technika"], ["Przyroda"], ["Religia"], ["Etyka"],
+      ["Edukacja dla bezpieczeństwa", "EDB"], ["Wychowanie do życia w rodzinie", "WDŻ"],
+      ["Godzina wychowawcza", "Wychowawcza"], ["Podstawy przedsiębiorczości", "PP"],
+      ["Historia i teraźniejszość", "HiT"], ["Biznes i zarządzanie"], ["Filozofia"], ["Wiedza o kulturze", "WOK"],
+      ["Przysposobienie obronne"], ["Astronomia"], ["Edukacja zdrowotna"]
+    ]
+  },
+  {
+    "id": "lektury",
+    "nazwa": "Lektury szkolne",
+    "kategoria": "studia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Pan Tadeusz"], ["Dziady"], ["Lalka"], ["Quo vadis"], ["Krzyżacy"], ["Potop"], ["Ogniem i mieczem"],
+      ["Pan Wołodyjowski"], ["W pustyni i w puszczy"], ["Chłopi"], ["Wesele"], ["Ferdydurke"], ["Przedwiośnie"],
+      ["Ludzie bezdomni"], ["Zbrodnia i kara"], ["Mały Książę"], ["Kamienie na szaniec"], ["Inny świat"],
+      ["Medaliony"], ["Proces"], ["Dżuma"], ["Rok 1984", "1984"], ["Folwark zwierzęcy"], ["Makbet"],
+      ["Romeo i Julia"], ["Antygona"], ["Król Edyp"], ["Odprawa posłów greckich"], ["Treny"], ["Balladyna"],
+      ["Kordian"], ["Zemsta"], ["Śluby panieńskie"], ["Syzyfowe prace"], ["Nad Niemnem"], ["Latarnik"],
+      ["Janko Muzykant"], ["Katarynka"], ["Tango"], ["Granica"], ["Sklepy cynamonowe"], ["Konrad Wallenrod"],
+      ["Ballady i romanse"], ["Bogurodzica"], ["Mistrz i Małgorzata"], ["Opowieść wigilijna"], ["Hobbit"],
+      ["Akademia pana Kleksa"], ["Dzieci z Bullerbyn"], ["Chłopcy z Placu Broni"], ["Szatan z siódmej klasy"],
+      ["Ania z Zielonego Wzgórza"], ["Tajemniczy ogród"], ["Stary człowiek i morze"],
+      ["Cierpienia młodego Wertera"], ["Nie-Boska komedia"], ["Pamiętnik z powstania warszawskiego"],
+      ["Zdążyć przed Panem Bogiem"], ["Rozdziobią nas kruki, wrony"], ["Mitologia"], ["Odyseja"], ["Iliada"],
+      ["Boska komedia"], ["Don Kichot"], ["Hamlet"], ["Skąpiec"], ["Lord Jim"], ["Jądro ciemności"],
+      ["Opowiadania Borowskiego", "Proszę państwa do gazu"], ["Gloria victis"], ["Kamizelka"], ["Ten obcy"],
+      ["Sposób na Alcybiadesa"], ["Dywizjon 303"] 
+    ]
+  },
+  {
+    "id": "programy-komputerowe",
+    "nazwa": "Programy komputerowe",
+    "kategoria": "studia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Word"], ["Excel"], ["PowerPoint"], ["Outlook"], ["OneNote"], ["Access"], ["Photoshop"], ["Illustrator"],
+      ["InDesign"], ["Premiere Pro", "Premiere"], ["After Effects"], ["Lightroom"], ["Paint"], ["Notatnik"],
+      ["GIMP"], ["Blender"], ["AutoCAD"], ["SketchUp"], ["Figma"], ["Canva"], ["Visual Studio Code", "VS Code"],
+      ["Visual Studio"], ["IntelliJ"], ["Eclipse"], ["Notepad++"], ["Google Chrome", "Chrome"], ["Firefox"],
+      ["Edge"], ["Safari"], ["Opera"], ["VLC"], ["Winamp"], ["Audacity"], ["OBS"], ["Total Commander"],
+      ["WinRAR"], ["7-Zip"], ["Adobe Acrobat", "Acrobat", "Adobe Reader"], ["LibreOffice"], ["OpenOffice"],
+      ["Dokumenty Google", "Google Docs"], ["Arkusze Google", "Google Sheets"], ["MATLAB"], ["SPSS"], ["Stata"],
+      ["RStudio"], ["Jupyter"], ["Mathematica"], ["LaTeX"], ["Overleaf"], ["Mendeley"], ["Zotero"], ["Anki"],
+      ["Notion"], ["Obsidian"], ["Trello"], ["Slack"], ["Unity"], ["Unreal Engine"], ["FL Studio"], ["Ableton"],
+      ["GarageBand"], ["CorelDRAW"], ["DaVinci Resolve"], ["Final Cut Pro"], ["iMovie"], ["Windows Media Player"],
+      ["Avast"], ["Kalkulator"], ["Teams"], ["Zoom"], ["Discord"], ["Steam"], ["Spotify"]
+    ]
+  },
+  {
+    "id": "filozofowie",
+    "nazwa": "Filozofowie",
+    "kategoria": "studia",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Sokrates"], ["Platon"], ["Arystoteles"], ["Pitagoras"], ["Heraklit"], ["Parmenides"], ["Demokryt"],
+      ["Epikur"], ["Diogenes"], ["Zenon z Kition"], ["Seneka"], ["Marek Aureliusz"], ["Epiktet"], ["Plotyn"],
+      ["Święty Augustyn", "Augustyn"], ["Tomasz z Akwinu"], ["Ockham"], ["Machiavelli"], ["Kartezjusz", "Descartes"],
+      ["Spinoza"], ["Leibniz"], ["Pascal"], ["Hobbes"], ["Locke"], ["Hume"], ["Berkeley"], ["Rousseau"],
+      ["Wolter", "Voltaire"], ["Monteskiusz", "Montesquieu"], ["Kant"], ["Hegel"], ["Fichte"], ["Schelling"],
+      ["Schopenhauer"], ["Kierkegaard"], ["Nietzsche"], ["Karol Marks", "Marks", "Marx"], ["Engels"],
+      ["John Stuart Mill", "Mill"], ["Bentham"], ["Comte"], ["Husserl"], ["Heidegger"], ["Sartre"], ["Camus"],
+      ["Simone de Beauvoir", "Beauvoir"], ["Wittgenstein"], ["Bertrand Russell", "Russell"], ["Popper"], ["Kuhn"],
+      ["Foucault"], ["Derrida"], ["Hannah Arendt", "Arendt"], ["Habermas"], ["Konfucjusz"], ["Laozi", "Lao-tsy"],
+      ["Kotarbiński"], ["Tatarkiewicz"], ["Ingarden"], ["Kołakowski"], ["Tischner"], ["Bauman"],
+      ["Francis Bacon", "Bacon"], ["Hipatia"], ["Žižek", "Zizek"], ["Tales z Miletu", "Tales"], ["Anaksymander"],
+      ["Protagoras"], ["Anzelm z Canterbury", "Anzelm"], ["Erazm z Rotterdamu", "Erazm"], ["Levinas"]
+    ]
+  }
+]

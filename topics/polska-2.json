@@ -1,0 +1,76 @@
+[
+  {
+    "id": "jeziora-polski",
+    "nazwa": "Jeziora w Polsce",
+    "kategoria": "polska",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Śniardwy"], ["Mamry"], ["Łebsko"], ["Dąbie"], ["Miedwie"], ["Jeziorak"], ["Niegocin"], ["Gardno"],
+      ["Wigry"], ["Drawsko"], ["Hańcza"], ["Gopło"], ["Charzykowskie"], ["Bełdany"], ["Mikołajskie"], ["Tałty"],
+      ["Roś"], ["Wdzydze"], ["Lubie"], ["Morskie Oko"], ["Czarny Staw"], ["Solina", "Jezioro Solińskie"],
+      ["Raduńskie"], ["Powidzkie"], ["Lednica"], ["Ełckie"], ["Kisajno"], ["Dobskie"], ["Łańskie"], ["Jamno"],
+      ["Bukowo"], ["Wielimie"], ["Studzieniczne"], ["Ostrzyckie"], ["Żarnowieckie"], ["Rożnowskie", "Jezioro Rożnowskie"],
+      ["Czorsztyńskie", "Jezioro Czorsztyńskie"], ["Nyskie"], ["Otmuchowskie"], ["Bachotek"], ["Narie"],
+      ["Wielki Staw"], ["Ukiel"], ["Kortowskie"], ["Mausz"]
+    ]
+  },
+  {
+    "id": "zabytki-polski",
+    "nazwa": "Zabytki i atrakcje Polski",
+    "kategoria": "polska",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Wawel"], ["Zamek w Malborku", "Malbork", "Zamek krzyżacki"], ["Kopalnia Soli w Wieliczce", "Wieliczka", "Kopalnia soli"],
+      ["Pałac Kultury i Nauki", "PKiN", "Pałac Kultury"], ["Zamek Królewski w Warszawie", "Zamek Królewski"],
+      ["Łazienki Królewskie", "Łazienki"], ["Pałac w Wilanowie", "Wilanów"], ["Sukiennice"],
+      ["Kościół Mariacki", "Bazylika Mariacka"], ["Jasna Góra"], ["Westerplatte"], ["Żuraw Gdański", "Żuraw"],
+      ["Fontanna Neptuna", "Neptun"], ["Hala Stulecia"], ["Panorama Racławicka"], ["Ostrów Tumski"],
+      ["Krzywa Wieża w Toruniu", "Krzywa Wieża"], ["Zamek Książ", "Książ"], ["Zamek w Niedzicy", "Niedzica"],
+      ["Zamek Czocha", "Czocha"], ["Zamek Ogrodzieniec", "Ogrodzieniec"], ["Krzyżtopór"], ["Zamek w Kórniku", "Kórnik"],
+      ["Biskupin"], ["Kanał Elbląski"], ["Molo w Sopocie", "Molo"], ["Krzywy Domek"], ["Spodek"],
+      ["Kościół Pokoju w Świdnicy", "Kościół Pokoju"], ["Kalwaria Zebrzydowska"], ["Pustynia Błędowska"],
+      ["Morskie Oko"], ["Giewont"], ["Kasprowy Wierch"], ["Śnieżka"], ["Puszcza Białowieska"], ["Wilczy Szaniec"],
+      ["Kopiec Kościuszki"], ["Barbakan"], ["Brama Floriańska"], ["Koziołki poznańskie", "Koziołki"],
+      ["Muzeum Powstania Warszawskiego"], ["Stadion Narodowy"], ["Kolumna Zygmunta"], ["Pomnik Syrenki", "Syrenka"],
+      ["Smok Wawelski"], ["Żelazowa Wola"], ["Maczuga Herkulesa"], ["Dolina Kościeliska"], ["Rynek Główny w Krakowie", "Rynek Główny"],
+      ["Krasnale wrocławskie", "Krasnale"], ["Centrum Nauki Kopernik", "Kopernik"], ["Most Tumski"], ["Zamek w Łańcucie", "Łańcut"]
+    ]
+  },
+  {
+    "id": "imiona-zenskie",
+    "nazwa": "Imiona żeńskie",
+    "kategoria": "polska",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Anna", "Ania"], ["Maria", "Marysia"], ["Katarzyna", "Kasia"], ["Małgorzata", "Gosia"], ["Agnieszka"],
+      ["Barbara", "Basia"], ["Ewa"], ["Krystyna"], ["Elżbieta", "Ela"], ["Zofia", "Zosia"], ["Joanna", "Asia"],
+      ["Magdalena", "Magda"], ["Monika"], ["Aleksandra", "Ola"], ["Natalia"], ["Julia"], ["Zuzanna", "Zuzia"],
+      ["Wiktoria"], ["Oliwia"], ["Maja"], ["Lena"], ["Hanna", "Hania"], ["Amelia"], ["Alicja"], ["Laura"],
+      ["Michalina"], ["Emilia"], ["Pola"], ["Gabriela"], ["Karolina"], ["Paulina"], ["Justyna"], ["Dorota"],
+      ["Beata"], ["Iwona"], ["Renata"], ["Marta"], ["Kinga"], ["Weronika"], ["Martyna"], ["Patrycja"],
+      ["Klaudia"], ["Dominika"], ["Izabela", "Iza"], ["Sylwia"], ["Helena"], ["Jadwiga"], ["Irena"], ["Halina"],
+      ["Danuta"], ["Teresa"], ["Grażyna"], ["Bożena"], ["Urszula", "Ula"], ["Jolanta"], ["Wanda"], ["Stanisława"],
+      ["Kamila"], ["Nikola"], ["Liliana", "Lilianna"], ["Antonina", "Tosia"], ["Jagoda"], ["Ida"], ["Nina"],
+      ["Ada"], ["Iga"], ["Ewelina"], ["Agata"], ["Klara"], ["Marianna"], ["Kornelia"], ["Blanka"], ["Róża"]
+    ]
+  },
+  {
+    "id": "imiona-meskie",
+    "nazwa": "Imiona męskie",
+    "kategoria": "polska",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Jan", "Janek"], ["Piotr", "Piotrek"], ["Andrzej"], ["Krzysztof"], ["Tomasz", "Tomek"], ["Paweł"],
+      ["Michał"], ["Marcin"], ["Marek"], ["Grzegorz"], ["Józef"], ["Łukasz"], ["Adam"], ["Zbigniew"], ["Jerzy"],
+      ["Tadeusz"], ["Mateusz"], ["Dariusz", "Darek"], ["Mariusz"], ["Wojciech", "Wojtek"], ["Ryszard"],
+      ["Jakub", "Kuba"], ["Henryk"], ["Robert"], ["Kazimierz"], ["Jacek"], ["Maciej", "Maciek"], ["Kamil"],
+      ["Janusz"], ["Stanisław", "Staszek"], ["Antoni", "Antek"], ["Franciszek", "Franek"], ["Aleksander", "Olek"],
+      ["Szymon"], ["Filip"], ["Wiktor"], ["Kacper"], ["Bartosz", "Bartek"], ["Dawid"], ["Igor"], ["Oskar"],
+      ["Hubert"], ["Sebastian"], ["Damian"], ["Patryk"], ["Rafał"], ["Przemysław", "Przemek"], ["Artur"],
+      ["Daniel"], ["Karol"], ["Leon"], ["Nikodem"], ["Ignacy"], ["Tymon"], ["Tymoteusz"], ["Stefan"],
+      ["Władysław"], ["Bogdan"], ["Roman"], ["Zdzisław"], ["Edward"], ["Mieczysław"], ["Czesław"], ["Lech"],
+      ["Bolesław"], ["Wiesław"], ["Leszek"], ["Sławomir"], ["Witold"], ["Konrad"], ["Norbert"], ["Emil"],
+      ["Julian"], ["Kajetan"], ["Miłosz"], ["Borys"], ["Gustaw"], ["Albert"], ["Olaf"], ["Bruno"], ["Marian"], ["Eryk"]
+    ]
+  }
+]

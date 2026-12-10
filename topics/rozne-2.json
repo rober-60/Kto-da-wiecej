@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ubrania",
+    "nazwa": "Ubrania i buty",
+    "kategoria": "różne",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Koszulka", "T-shirt"], ["Koszula"], ["Bluza"], ["Sweter"], ["Kurtka"], ["Płaszcz"], ["Marynarka"],
+      ["Kamizelka"], ["Spodnie"], ["Dżinsy", "Jeansy"], ["Szorty", "Spodenki", "Krótkie spodenki"], ["Spódnica"],
+      ["Sukienka"], ["Garnitur"], ["Żakiet"], ["Legginsy"], ["Dres", "Dresy"], ["Piżama"], ["Szlafrok"],
+      ["Majtki"], ["Biustonosz", "Stanik"], ["Skarpetki"], ["Rajstopy"], ["Pończochy"], ["Czapka"], ["Kapelusz"],
+      ["Szalik"], ["Rękawiczki"], ["Krawat"], ["Muszka"], ["Pasek"], ["Trampki"], ["Sneakersy", "Adidasy"],
+      ["Kozaki"], ["Sandały"], ["Klapki"], ["Kalosze"], ["Szpilki"], ["Mokasyny"], ["Polar"], ["Golf"],
+      ["Kardigan"], ["Top"], ["Body"], ["Kombinezon"], ["Parka"], ["Puchówka"], ["Prochowiec", "Trencz"],
+      ["Smoking"], ["Frak"], ["Bluzka"], ["Tunika"], ["Ponczo"], ["Kimono"], ["Sari"], ["Kilt"],
+      ["Czapka z daszkiem", "Bejsbolówka"], ["Beret"], ["Kominiarka"], ["Chusta"], ["Glany"], ["Botki"],
+      ["Baleriny"], ["Japonki"], ["Kąpielówki"], ["Strój kąpielowy", "Bikini"], ["Rękawice"]
+    ]
+  },
+  {
+    "id": "meble-agd",
+    "nazwa": "Meble i wyposażenie domu",
+    "kategoria": "różne",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Stół"], ["Krzesło"], ["Fotel"], ["Kanapa", "Sofa"], ["Łóżko"], ["Szafa"], ["Komoda"], ["Regał"], ["Półka"],
+      ["Biurko"], ["Stolik"], ["Taboret"], ["Ława"], ["Pufa"], ["Szafka nocna"], ["Toaletka"], ["Lustro"],
+      ["Lampa"], ["Żyrandol"], ["Dywan"], ["Zasłony"], ["Firanka"], ["Wieszak"], ["Kredens"], ["Witryna"],
+      ["Materac"], ["Poduszka"], ["Kołdra"], ["Koc"], ["Lodówka"], ["Pralka"], ["Zmywarka"], ["Piekarnik"],
+      ["Kuchenka"], ["Mikrofalówka"], ["Czajnik"], ["Ekspres do kawy", "Ekspres"], ["Toster"], ["Odkurzacz"],
+      ["Żelazko"], ["Telewizor"], ["Wanna"], ["Prysznic"], ["Umywalka"], ["Sedes", "Toaleta"], ["Kaloryfer"],
+      ["Kominek"], ["Zegar"], ["Obraz"], ["Doniczka"], ["Kosz na śmieci"], ["Łóżeczko"], ["Narożnik"],
+      ["Wersalka"], ["Tapczan"], ["Zlew"], ["Okap"], ["Suszarka"], ["Blender"], ["Robot kuchenny"], ["Wentylator"],
+      ["Klimatyzator"], ["Bujany fotel"], ["Szafka"], ["Lampka nocna"]
+    ]
+  },
+  {
+    "id": "narzedzia",
+    "nazwa": "Narzędzia",
+    "kategoria": "różne",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Młotek"], ["Śrubokręt", "Wkrętak"], ["Klucz płaski", "Klucz"], ["Klucz francuski"], ["Kombinerki"],
+      ["Obcęgi"], ["Szczypce"], ["Piła"], ["Piła łańcuchowa"], ["Piła tarczowa"], ["Wiertarka"], ["Wkrętarka"],
+      ["Szlifierka"], ["Pilnik"], ["Dłuto"], ["Siekiera"], ["Łopata"], ["Szpadel"], ["Grabie"], ["Motyka"],
+      ["Widły"], ["Sekator"], ["Nożyce"], ["Nóż"], ["Miarka", "Metrówka", "Taśma miernicza"], ["Poziomica"],
+      ["Kielnia"], ["Pędzel"], ["Wałek"], ["Szpachla"], ["Imadło"], ["Ścisk"], ["Strug"], ["Młot pneumatyczny"],
+      ["Łom"], ["Kilof"], ["Taczka"], ["Drabina"], ["Lutownica"], ["Wyrzynarka"], ["Kosiarka"], ["Podkaszarka"],
+      ["Zszywacz"], ["Przecinak"], ["Suwmiarka"], ["Kątownik"], ["Punktak"], ["Pistolet do kleju"], ["Klucz imbusowy", "Imbus"],
+      ["Gwintownik"], ["Nożyk do tapet"], ["Konewka"]
+    ]
+  },
+  {
+    "id": "gry-planszowe",
+    "nazwa": "Gry planszowe i karciane",
+    "kategoria": "różne",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Szachy"], ["Warcaby"], ["Chińczyk", "Ludo"], ["Monopoly", "Eurobiznes"], ["Scrabble", "Literaki"],
+      ["Catan", "Osadnicy z Catanu"], ["Dixit"], ["Carcassonne"], ["Wsiąść do pociągu", "Ticket to Ride"],
+      ["Cluedo"], ["Twister"], ["Jenga"], ["Dobble"], ["Uno"], ["Grzybobranie"], ["Węże i drabiny"], ["Go"],
+      ["Tryktrak", "Backgammon"], ["Mahjong"], ["Domino"], ["Makao"], ["Wojna"], ["Poker"], ["Brydż"],
+      ["Tysiąc"], ["Oczko", "Blackjack"], ["Remik"], ["Kierki"], ["Pasjans"], ["Państwa-miasta"], ["Kalambury"],
+      ["Mafia"], ["Tajniacy", "Codenames"], ["Splendor"], ["Azul"], ["Pandemia", "Pandemic"],
+      ["Terraformacja Marsa", "Terraforming Mars"], ["Gloomhaven"], ["7 Cudów Świata", "7 Wonders"],
+      ["Sabotażysta"], ["Eksplodujące kotki", "Exploding Kittens"], ["Talisman"], ["Neuroshima Hex"],
+      ["Magiczny miecz"], ["Cytadela"], ["Bang!", "Bang"], ["Munchkin"], ["Ryzyko", "Risk"], ["Statki"],
+      ["Kółko i krzyżyk"], ["Superfarmer"], ["Kolejka"], ["Na skrzydłach", "Wingspan"], ["Tabu"], ["Activity"],
+      ["Pędzące żółwie"], ["Robinson Crusoe"], ["Cashflow"], ["Labirynt"] 
+    ]
+  }
+]

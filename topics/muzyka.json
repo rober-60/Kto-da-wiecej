@@ -1,0 +1,71 @@
+[
+  {
+    "id": "instrumenty",
+    "nazwa": "Instrumenty muzyczne",
+    "kategoria": "muzyka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Gitara", "Gitara elektryczna", "Gitara akustyczna"], ["Gitara basowa", "Bas"], ["Fortepian"],
+      ["Pianino"], ["Keyboard"], ["Syntezator"], ["Organy"], ["Akordeon"], ["Harmonijka", "Harmonijka ustna"],
+      ["Skrzypce"], ["Altówka"], ["Wiolonczela"], ["Kontrabas"], ["Harfa"], ["Flet", "Flet poprzeczny"],
+      ["Flet prosty"], ["Klarnet"], ["Obój"], ["Fagot"], ["Saksofon"], ["Trąbka"], ["Puzon"],
+      ["Waltornia", "Róg"], ["Tuba"], ["Perkusja"], ["Bęben"], ["Werbel"], ["Kotły"], ["Ksylofon"],
+      ["Wibrafon"], ["Marimba"], ["Dzwonki"], ["Trójkąt"], ["Tamburyn"], ["Kastaniety"],
+      ["Talerze", "Czynele"], ["Bongosy"], ["Djembe"], ["Banjo"], ["Mandolina"], ["Ukulele"], ["Lutnia"],
+      ["Cytra"], ["Sitar"], ["Dudy"], ["Okaryna"], ["Didgeridoo"], ["Kalimba"], ["Theremin", "Teremin"],
+      ["Cymbały"], ["Lira korbowa"], ["Klawesyn"], ["Gong"], ["Fujarka"]
+    ]
+  },
+  {
+    "id": "polscy-raperzy",
+    "nazwa": "Polscy raperzy i raperki",
+    "kategoria": "muzyka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Taco Hemingway", "Taco"], ["Quebonafide", "Quebo"], ["Sokół"], ["O.S.T.R.", "Ostr"], ["Peja"],
+      ["Tede"], ["Pezet"], ["Łona"], ["Fisz"], ["Eldo"], ["Mata"], ["Białas"], ["Bedoes"], ["Kizo"],
+      ["Żabson"], ["Szpaku"], ["Young Leosia"], ["Young Multi"], ["Malik Montana"], ["Kękę"], ["Paluch"],
+      ["Otsochodzi"], ["Oki"], ["Kaz Bałagane"], ["Słoń"], ["Kali"], ["Popek"], ["Smolasty"], ["Vienio"],
+      ["Małpa"], ["Abradab"], ["Magik"], ["Rahim"], ["Ten Typ Mes", "Mes"], ["Bisz"], ["VNM"], ["Gedz"],
+      ["Zeamsone"], ["Chivas"], ["Kuban"], ["Sentino"], ["Pih"], ["Hades"], ["Miuosh"], ["Ras"],
+      ["Tymek"], ["Frosti Rege"], ["Waima"], ["Bonson"], ["Kubańczyk"], ["Wac Toja"], ["Gibbs"]
+    ]
+  },
+  {
+    "id": "gatunki-muzyczne",
+    "nazwa": "Gatunki muzyczne",
+    "kategoria": "muzyka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Rock"], ["Pop"], ["Hip-hop", "Hip hop"], ["Rap"], ["Jazz"], ["Blues"], ["Metal", "Heavy metal"],
+      ["Punk", "Punk rock"], ["Techno"], ["House"], ["Trance"], ["Drum and bass", "DnB", "Drum'n'bass"],
+      ["Dubstep"], ["Reggae"], ["Ska"], ["Country"], ["Folk"], ["Disco"], ["Disco polo"], ["Funk"], ["Soul"],
+      ["R&B", "RnB"], ["Gospel"], ["Muzyka klasyczna", "Klasyka"], ["Opera"], ["Grunge"], ["Indie"],
+      ["Emo"], ["Hardcore"], ["K-pop"], ["Trap"], ["Drill"], ["Swing"], ["Bossa nova"], ["Salsa"],
+      ["Tango"], ["Flamenco"], ["Reggaeton"], ["Ambient"], ["Muzyka elektroniczna", "Elektronika"],
+      ["Synthpop"], ["New wave"], ["Rock and roll", "Rock'n'roll"], ["Shoegaze"], ["Lo-fi"], ["EDM"],
+      ["Szanty"], ["Poezja śpiewana"], ["Black metal"], ["Death metal"], ["Thrash metal"], ["Hard rock"],
+      ["Rock progresywny"], ["Muzyka filmowa"], ["Dancehall"], ["Afrobeat"], ["Hyperpop"]
+    ]
+  },
+  {
+    "id": "zespoly-rockowe",
+    "nazwa": "Zespoły rockowe",
+    "kategoria": "muzyka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["The Beatles", "Beatlesi"], ["The Rolling Stones", "Rolling Stones", "Stonesi"], ["Queen"],
+      ["Led Zeppelin"], ["Pink Floyd"], ["AC/DC"], ["Metallica"], ["Nirvana"],
+      ["Guns N' Roses", "Guns n Roses", "Guns and Roses"], ["Aerosmith"], ["Deep Purple"], ["Black Sabbath"],
+      ["Iron Maiden"], ["U2"], ["Red Hot Chili Peppers", "RHCP"], ["Foo Fighters"], ["Linkin Park"],
+      ["Green Day"], ["Muse"], ["Radiohead"], ["Coldplay"], ["Oasis"], ["Arctic Monkeys"], ["The Doors"],
+      ["The Who"], ["Kiss"], ["Bon Jovi"], ["Scorpions"], ["Rammstein"], ["Pearl Jam"], ["Soundgarden"],
+      ["Nickelback"], ["Imagine Dragons"], ["The Killers"], ["Queens of the Stone Age", "QOTSA"],
+      ["System of a Down", "SOAD"], ["Slipknot"], ["Rage Against the Machine", "RATM"], ["Dire Straits"],
+      ["Eagles"], ["Fleetwood Mac"], ["The Cure"], ["Kult"], ["Perfect"], ["Budka Suflera"], ["Lady Pank"],
+      ["Dżem"], ["T.Love"], ["Myslovitz"], ["Hey"], ["Wilki"], ["Republika"], ["Maanam"], ["Coma"],
+      ["Happysad"], ["Lao Che"], ["Strachy na Lachy"], ["Riverside"], ["Bajm"], ["Kombii"], ["Sex Pistols"],
+      ["The Clash"], ["Ramones"], ["Blink-182"], ["Evanescence"], ["Måneskin", "Maneskin"]
+    ]
+  }
+]

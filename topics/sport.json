@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dyscypliny-sportu",
+    "nazwa": "Dyscypliny sportu",
+    "kategoria": "sport",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Piłka nożna", "Futbol"], ["Koszykówka"], ["Siatkówka"], ["Piłka ręczna", "Szczypiorniak"], ["Tenis"],
+      ["Tenis stołowy", "Ping-pong"], ["Badminton"], ["Squash"], ["Golf"], ["Hokej na lodzie", "Hokej"],
+      ["Hokej na trawie"], ["Rugby"], ["Baseball"], ["Krykiet"], ["Futbol amerykański"], ["Pływanie"],
+      ["Skoki do wody"], ["Piłka wodna"], ["Kajakarstwo"], ["Wioślarstwo"], ["Żeglarstwo"], ["Surfing"],
+      ["Kolarstwo"], ["Lekkoatletyka"], ["Boks"], ["Judo"], ["Karate"], ["Taekwondo"], ["Zapasy"], ["MMA"],
+      ["Szermierka"], ["Łucznictwo"], ["Strzelectwo"], ["Gimnastyka"], ["Jeździectwo"], ["Narciarstwo"],
+      ["Skoki narciarskie"], ["Biathlon"], ["Łyżwiarstwo figurowe"], ["Łyżwiarstwo szybkie"], ["Short track"],
+      ["Snowboard"], ["Curling"], ["Bobsleje"], ["Saneczkarstwo"], ["Podnoszenie ciężarów"], ["Triathlon"],
+      ["Pięciobój nowoczesny"], ["Wspinaczka"], ["Skateboarding"], ["Siatkówka plażowa"], ["Żużel"],
+      ["Formuła 1", "F1"], ["Rajdy samochodowe", "Rajdy"], ["Darts", "Rzutki"], ["Snooker"], ["Bilard"],
+      ["Szachy"], ["E-sport"], ["Biegi", "Bieganie"], ["Kulturystyka"], ["Unihokej", "Floorball"],
+      ["Lacrosse"], ["Kickboxing"], ["Sumo"], ["Polo"]
+    ]
+  },
+  {
+    "id": "kluby-pilkarskie",
+    "nazwa": "Kluby piłkarskie z Europy",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Real Madryt", "Real", "Real Madrid"], ["FC Barcelona", "Barcelona", "Barca"],
+      ["Atletico Madryt", "Atletico"], ["Sevilla"], ["Valencia"], ["Villarreal"], ["Athletic Bilbao"],
+      ["Manchester United", "Man Utd"], ["Manchester City", "Man City"], ["Liverpool"], ["Chelsea"],
+      ["Arsenal"], ["Tottenham"], ["Newcastle"], ["Aston Villa"], ["Everton"], ["West Ham"], ["Leeds"],
+      ["Bayern Monachium", "Bayern"], ["Borussia Dortmund", "BVB", "Dortmund"], ["RB Lipsk", "Lipsk"],
+      ["Bayer Leverkusen", "Leverkusen"], ["Schalke 04", "Schalke"], ["Werder Brema"], ["VfB Stuttgart"],
+      ["Juventus", "Juve"], ["AC Milan", "Milan"], ["Inter Mediolan", "Inter"], ["AS Roma", "Roma"],
+      ["Lazio"], ["Napoli"], ["Fiorentina"], ["Atalanta"], ["PSG", "Paris Saint-Germain"],
+      ["Olympique Marsylia", "Marsylia"], ["Olympique Lyon", "Lyon"], ["AS Monaco"],
+      ["Ajax Amsterdam", "Ajax"], ["PSV Eindhoven", "PSV"], ["Feyenoord"], ["Benfica"], ["FC Porto", "Porto"],
+      ["Sporting Lizbona", "Sporting"], ["Celtic"], ["Rangers"], ["Galatasaray"], ["Fenerbahçe"],
+      ["Beşiktaş", "Besiktas"], ["Szachtar Donieck", "Szachtar"], ["Dynamo Kijów"],
+      ["Legia Warszawa", "Legia"], ["Lech Poznań", "Lech"], ["Wisła Kraków"], ["Górnik Zabrze"],
+      ["Raków Częstochowa", "Raków"], ["Cracovia"], ["Jagiellonia Białystok", "Jagiellonia"],
+      ["Pogoń Szczecin", "Pogoń"], ["Śląsk Wrocław"], ["Zenit"], ["Spartak Moskwa"], ["Club Brugge"],
+      ["Anderlecht"], ["Red Bull Salzburg", "Salzburg"], ["Olympiakos"], ["Panathinaikos"],
+      ["Crvena Zvezda", "Czerwona Gwiazda"], ["Slavia Praga"], ["Sparta Praga"]
+    ]
+  },
+  {
+    "id": "polscy-sportowcy",
+    "nazwa": "Polscy sportowcy",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Robert Lewandowski", "Lewandowski", "Lewy"], ["Iga Świątek", "Świątek"], ["Adam Małysz", "Małysz"],
+      ["Kamil Stoch", "Stoch"], ["Justyna Kowalczyk", "Kowalczyk"], ["Otylia Jędrzejczak"],
+      ["Anita Włodarczyk"], ["Robert Korzeniowski", "Korzeniowski"], ["Hubert Hurkacz", "Hurkacz"],
+      ["Agnieszka Radwańska", "Radwańska"], ["Mariusz Pudzianowski", "Pudzianowski", "Pudzian"],
+      ["Jerzy Dudek"], ["Wojciech Szczęsny", "Szczęsny"], ["Zbigniew Boniek", "Boniek"],
+      ["Grzegorz Lato", "Lato"], ["Kazimierz Deyna", "Deyna"], ["Jakub Błaszczykowski", "Błaszczykowski", "Kuba Błaszczykowski"],
+      ["Łukasz Piszczek", "Piszczek"], ["Kamil Glik", "Glik"], ["Piotr Zieliński"], ["Arkadiusz Milik", "Milik"],
+      ["Robert Kubica", "Kubica"], ["Tomasz Gollob", "Gollob"], ["Bartosz Zmarzlik", "Zmarzlik"],
+      ["Andrzej Gołota", "Gołota"], ["Dariusz Michalczewski", "Michalczewski"], ["Tomasz Adamek", "Adamek"],
+      ["Joanna Jędrzejczyk"], ["Jan Błachowicz", "Błachowicz"], ["Mamed Chalidow", "Chalidow"],
+      ["Marcin Gortat", "Gortat"], ["Piotr Małachowski", "Małachowski"], ["Tomasz Majewski", "Majewski"],
+      ["Paweł Fajdek", "Fajdek"], ["Wojciech Nowicki"], ["Natalia Partyka", "Partyka"],
+      ["Irena Szewińska", "Szewińska"], ["Władysław Kozakiewicz", "Kozakiewicz"], ["Leszek Blanik", "Blanik"],
+      ["Maja Włoszczowska", "Włoszczowska"], ["Bartosz Kurek", "Kurek"], ["Wilfredo León", "Leon"],
+      ["Mariusz Wlazły", "Wlazły"], ["Natalia Kaczmarek"], ["Pia Skrzyszowska", "Skrzyszowska"],
+      ["Ewa Swoboda", "Swoboda"], ["Piotr Żyła", "Żyła"], ["Dawid Kubacki", "Kubacki"],
+      ["Kamil Grosicki", "Grosicki"], ["Magda Linette", "Linette"], ["Aleksandra Mirosław", "Mirosław"],
+      ["Ryszard Szurkowski", "Szurkowski"], ["Michał Kwiatkowski", "Kwiatkowski"], ["Rafał Majka", "Majka"],
+      ["Szymon Kołecki", "Kołecki"], ["Jakub Kiwior", "Kiwior"], ["Kamila Lićwinko", "Lićwinko"]
+    ]
+  }
+]

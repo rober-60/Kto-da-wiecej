@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+„Kto da więcej” (working name and folder: Licytacja) is a Polish-language browser party game for 2–10 players. Players bid on how many items from a topic they can name, and the winner of the bid must type that many in a time limit. The game rules, design decisions and roadmap are in `Licytacja – zasady gry i plan.md`. Treat that file as the spec. All UI text, topics and server error messages are in Polish.
+
+## Commands
+
+- `npm start` runs the server on http://localhost:3000 (`PORT` env overrides the port).
+- `npm run dev` runs the server with `node --watch`.
+- `npm run check` runs `tsc` (typecheck only, `noEmit`), then `scripts/check-topics.ts`. The topic validator exits non-zero on a duplicate spelling within a topic. Its "uwaga" lines are informational: they list item pairs close enough that a typo could match the wrong one.
+- `npm test` runs `scripts/simulate.ts`. It spawns the server on port 3999 with `TIME_SCALE=0.2`, then plays a full game with three socket.io-client bots and asserts the rules. This is the only test, and there is no test framework. To check one scenario, edit or trim the script.
+
+There is no build step. Node ≥ 22.18 runs the `.ts` files directly through type stripping. Consequences:
+- Only erasable TypeScript is allowed (`erasableSyntaxOnly`): no enums, no namespaces, no constructor parameter properties.
+- Relative imports must include the `.ts` extension.
+- Type-only imports must use `import type` (`verbatimModuleSyntax`).
+
+On Windows under Git Bash, `npx tsc` can fail with a "node not recognized" error. Use `node node_modules/typescript/bin/tsc` instead.
+
+## Architecture
+
+The server is authoritative. All game state and all timers live in the server process, in memory. Browsers only render the state and send intents. Never move timing, scoring or answer checking to the client.
+
+- **`server/game.ts`, class `Room`**: the entire game state machine for one room. Phases: `lobby → topic → bidding → sold → answering → voting → result → (next round | gameover)`. `sold` is a fixed 2.6 s gap for the client's gavel animation ("po raz pierwszy, po raz drugi, sprzedane!"). It exists so the animation never eats into the answerer's time. The client renders it only once per round, so a state update cannot restart the animation. Key points:
+  - **Actions:** every player action enters through `act(playerId, action)`, a discriminated union `Action`. It returns a Polish error string or `null`.
+  - **Timers:** each phase has a single timer, set by `schedule(ms, fn)`. Pause stores the remaining time and resumes the same callback. All durations are scaled by the `TIME_SCALE` env var, which the simulation test uses.
+  - **Host-chosen durations:** the host sets only two times, in seconds, in `settings.times`: `turn` (the bid decision) and `answerPerItem` (answering time per declared item). The server clamps and rounds them to the ranges in `TIME_RANGES`. All other durations stay fixed in `T`: topic reveal, the answering base (15 s), voting, the review window, the result screen and the disconnect grace period.
+  - **Disconnects:** an absent player counts as a pass in bidding. A player who stays disconnected through the grace period (15 s × `TIME_SCALE`) is removed in the lobby and loses host to another player.
+  - **Walkover:** if only one connected player is left mid-game, `checkAlone()` starts its own timer (`T.alone`, 30 s), separate from the phase timer and the pause. A player coming back cancels it. When it fires, the remaining player wins (`walkover: true`) and becomes host, whatever the scores. When every absent player clicked "Wyjdź" (`left`), the walkover happens at once.
+  - **Voting:** it covers the `pending` answers. It is skipped when it cannot change the outcome. With no pending answers it becomes a short "review" window, so the final answers can still be challenged. A tie in the vote counts in the answerer's favour.
+  - **Tie at game end:** one tiebreak round with only the tied players (`round.tiebreak`).
+  - **What clients get:** `publicState()` is the only thing sent to them. It deliberately leaves out the topic's answer list (anti-cheating), apart from the "missed" sample shown after a round.
+- **`server/index.ts`** sets up Express (static `public/`) and Socket.IO. Socket events:
+  - `create` and `join` (with an ack) put a player in a room.
+  - `act` carries every in-game action.
+  - `leave` removes the player from the room.
+
+  After every action or timer firing, the server broadcasts the full room state (`state` event) to the room.
+- **`server/match.ts`** matches answers to the topic list in this order:
+  1. `normalize`: lowercase, `ł→l`, diacritics stripped, `+→plus`, `#→sharp`, punctuation removed, leading "the " dropped.
+  2. `matchKey`: the normalized text with spaces removed.
+  3. Exact alias lookup.
+  4. Levenshtein typo tolerance: 1 for keys up to 6 characters, 2 for longer ones. Keys of 3 characters or fewer must match exactly.
+- **`server/topics.ts`** loads every `topics/*.json` file at startup. A file holds one topic or an array of topics. Each topic gets a prebuilt match index, and the category list (`CATEGORIES`) is derived from the topics.
+- **`public/app.js`** is a vanilla-JS single-page client (no framework). `render()` picks a screen function by `S.phase`. Most screens rebuild `innerHTML` on every state update. The answering screen is built once per round (`view` key) and then updated in place, so the answer input keeps focus on phones. A `[data-timer]` element is animated from `S.deadline` plus the server clock offset. Clicks are handled by delegation through `data-act` attributes. The lobby settings card is shown only to the host. Two things in the lobby survive these full re-renders: which `<details>` sections are open (tracked in `openDetails`), and a slider being dragged (the `dragging` flag skips lobby renders, and the value is sent only on `change`).
+- **Look (`public/style.css`):** the user chose a retro sticker style:
+  - sky-blue background, yellow elements, thick black outlines and hard offset shadows;
+  - fonts Shrikhand (logo and big headings) and Rubik (everything else), loaded from Google Fonts;
+  - colours live in CSS variables in `:root`, so a future theme only overrides them (e.g. `[data-theme="…"]`);
+  - the logo mark, the bid "burst" and the gavel are inline SVG in `app.js` (`LOGO_MARK`, `BURST`, `GAVEL_SVG`);
+  - `.outlined` gives text the logo's black outline.
+- **Sound and player settings (`public/sound.js`, loaded before `app.js`):** exposes `window.Sfx`.
+  - Sounds are synthesized with Web Audio, with no audio files. The audio context unlocks on the first tap.
+  - `app.js` plays them from state diffs in `sounds(prev, next)`. The 3 s countdown tick comes from `tick()`.
+  - The gear button (`data-act="prefs"`) opens a per-device panel: sound on/off, volume and vibration. It is stored in `localStorage` under `lic.prefs`.
+  - These are personal settings, separate from the host's game settings.
+- **Desktop:** the layout is mobile-first, a single column at most 560 px wide.
+  - At ≥1000 px width, `public/deco.js` draws decorative stickers in the side margins (`.deco`, hidden on phones).
+  - On big screens `#app` is enlarged with CSS `zoom` (`--zoom`: 1.15 at ≥1100×820, 1.3 at ≥1500×980).
+  - During your bidding turn, Space, ↑ or Enter bids the minimum and P or ↓ passes. The hint (`.kbd-hint`) shows only with a fine pointer.
+- **Player identity:** a random token in `sessionStorage`. Refreshing the tab rejoins as the same player, and a new tab becomes a new player. The room code is also in `sessionStorage` and in the `?pokoj=CODE` URL.
+
+## Topics data
+
+Format, as in the spec: `{ id, nazwa, kategoria, trudnosc (1–3), odpowiedzi: string[][] }`. Each inner array is one item. Its first spelling is shown to players, and the rest are aliases. Topics ask for nominative forms, so common inflected or gendered variants go in as aliases. Run `npm run check` after editing topics.
+
+There are 82 topics, in one file per category (`<kategoria>.json`) plus a second batch (`<kategoria>-2.json`). At first the user said about 30 topics were enough for launch. Later they asked for more, so adding topics is welcome. New topics should be spread across the spec's categories and should have many more valid answers than anyone could name.

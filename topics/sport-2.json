@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pilkarze-swiata",
+    "nazwa": "Piłkarze świata (dawni i obecni)",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Lionel Messi", "Messi"], ["Cristiano Ronaldo", "CR7"], ["Pelé", "Pele"], ["Diego Maradona", "Maradona"],
+      ["Zinédine Zidane", "Zidane"], ["Johan Cruyff", "Cruyff"], ["Franz Beckenbauer", "Beckenbauer"],
+      ["Ronaldinho"], ["Kaká", "Kaka"], ["Neymar"], ["Kylian Mbappé", "Mbappé", "Mbappe"],
+      ["Erling Haaland", "Haaland"], ["Mohamed Salah", "Salah"], ["Kevin De Bruyne", "De Bruyne"],
+      ["Luka Modrić", "Modrić"], ["Thierry Henry", "Henry"], ["Zlatan Ibrahimović", "Ibrahimović", "Zlatan"],
+      ["David Beckham", "Beckham"], ["Wayne Rooney", "Rooney"], ["Steven Gerrard", "Gerrard"],
+      ["Frank Lampard", "Lampard"], ["Andrés Iniesta", "Iniesta"], ["Xavi"], ["Sergio Ramos", "Ramos"],
+      ["Iker Casillas", "Casillas"], ["Gianluigi Buffon", "Buffon"], ["Paolo Maldini", "Maldini"],
+      ["Andrea Pirlo", "Pirlo"], ["Francesco Totti", "Totti"], ["Alessandro Del Piero", "Del Piero"],
+      ["Roberto Baggio", "Baggio"], ["Eusébio", "Eusebio"], ["Michel Platini", "Platini"],
+      ["Marco van Basten", "Van Basten"], ["Ruud Gullit", "Gullit"], ["Dennis Bergkamp", "Bergkamp"],
+      ["Arjen Robben", "Robben"], ["Thomas Müller"], ["Manuel Neuer", "Neuer"], ["Miroslav Klose", "Klose"],
+      ["Toni Kroos", "Kroos"], ["Karim Benzema", "Benzema"], ["Antoine Griezmann", "Griezmann"],
+      ["Harry Kane", "Kane"], ["Luis Suárez", "Suárez"], ["Edinson Cavani", "Cavani"], ["Sergio Agüero", "Agüero"],
+      ["Gareth Bale", "Bale"], ["Vinícius Júnior", "Vinicius"], ["Jude Bellingham", "Bellingham"],
+      ["Lamine Yamal", "Yamal"], ["Robert Lewandowski", "Lewandowski"], ["Didier Drogba", "Drogba"],
+      ["Samuel Eto'o", "Eto'o"], ["George Best"], ["Bobby Charlton"], ["Ronaldo Nazário", "Ronaldo Nazario"],
+      ["Romário", "Romario"], ["Rivaldo"], ["Roberto Carlos"], ["Cafu"], ["Lothar Matthäus", "Matthäus"],
+      ["Gerd Müller"], ["Virgil van Dijk", "Van Dijk"], ["Pedri"], ["Ferenc Puskás", "Puskás"]
+    ]
+  },
+  {
+    "id": "tenisisci",
+    "nazwa": "Tenisiści i tenisistki",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Roger Federer", "Federer"], ["Rafael Nadal", "Nadal"], ["Novak Djoković", "Djoković", "Dżoković"],
+      ["Andy Murray", "Murray"], ["Carlos Alcaraz", "Alcaraz"], ["Jannik Sinner", "Sinner"],
+      ["Daniił Miedwiediew", "Miedwiediew", "Medvedev"], ["Alexander Zverev", "Zverev"],
+      ["Stefanos Tsitsipas", "Tsitsipas"], ["Pete Sampras", "Sampras"], ["Andre Agassi", "Agassi"],
+      ["Björn Borg", "Borg"], ["John McEnroe", "McEnroe"], ["Ivan Lendl", "Lendl"], ["Boris Becker", "Becker"],
+      ["Stefan Edberg", "Edberg"], ["Jimmy Connors", "Connors"], ["Rod Laver", "Laver"],
+      ["Serena Williams", "Serena"], ["Venus Williams", "Venus"], ["Steffi Graf", "Graf"],
+      ["Martina Navrátilová", "Navratilova"], ["Chris Evert", "Evert"], ["Monica Seles", "Seles"],
+      ["Maria Szarapowa", "Szarapowa", "Sharapova"], ["Justine Henin", "Henin"], ["Kim Clijsters", "Clijsters"],
+      ["Martina Hingis", "Hingis"], ["Iga Świątek", "Świątek"], ["Agnieszka Radwańska", "Radwańska"],
+      ["Hubert Hurkacz", "Hurkacz"], ["Magda Linette", "Linette"], ["Aryna Sabalenka", "Sabalenka"],
+      ["Coco Gauff", "Gauff"], ["Naomi Osaka", "Osaka"], ["Jelena Rybakina", "Rybakina"],
+      ["Ashleigh Barty", "Barty"], ["Simona Halep", "Halep"], ["Caroline Wozniacki", "Wozniacki"],
+      ["Petra Kvitová", "Kvitova"], ["Wojciech Fibak", "Fibak"], ["Jerzy Janowicz", "Janowicz"],
+      ["Łukasz Kubot", "Kubot"], ["Stan Wawrinka", "Wawrinka"], ["Juan Martín del Potro", "Del Potro"],
+      ["Dominic Thiem", "Thiem"], ["Andy Roddick", "Roddick"], ["Lleyton Hewitt", "Hewitt"],
+      ["Marat Safin", "Safin"], ["Gustavo Kuerten", "Kuerten"]
+    ]
+  },
+  {
+    "id": "druzyny-nba",
+    "nazwa": "Drużyny NBA",
+    "kategoria": "sport",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Los Angeles Lakers", "Lakers"], ["Boston Celtics", "Celtics"], ["Chicago Bulls", "Bulls"],
+      ["Golden State Warriors", "Warriors"], ["Miami Heat", "Heat"], ["San Antonio Spurs", "Spurs"],
+      ["New York Knicks", "Knicks"], ["Brooklyn Nets", "Nets"], ["Philadelphia 76ers", "76ers", "Sixers"],
+      ["Toronto Raptors", "Raptors"], ["Milwaukee Bucks", "Bucks"], ["Cleveland Cavaliers", "Cavaliers", "Cavs"],
+      ["Detroit Pistons", "Pistons"], ["Indiana Pacers", "Pacers"], ["Atlanta Hawks", "Hawks"],
+      ["Charlotte Hornets", "Hornets"], ["Orlando Magic", "Magic"], ["Washington Wizards", "Wizards"],
+      ["Denver Nuggets", "Nuggets"], ["Minnesota Timberwolves", "Timberwolves"],
+      ["Oklahoma City Thunder", "Thunder"], ["Portland Trail Blazers", "Trail Blazers", "Blazers"],
+      ["Utah Jazz", "Jazz"], ["Los Angeles Clippers", "Clippers"], ["Phoenix Suns", "Suns"],
+      ["Sacramento Kings", "Kings"], ["Dallas Mavericks", "Mavericks", "Mavs"], ["Houston Rockets", "Rockets"],
+      ["Memphis Grizzlies", "Grizzlies"], ["New Orleans Pelicans", "Pelicans"]
+    ]
+  },
+  {
+    "id": "sprzet-sportowy",
+    "nazwa": "Sprzęt sportowy",
+    "kategoria": "sport",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Piłka"], ["Rakieta"], ["Paletka", "Rakietka"], ["Lotka"], ["Kij golfowy"], ["Kij hokejowy"], ["Krążek"],
+      ["Rękawice bokserskie"], ["Kask"], ["Ochraniacze"], ["Łyżwy"], ["Narty"], ["Kijki narciarskie", "Kijki"],
+      ["Snowboard", "Deska snowboardowa"], ["Deskorolka"], ["Rolki"], ["Rower"], ["Hantle"], ["Sztanga"],
+      ["Kettlebell", "Odważnik"], ["Skakanka"], ["Mata"], ["Piłka lekarska"], ["Ławeczka"], ["Drążek"],
+      ["Gogle"], ["Czepek"], ["Płetwy"], ["Deska surfingowa"], ["Kajak"], ["Wiosło"], ["Łuk"], ["Strzały"],
+      ["Tarcza"], ["Szpada"], ["Floret"], ["Szabla"], ["Oszczep"], ["Dysk"], ["Młot"], ["Kula"], ["Tyczka"],
+      ["Płotki"], ["Siatka"], ["Kosz"], ["Bramka"], ["Stoper"], ["Gwizdek"], ["Korki", "Buty piłkarskie"],
+      ["Bidon"], ["Sanki"], ["Hulajnoga"], ["Bieżnia"], ["Worek treningowy"], ["Trampolina"], ["Lina"],
+      ["Ergometr wioślarski", "Ergometr"], ["Kolce"], ["Rękawice bramkarskie"], ["Ochraniacz na zęby"]
+    ]
+  }
+]

@@ -1,0 +1,219 @@
+// Symulacja pełnej gry trzema botami na przyspieszonych timerach.
+// Uruchamia serwer na wolnym porcie z TIME_SCALE=0.05 i sprawdza kluczowe zasady.
+import { spawn } from 'node:child_process';
+import { io, type Socket } from 'socket.io-client';
+import { TOPICS } from '../server/topics.ts';
+
+const PORT = 3999;
+const server = spawn(process.execPath, ['server/index.ts'], {
+  env: { ...process.env, PORT: String(PORT), TIME_SCALE: '0.2' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
+await new Promise<void>((resolve) => server.stdout!.on('data', (d) => String(d).includes('działa') && resolve()));
+
+let failures = 0;
+function check(cond: unknown, msg: string) {
+  console.log(`${cond ? 'OK  ' : 'FAIL'} ${msg}`);
+  if (!cond) failures++;
+}
+
+type State = any;
+interface Bot {
+  name: string;
+  token: string;
+  socket: Socket;
+  id: string;
+  state: State;
+  waiters: { pred: (s: State) => boolean; resolve: (s: State) => void }[];
+}
+
+function makeBot(name: string, token = `${name}-token-123456`): Bot {
+  const bot: Bot = { name, token, socket: io(`http://localhost:${PORT}`, { transports: ['websocket'] }), id: '', state: null, waiters: [] };
+  bot.socket.on('state', (s) => {
+    bot.state = s;
+    bot.waiters = bot.waiters.filter((w) => (w.pred(s) ? (w.resolve(s), false) : true));
+  });
+  return bot;
+}
+
+function until(bot: Bot, pred: (s: State) => boolean, timeout = 15000): Promise<State> {
+  if (bot.state && pred(bot.state)) return Promise.resolve(bot.state);
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(`${bot.name}: timeout`)), timeout);
+    bot.waiters.push({ pred, resolve: (s) => (clearTimeout(t), resolve(s)) });
+  });
+}
+
+const emit = (bot: Bot, ev: string, payload: unknown): Promise<any> =>
+  new Promise((resolve) => bot.socket.emit(ev, payload, resolve));
+const act = (bot: Bot, type: string, data: object = {}) => emit(bot, 'act', { type, ...data });
+
+try {
+  const A = makeBot('Ania');
+  const B = makeBot('Bartek');
+  const C = makeBot('Celina');
+
+  const created = await emit(A, 'create', { token: A.token, nick: 'Ania' });
+  check(/^[A-Z]{4}$/.test(created.code), `pokój utworzony z kodem ${created.code}`);
+  A.id = created.playerId;
+  B.id = (await emit(B, 'join', { code: created.code.toLowerCase(), token: B.token, nick: 'Bartek' })).playerId;
+  C.id = (await emit(C, 'join', { code: created.code, token: C.token, nick: 'Celina' })).playerId;
+  const bad = await emit(makeBot('X'), 'join', { code: 'QQQQ', token: 'x-token-123456', nick: 'X' });
+  check(bad.error, `zły kod odrzucony: ${bad.error}`);
+  const notHost = await act(B, 'start');
+  check(notHost.error, 'tylko gospodarz może zacząć');
+
+  await act(A, 'settings', { settings: { categories: ['geografia'] } });
+  await act(A, 'settings', { settings: { times: { answerPerItem: 6, turn: 99 } } });
+  {
+    const st = await until(A, (s) => s.settings.times.answerPerItem === 6);
+    check(st.settings.times.turn === 30, 'czas spoza zakresu przycięty do maksimum (30 s)');
+    check((await act(B, 'settings', { settings: { times: { turn: 5 } } })).error, 'czasy zmienia tylko gospodarz');
+    await act(A, 'settings', { settings: { times: { answerPerItem: 4, turn: 10 } } });
+    await until(A, (s) => s.settings.times.turn === 10);
+  }
+  await act(A, 'start');
+  let s = await until(A, (s) => s.phase === 'topic');
+  check(s.round.starterId === A.id, 'rundę 1 zaczyna pierwszy gracz');
+  check(s.totalRounds === 6, 'gra ma 2 rundy na gracza (6)');
+  check(s.round.topic.kategoria === 'geografia', 'temat z włączonej kategorii');
+  check(!('odpowiedzi' in s.round.topic), 'lista odpowiedzi nie trafia do przeglądarki');
+
+  // --- Runda 1: Ania licytuje 3, reszta pasuje, Ania wymienia ---
+  s = await until(A, (s) => s.phase === 'bidding');
+  check((await act(A, 'pass')).error, 'zaczynający nie może spasować bez stawki');
+  await act(A, 'bid', { amount: 3 });
+  check((await act(B, 'bid', { amount: 3 })).error, 'stawka musi być wyższa o co najmniej 1');
+  await act(B, 'pass');
+  await act(C, 'pass');
+  s = await until(A, (s) => s.phase === 'sold');
+  check(s.round.answererId === A.id, 'koniec licytacji → młotek („sprzedane”)');
+  check((await act(A, 'answer', { text: 'Polska' })).error, 'w trakcie młotka nie da się jeszcze odpowiadać');
+  s = await until(A, (s) => s.phase === 'answering');
+  check(s.round.answererId === A.id && s.round.target === 3, 'Ania wymienia 3');
+
+  const topic = TOPICS.find((t) => t.nazwa === s.round.topic.nazwa)!;
+  const long = topic.odpowiedzi.find((x, i) => i > 0 && x[0].length >= 7)!;
+  const typo = long[0].slice(0, 2) + long[0].slice(3); // jedna litera mniej
+  await act(A, 'answer', { text: topic.odpowiedzi[0][0].toUpperCase() });
+  await act(A, 'answer', { text: topic.odpowiedzi[0][0] });
+  await act(A, 'answer', { text: typo });
+  await act(A, 'answer', { text: 'Xyzzyland' });
+  s = await until(A, (s) => s.round.answers.length === 4);
+  const st = s.round.answers.map((a: any) => a.status).join(',');
+  check(st === 'ok,rejected,ok,pending', `statusy: ok/powtórzenie/literówka/spoza listy → ${st}`);
+  check(s.round.answers[2].display === long[0], `literówka „${typo}” zaliczona jako „${long[0]}”`);
+
+  await act(B, 'challenge', { answerId: 2 });
+  s = await until(A, (s) => s.round.answers[2].status === 'pending');
+  check(s.round.answers[2].challengedBy === 'Bartek', 'Bartek kwestionuje odpowiedź');
+
+  check((await act(A, 'answer', { text: 'test' })).ok, 'odpowiadający dalej może pisać');
+  await act(A, 'finish');
+  s = await until(A, (s) => s.phase === 'voting');
+  check(true, 'koniec wymieniania → głosowanie');
+  // pending: #2 (zakwestionowana), #3 Xyzzyland, #4 test
+  await act(A, 'vote', { answerId: 3, accept: true });
+  await act(B, 'vote', { answerId: 2, accept: true });
+  await act(C, 'vote', { answerId: 2, accept: true });
+  await act(B, 'vote', { answerId: 3, accept: true });
+  await act(C, 'vote', { answerId: 3, accept: false }); // 1:1 → remis dla odpowiadającego
+  await act(B, 'vote', { answerId: 4, accept: false });
+  await act(C, 'vote', { answerId: 4, accept: false });
+  s = await until(A, (s) => s.phase === 'result');
+  check(s.round.answers[3].status === 'ok', 'remis w głosowaniu = zaliczone');
+  check(s.round.answers[4].status === 'rejected', 'większość na nie = odrzucone');
+  check(s.round.result.success && s.players.find((p: any) => p.id === A.id).score === 3, 'Ania +3');
+
+  // --- Runda 2: Bartek 2, Celina 5, Ania pas, Bartek pas → Celina nie daje rady ---
+  await act(A, 'next');
+  s = await until(A, (s) => s.phase === 'bidding' && s.round.no === 2);
+  check(s.round.starterId === B.id, 'rundę 2 zaczyna następny gracz (Bartek)');
+  await act(B, 'bid', { amount: 2 });
+  await act(C, 'bid', { amount: 5 });
+  await act(A, 'pass');
+  await act(B, 'pass');
+  s = await until(A, (s) => s.phase === 'answering');
+  check(s.round.answererId === C.id && s.round.target === 5, 'Celina wymienia 5');
+
+  // Rozłączenie i powrót Celiny z tym samym tokenem.
+  C.socket.disconnect();
+  await until(A, (s) => s.players.find((p: any) => p.id === C.id)?.connected === false);
+  const C2 = makeBot('Celina', C.token);
+  const back = await emit(C2, 'join', { code: created.code, token: C.token, nick: 'ktoś' });
+  check(back.playerId === C.id, 'po powrocie Celina ma to samo id');
+  await act(C2, 'visibility', { hidden: true });
+  s = await until(A, (s) => s.round.awayCount === 1);
+  check(s.players.find((p: any) => p.id === C.id).away, 'wyjście z karty widoczne dla wszystkich');
+  await act(C2, 'visibility', { hidden: false });
+  await act(C2, 'finish');
+  s = await until(A, (s) => s.phase === 'result');
+  const score = (id: string) => s.players.find((p: any) => p.id === id).score;
+  check(!s.round.result.success && score(C.id) === -3, 'Celina −3 (połowa z 5 w górę)');
+  check(s.round.result.secondId === B.id && score(B.id) === 1, 'Bartek +1 za drugą stawkę');
+
+  // --- Pauza ---
+  await act(A, 'next');
+  await until(A, (s) => s.phase === 'topic' && s.round.no === 3);
+  await act(A, 'pause', { paused: true });
+  await new Promise((r) => setTimeout(r, 1500));
+  check(A.state.phase === 'topic' && A.state.paused, 'pauza zatrzymuje timer');
+  await act(A, 'pause', { paused: false });
+
+  // --- Reszta gry sama: zaczynający gra o 1, nikt nic nie wpisuje ---
+  s = await until(A, (s) => s.phase === 'gameover', 150000);
+  check(s.winners.length >= 1, `koniec gry, wygrywa: ${s.winners.map((id: string) => s.players.find((p: any) => p.id === id).nick).join(', ')}`);
+  console.log('Wyniki:', s.players.map((p: any) => `${p.nick} ${p.score}`).join(', '));
+
+  for (const b of [A, B, C2]) b.socket.disconnect();
+
+  // --- Walkower: zostaje jeden gracz ---
+  {
+    const P = makeBot('Piotr', 'Piotr-token-wo1');
+    const Q = makeBot('Kasia', 'Kasia-token-wo1');
+    const R = makeBot('Rysiek', 'Rysiek-token-wo1');
+    const room = await emit(P, 'create', { token: P.token, nick: 'Piotr' });
+    P.id = room.playerId;
+    Q.id = (await emit(Q, 'join', { code: room.code, token: Q.token, nick: 'Kasia' })).playerId;
+    R.id = (await emit(R, 'join', { code: room.code, token: R.token, nick: 'Rysiek' })).playerId;
+    await act(P, 'start');
+    await until(P, (s) => s.phase === 'topic');
+
+    R.socket.emit('leave');
+    let w = await until(P, (s) => s.players.find((p: any) => p.id === R.id)?.connected === false);
+    check(w.phase !== 'gameover' && !w.aloneDeadline, 'po wyjściu jednego z trzech gra toczy się dalej');
+
+    Q.socket.disconnect();
+    w = await until(P, (s) => !!s.aloneDeadline);
+    check(w.phase !== 'gameover', 'po rozłączeniu gra czeka na powrót (odliczanie walkowera)');
+    const Q2 = makeBot('Kasia', Q.token);
+    await emit(Q2, 'join', { code: room.code, token: Q.token, nick: 'Kasia' });
+    w = await until(P, (s) => !s.aloneDeadline);
+    check(w.phase !== 'gameover', 'powrót gracza przerywa odliczanie');
+
+    Q2.socket.disconnect();
+    w = await until(P, (s) => s.phase === 'gameover', 15000);
+    check(w.walkover && w.winners.length === 1 && w.winners[0] === P.id, 'po 30 s (×0,2) Piotr wygrywa walkowerem');
+    P.socket.disconnect();
+
+    // „Wyjdź” jedynego przeciwnika: walkower od razu.
+    const X = makeBot('Xawery', 'Xawery-token-wo2');
+    const Y = makeBot('Yga', 'Yga-token-wo2');
+    const room2 = await emit(X, 'create', { token: X.token, nick: 'Xawery' });
+    X.id = room2.playerId;
+    Y.id = (await emit(Y, 'join', { code: room2.code, token: Y.token, nick: 'Yga' })).playerId;
+    await act(X, 'start');
+    await until(Y, (s) => s.phase === 'topic');
+    X.socket.emit('leave');
+    w = await until(Y, (s) => s.phase === 'gameover', 2000);
+    check(w.walkover && w.winners[0] === Y.id && w.hostId === Y.id, 'po „Wyjdź” gospodarza Yga wygrywa od razu i zostaje gospodarzem');
+    Y.socket.disconnect();
+  }
+} catch (e) {
+  console.error(e);
+  failures++;
+} finally {
+  server.kill();
+}
+console.log(failures ? `\n${failures} błędów` : '\nWszystko działa.');
+process.exit(failures ? 1 : 0);

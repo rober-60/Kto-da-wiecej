@@ -1,0 +1,75 @@
+[
+  {
+    "id": "stolice-swiata",
+    "nazwa": "Stolice państw spoza Europy",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Pekin"], ["Tokio"], ["Seul"], ["Phenian"], ["Ułan Bator"], ["Nowe Delhi", "Delhi"], ["Islamabad"],
+      ["Dhaka", "Dakka"], ["Katmandu"], ["Kabul"], ["Teheran"], ["Bagdad"], ["Damaszek"], ["Bejrut"], ["Amman"],
+      ["Rijad"], ["Sana"], ["Maskat"], ["Abu Zabi"], ["Doha"], ["Kuwejt"], ["Manama"], ["Taszkent"], ["Astana"],
+      ["Biszkek"], ["Duszanbe"], ["Aszchabad"], ["Baku"], ["Erywań"], ["Tbilisi"], ["Bangkok"], ["Hanoi"],
+      ["Wientian"], ["Phnom Penh"], ["Naypyidaw"], ["Kuala Lumpur"], ["Singapur"], ["Dżakarta"], ["Manila"],
+      ["Tajpej"], ["Waszyngton"], ["Ottawa"], ["Meksyk"], ["Hawana"], ["Brasília", "Brasilia"],
+      ["Buenos Aires"], ["Santiago", "Santiago de Chile"], ["Lima"], ["Bogota"], ["Caracas", "Karakas"],
+      ["Quito"], ["La Paz"], ["Montevideo"], ["Asunción"], ["Kair"], ["Trypolis"], ["Tunis"], ["Algier"],
+      ["Rabat"], ["Abudża"], ["Akra"], ["Dakar"], ["Nairobi"], ["Addis Abeba"], ["Kinszasa"], ["Luanda"],
+      ["Pretoria"], ["Harare"], ["Kampala"], ["Chartum"], ["Mogadiszu"], ["Antananarywa"], ["Kigali"],
+      ["Bamako"], ["Niamey"], ["Canberra"], ["Wellington"]
+    ]
+  },
+  {
+    "id": "rzeki-swiata",
+    "nazwa": "Rzeki świata",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Nil"], ["Amazonka"], ["Jangcy"], ["Missisipi", "Mississippi"], ["Missouri"], ["Jenisej"], ["Ob"],
+      ["Lena"], ["Amur"], ["Kongo"], ["Niger"], ["Mekong"], ["Huang He", "Żółta Rzeka"], ["Ganges"], ["Indus"],
+      ["Brahmaputra"], ["Eufrat"], ["Tygrys"], ["Wołga"], ["Dunaj"], ["Ren"], ["Łaba"], ["Odra"], ["Wisła"],
+      ["Sekwana"], ["Loara"], ["Tamiza"], ["Tag"], ["Ebro"], ["Pad"], ["Tyber"], ["Dniepr"], ["Dniestr"],
+      ["Don"], ["Ural"], ["Kolorado", "Colorado"], ["Rio Grande"], ["Jukon"], ["Orinoko"], ["Parana"],
+      ["Zambezi"], ["Limpopo"], ["Oranje"], ["Murray"], ["Jordan"], ["Moza"], ["Rodan"], ["Mozela"],
+      ["Duero"], ["Niemen"], ["Dźwina"], ["Świętego Wawrzyńca", "Rzeka Świętego Wawrzyńca"], ["Irtysz"],
+      ["Syr-daria"], ["Amu-daria"]
+    ]
+  },
+  {
+    "id": "wyspy",
+    "nazwa": "Wyspy",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Grenlandia"], ["Nowa Gwinea"], ["Borneo"], ["Madagaskar"], ["Sumatra"], ["Honsiu", "Honshu"],
+      ["Wielka Brytania"], ["Islandia"], ["Irlandia"], ["Sycylia"], ["Sardynia"], ["Korsyka"], ["Kreta"],
+      ["Cypr"], ["Malta"], ["Majorka"], ["Minorka"], ["Ibiza"], ["Teneryfa"], ["Gran Canaria"], ["Madera"],
+      ["Rodos"], ["Korfu"], ["Santorini"], ["Capri"], ["Bornholm"], ["Gotlandia"], ["Olandia"], ["Rugia"],
+      ["Uznam"], ["Wolin"], ["Hawaje"], ["Jawa"], ["Bali"], ["Sri Lanka", "Cejlon"], ["Tajwan"], ["Kuba"],
+      ["Jamajka"], ["Haiti"], ["Portoryko"], ["Tasmania"], ["Spitsbergen"], ["Zanzibar"], ["Mauritius"],
+      ["Hokkaido"], ["Sachalin"], ["Luzon"], ["Celebes", "Sulawesi"], ["Wyspa Wielkanocna"], ["Ziemia Ognista"],
+      ["Ziemia Baffina", "Baffin"], ["Nowa Fundlandia"], ["Elba"], ["Helgoland"], ["Lampedusa"], ["Mykonos"],
+      ["Zakynthos"], ["Kos"], ["Lanzarote"], ["Fuerteventura"]
+    ]
+  },
+  {
+    "id": "miasta-swiata",
+    "nazwa": "Miasta świata (poza Polską)",
+    "kategoria": "geografia",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Nowy Jork", "New York"], ["Los Angeles"], ["Chicago"], ["Londyn"], ["Paryż"], ["Berlin"], ["Rzym"],
+      ["Madryt"], ["Barcelona"], ["Lizbona"], ["Amsterdam"], ["Wiedeń"], ["Praga"], ["Budapeszt"], ["Moskwa"],
+      ["Kijów"], ["Lwów"], ["Wilno"], ["Tokio"], ["Pekin"], ["Szanghaj"], ["Hongkong"], ["Seul"], ["Bangkok"],
+      ["Singapur"], ["Dubaj"], ["Stambuł"], ["Kair"], ["Sydney"], ["Melbourne"], ["Rio de Janeiro", "Rio"],
+      ["São Paulo", "Sao Paulo"], ["Buenos Aires"], ["Meksyk"], ["Toronto"], ["Vancouver"], ["Montreal"],
+      ["San Francisco"], ["Las Vegas"], ["Miami"], ["Waszyngton"], ["Boston"], ["Seattle"], ["Monachium"],
+      ["Hamburg"], ["Frankfurt"], ["Mediolan"], ["Wenecja"], ["Florencja"], ["Neapol"], ["Marsylia"], ["Lyon"],
+      ["Nicea"], ["Bruksela"], ["Zurych"], ["Genewa"], ["Kopenhaga"], ["Sztokholm"], ["Oslo"], ["Helsinki"],
+      ["Dublin"], ["Edynburg"], ["Manchester"], ["Liverpool"], ["Ateny"], ["Sewilla"], ["Walencja"], ["Porto"],
+      ["Bombaj", "Mumbaj", "Mumbai"], ["Delhi", "Nowe Delhi"], ["Jerozolima"], ["Tel Awiw"], ["Kapsztad"],
+      ["Johannesburg"], ["Lagos"], ["Nairobi"], ["Marrakesz"], ["Hawana"], ["Lima"], ["Bogota"], ["Kioto"],
+      ["Osaka"], ["Hanoi"], ["Manila"], ["Dżakarta"], ["Kuala Lumpur"], ["Teheran"], ["Bagdad"],
+      ["Petersburg", "Sankt Petersburg"], ["Ryga"], ["Tallinn"], ["Mińsk"], ["Bratysława"], ["Kolonia"]
+    ]
+  }
+]

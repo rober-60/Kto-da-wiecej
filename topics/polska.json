@@ -1,0 +1,112 @@
+[
+  {
+    "id": "miasta-polski",
+    "nazwa": "Miasta w Polsce",
+    "kategoria": "polska",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Warszawa"], ["Kraków"], ["Łódź"], ["Wrocław"], ["Poznań"], ["Gdańsk"], ["Szczecin"], ["Bydgoszcz"],
+      ["Lublin"], ["Białystok"], ["Katowice"], ["Gdynia"], ["Częstochowa"], ["Radom"], ["Toruń"],
+      ["Sosnowiec"], ["Rzeszów"], ["Kielce"], ["Gliwice"], ["Olsztyn"], ["Zabrze"], ["Bielsko-Biała"],
+      ["Bytom"], ["Zielona Góra"], ["Rybnik"], ["Ruda Śląska"], ["Opole"], ["Tychy"],
+      ["Gorzów Wielkopolski", "Gorzów"], ["Elbląg"], ["Płock"], ["Dąbrowa Górnicza"], ["Wałbrzych"],
+      ["Włocławek"], ["Tarnów"], ["Chorzów"], ["Koszalin"], ["Kalisz"], ["Legnica"], ["Grudziądz"],
+      ["Słupsk"], ["Jaworzno"], ["Jastrzębie-Zdrój"], ["Nowy Sącz"], ["Jelenia Góra"], ["Siedlce"],
+      ["Mysłowice"], ["Konin"], ["Piotrków Trybunalski", "Piotrków"], ["Inowrocław"], ["Lubin"],
+      ["Ostrów Wielkopolski"], ["Suwałki"], ["Stargard"], ["Gniezno"], ["Głogów"], ["Siemianowice Śląskie"],
+      ["Pabianice"], ["Leszno"], ["Zamość"], ["Łomża"], ["Pruszków"], ["Ełk"], ["Przemyśl"], ["Chełm"],
+      ["Tomaszów Mazowiecki"], ["Mielec"], ["Kołobrzeg"], ["Sopot"], ["Zakopane"], ["Malbork"],
+      ["Świnoujście"], ["Augustów"], ["Giżycko"], ["Sandomierz"], ["Kazimierz Dolny"], ["Wieliczka"],
+      ["Oświęcim"], ["Ostrołęka"], ["Biała Podlaska"], ["Puławy"], ["Krosno"], ["Tczew"], ["Starachowice"],
+      ["Ciechanów"], ["Skierniewice"], ["Żyrardów"], ["Hel"], ["Łeba"], ["Szczytno"], ["Mrągowo"]
+    ]
+  },
+  {
+    "id": "rzeki-polski",
+    "nazwa": "Rzeki w Polsce",
+    "kategoria": "polska",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Wisła"], ["Odra"], ["Warta"], ["Bug"], ["Narew"], ["San"], ["Pilica"], ["Wieprz"], ["Noteć"],
+      ["Bzura"], ["Dunajec"], ["Nysa Łużycka"], ["Nysa Kłodzka"], ["Bóbr"], ["Kwisa"], ["Prosna"], ["Brda"],
+      ["Wda"], ["Drwęca"], ["Łyna"], ["Biebrza"], ["Krzna"], ["Wkra"], ["Liwiec"], ["Wisłok"], ["Wisłoka"],
+      ["Raba"], ["Skawa"], ["Soła"], ["Poprad"], ["Nida"], ["Kamienna"], ["Radomka"], ["Rega"], ["Parsęta"],
+      ["Słupia"], ["Łeba"], ["Gwda"], ["Obra"], ["Barycz"], ["Kaczawa"], ["Bystrzyca"], ["Ślęza"], ["Widawa"],
+      ["Mała Panew"], ["Kłodnica"], ["Olza"], ["Wieprza"], ["Pasłęka"], ["Drawa"], ["Ina"], ["Tanew"],
+      ["Supraśl"], ["Czarna Hańcza"], ["Rospuda"], ["Pisa"], ["Nogat"], ["Motława"], ["Ner"], ["Mroga"],
+      ["Rawka"], ["Wilga"], ["Świder"], ["Jeziorka"]
+    ]
+  },
+  {
+    "id": "wladcy-polski",
+    "nazwa": "Władcy Polski (książęta i królowie)",
+    "kategoria": "polska",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Mieszko I", "Mieszko", "Mieszko 1"], ["Bolesław Chrobry", "Chrobry"], ["Mieszko II", "Mieszko 2", "Mieszko II Lambert"],
+      ["Kazimierz Odnowiciel", "Odnowiciel"], ["Bolesław Śmiały", "Bolesław Szczodry", "Śmiały"],
+      ["Władysław Herman", "Herman"], ["Bolesław Krzywousty", "Krzywousty"], ["Władysław Wygnaniec", "Wygnaniec"],
+      ["Bolesław Kędzierzawy", "Kędzierzawy"], ["Mieszko Stary", "Mieszko III Stary"],
+      ["Kazimierz Sprawiedliwy", "Sprawiedliwy"], ["Leszek Biały"], ["Henryk Brodaty"], ["Henryk Pobożny"],
+      ["Bolesław Wstydliwy", "Wstydliwy"], ["Leszek Czarny"], ["Henryk Probus", "Henryk IV Probus"],
+      ["Przemysł II", "Przemysł"], ["Wacław II"], ["Wacław III"], ["Władysław Łokietek", "Łokietek"],
+      ["Kazimierz Wielki", "Kazimierz III Wielki"], ["Ludwik Węgierski"], ["Jadwiga", "Jadwiga Andegaweńska"],
+      ["Władysław Jagiełło", "Jagiełło"], ["Władysław Warneńczyk", "Warneńczyk"],
+      ["Kazimierz Jagiellończyk", "Kazimierz IV Jagiellończyk"], ["Jan Olbracht", "Olbracht"],
+      ["Aleksander Jagiellończyk"], ["Zygmunt Stary", "Zygmunt I Stary"], ["Zygmunt August", "Zygmunt II August"],
+      ["Henryk Walezy", "Walezy"], ["Anna Jagiellonka"], ["Stefan Batory", "Batory"],
+      ["Zygmunt III Waza", "Zygmunt Waza"], ["Władysław IV Waza", "Władysław IV"], ["Jan Kazimierz", "Jan II Kazimierz"],
+      ["Michał Korybut Wiśniowiecki", "Wiśniowiecki"], ["Jan III Sobieski", "Sobieski"], ["August II Mocny"],
+      ["Stanisław Leszczyński", "Leszczyński"], ["August III Sas"],
+      ["Stanisław August Poniatowski", "Poniatowski", "Stanisław August"]
+    ]
+  },
+  {
+    "id": "polscy-pisarze",
+    "nazwa": "Polscy pisarze i poeci",
+    "kategoria": "polska",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Adam Mickiewicz", "Mickiewicz"], ["Juliusz Słowacki", "Słowacki"], ["Henryk Sienkiewicz", "Sienkiewicz"],
+      ["Bolesław Prus", "Prus"], ["Stefan Żeromski", "Żeromski"], ["Władysław Reymont", "Reymont"],
+      ["Eliza Orzeszkowa", "Orzeszkowa"], ["Maria Konopnicka", "Konopnicka"], ["Jan Kochanowski", "Kochanowski"],
+      ["Mikołaj Rej", "Rej"], ["Ignacy Krasicki", "Krasicki"], ["Aleksander Fredro", "Fredro"],
+      ["Cyprian Kamil Norwid", "Norwid"], ["Zygmunt Krasiński", "Krasiński"], ["Stanisław Wyspiański", "Wyspiański"],
+      ["Witold Gombrowicz", "Gombrowicz"], ["Bruno Schulz", "Schulz"], ["Stanisław Ignacy Witkiewicz", "Witkacy"],
+      ["Czesław Miłosz", "Miłosz"], ["Wisława Szymborska", "Szymborska"], ["Zbigniew Herbert", "Herbert"],
+      ["Tadeusz Różewicz", "Różewicz"], ["Stanisław Lem", "Lem"], ["Andrzej Sapkowski", "Sapkowski"],
+      ["Olga Tokarczuk", "Tokarczuk"], ["Ryszard Kapuściński", "Kapuściński"], ["Sławomir Mrożek", "Mrożek"],
+      ["Julian Tuwim", "Tuwim"], ["Jan Brzechwa", "Brzechwa"], ["Kornel Makuszyński", "Makuszyński"],
+      ["Konstanty Ildefons Gałczyński", "Gałczyński"], ["Krzysztof Kamil Baczyński", "Baczyński"],
+      ["Tadeusz Borowski", "Borowski"], ["Gustaw Herling-Grudziński", "Herling-Grudziński"],
+      ["Jarosław Iwaszkiewicz", "Iwaszkiewicz"], ["Maria Dąbrowska", "Dąbrowska"], ["Zofia Nałkowska", "Nałkowska"],
+      ["Stanisław Barańczak", "Barańczak"], ["Leopold Tyrmand", "Tyrmand"], ["Marek Hłasko", "Hłasko"],
+      ["Tadeusz Konwicki", "Konwicki"], ["Andrzej Stasiuk", "Stasiuk"], ["Jacek Dukaj", "Dukaj"],
+      ["Szczepan Twardoch", "Twardoch"], ["Remigiusz Mróz", "Mróz"], ["Jakub Żulczyk", "Żulczyk"],
+      ["Małgorzata Musierowicz", "Musierowicz"], ["Joanna Chmielewska", "Chmielewska"],
+      ["Józef Ignacy Kraszewski", "Kraszewski"], ["Gabriela Zapolska", "Zapolska"], ["Jan Twardowski", "Twardowski"],
+      ["Edward Stachura", "Stachura"], ["Halina Poświatowska", "Poświatowska"], ["Antoni Słonimski", "Słonimski"],
+      ["Bolesław Leśmian", "Leśmian"], ["Jan Lechoń", "Lechoń"], ["Adam Asnyk", "Asnyk"], ["Ignacy Karpowicz"],
+      ["Dorota Masłowska", "Masłowska"], ["Wiesław Myśliwski", "Myśliwski"]
+    ]
+  },
+  {
+    "id": "polskie-marki",
+    "nazwa": "Polskie marki i firmy",
+    "kategoria": "polska",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Orlen", "PKN Orlen"], ["Allegro"], ["Biedronka"], ["Żabka"], ["Lotos"], ["PKO BP", "PKO"], ["mBank"],
+      ["Inglot"], ["Wedel", "E. Wedel"], ["Wawel"], ["Tymbark"], ["Hortex"], ["Kubuś"], ["Łaciate"],
+      ["Mlekovita"], ["Pudliszki"], ["Winiary"], ["Kamis"], ["Prymat"], ["Sokołów"], ["Tyskie"], ["Żywiec"],
+      ["Lech"], ["Okocim"], ["Żubr"], ["Wyborowa"], ["Żubrówka"], ["Soplica"], ["Reserved"], ["CCC"], ["LPP"],
+      ["Cropp"], ["House"], ["Mohito"], ["Sinsay"], ["4F"], ["Vistula"], ["Wólczanka"], ["Apart"],
+      ["W.Kruk", "Kruk"], ["Ziaja"], ["Eveline"], ["Bielenda"], ["Solaris"], ["Pesa"], ["Ursus"], ["Fakro"],
+      ["Amica"], ["Black Red White", "BRW"], ["Comarch"], ["Asseco"], ["CD Projekt", "CD Projekt Red"],
+      ["Techland"], ["LOT", "PLL LOT"], ["InPost", "Paczkomaty"], ["Polsat"], ["TVN"], ["Grześki"],
+      ["Prince Polo"], ["Ptasie Mleczko"], ["Pepco"], ["Lubella"], ["Tarczyński"], ["Dr Irena Eris", "Irena Eris"],
+      ["Wittchen"], ["Kross"], ["Romet"], ["Empik"], ["Krakus"], ["Dawtona"], ["Bakoma"], ["Piątnica"],
+      ["Krakowski Kredens"], ["PZU"], ["Lisner"], ["Mokate"], ["Oshee"], ["Grycan"]
+    ]
+  }
+]

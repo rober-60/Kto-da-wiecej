@@ -1,0 +1,95 @@
+[
+  {
+    "id": "owoce",
+    "nazwa": "Owoce",
+    "kategoria": "jedzenie",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Jabłko"], ["Gruszka"], ["Śliwka"], ["Wiśnia"], ["Czereśnia"], ["Truskawka"], ["Poziomka"],
+      ["Malina"], ["Jeżyna"], ["Borówka", "Borówka amerykańska"], ["Jagoda"], ["Porzeczka"], ["Agrest"],
+      ["Żurawina"], ["Brzoskwinia"], ["Nektarynka"], ["Morela"], ["Winogrono", "Winogrona"], ["Banan"],
+      ["Pomarańcza"], ["Mandarynka"], ["Cytryna"], ["Limonka"], ["Grejpfrut"], ["Pomelo"], ["Ananas"],
+      ["Mango"], ["Kiwi"], ["Papaja"], ["Marakuja"], ["Granat"], ["Figa"], ["Daktyl"], ["Arbuz"],
+      ["Melon"], ["Kokos"], ["Awokado"], ["Liczi"], ["Persymona", "Kaki"], ["Karambola"], ["Pigwa"],
+      ["Aronia"], ["Pitaja", "Smoczy owoc"], ["Guawa"], ["Kumkwat"], ["Rokitnik"], ["Morwa"]
+    ]
+  },
+  {
+    "id": "warzywa",
+    "nazwa": "Warzywa",
+    "kategoria": "jedzenie",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Marchew", "Marchewka"], ["Pietruszka"], ["Seler"], ["Por"], ["Cebula"], ["Czosnek"],
+      ["Ziemniak", "Kartofel", "Ziemniaki"], ["Burak"], ["Kapusta"], ["Kalafior"], ["Brokuł"],
+      ["Brukselka"], ["Kalarepa"], ["Rzodkiewka"], ["Rzepa"], ["Chrzan"], ["Ogórek"], ["Pomidor"],
+      ["Papryka"], ["Cukinia"], ["Bakłażan", "Oberżyna"], ["Dynia"], ["Kabaczek"], ["Patison"],
+      ["Sałata"], ["Szpinak"], ["Rukola"], ["Jarmuż"], ["Szczaw"], ["Rabarbar"], ["Szparagi", "Szparag"],
+      ["Fasola"], ["Fasolka szparagowa"], ["Groch", "Groszek"], ["Bób"], ["Soczewica"], ["Ciecierzyca"],
+      ["Kukurydza"], ["Koper włoski", "Fenkuł"], ["Pasternak"], ["Topinambur"], ["Batat", "Słodki ziemniak"],
+      ["Karczoch"], ["Cykoria"], ["Endywia"], ["Rzeżucha"], ["Kapusta pekińska"], ["Szalotka"], ["Okra"]
+    ]
+  },
+  {
+    "id": "przyprawy",
+    "nazwa": "Przyprawy i zioła",
+    "kategoria": "jedzenie",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Sól"], ["Pieprz"], ["Papryka"], ["Chili"], ["Cynamon"], ["Goździki", "Goździk"],
+      ["Gałka muszkatołowa"], ["Imbir"], ["Kurkuma"], ["Kmin rzymski", "Kumin"], ["Kminek"],
+      ["Kolendra"], ["Kardamon"], ["Anyż"], ["Badian"], ["Wanilia"], ["Szafran"], ["Ziele angielskie"],
+      ["Liść laurowy", "Liście laurowe", "Laur"], ["Majeranek"], ["Oregano"], ["Bazylia"], ["Tymianek"],
+      ["Rozmaryn"], ["Szałwia"], ["Mięta"], ["Melisa"], ["Koperek", "Koper"], ["Natka pietruszki", "Pietruszka"],
+      ["Lubczyk"], ["Estragon"], ["Cząber"], ["Czosnek niedźwiedzi"], ["Szczypiorek"], ["Gorczyca"],
+      ["Kozieradka"], ["Jałowiec"], ["Curry"], ["Garam masala"], ["Pieprz cayenne", "Cayenne"],
+      ["Wasabi"], ["Trawa cytrynowa"], ["Czarnuszka"], ["Czosnek granulowany", "Czosnek suszony"]
+    ]
+  },
+  {
+    "id": "polskie-dania",
+    "nazwa": "Dania kuchni polskiej",
+    "kategoria": "jedzenie",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Pierogi"], ["Bigos"], ["Żurek"], ["Barszcz czerwony", "Barszcz"], ["Rosół"],
+      ["Kotlet schabowy", "Schabowy"], ["Gołąbki"], ["Placki ziemniaczane"], ["Kopytka"], ["Pyzy"],
+      ["Kluski śląskie"], ["Zrazy"], ["Flaki"], ["Kaszanka"], ["Golonka"], ["Kotlet mielony", "Mielony"],
+      ["Krokiety"], ["Naleśniki"], ["Pączki"], ["Sernik"], ["Makowiec"], ["Szarlotka"], ["Kapuśniak"],
+      ["Zupa ogórkowa", "Ogórkowa"], ["Zupa pomidorowa", "Pomidorowa"], ["Grochówka"], ["Krupnik"],
+      ["Pierogi leniwe", "Leniwe", "Kluski leniwe"], ["Racuchy"], ["Kotlet de volaille", "De volaille"],
+      ["Karp"], ["Śledź", "Śledzie"], ["Gulasz"], ["Fasolka po bretońsku"], ["Mizeria"],
+      ["Sałatka jarzynowa"], ["Czernina"], ["Chłodnik"], ["Kulebiak"], ["Zapiekanka"], ["Oscypek"],
+      ["Pierniki", "Piernik"], ["Faworki", "Chrust"], ["Mazurek"], ["Babka"], ["Kutia"],
+      ["Zupa grzybowa", "Grzybowa"], ["Żeberka"], ["Kartacze", "Cepeliny"], ["Gzik"], ["Kopytka z sosem"]
+    ]
+  },
+  {
+    "id": "makarony",
+    "nazwa": "Rodzaje makaronu",
+    "kategoria": "jedzenie",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Spaghetti"], ["Penne"], ["Fusilli", "Świderki"], ["Farfalle", "Kokardki"], ["Tagliatelle"],
+      ["Fettuccine"], ["Lasagne", "Lazania"], ["Cannelloni"], ["Ravioli"], ["Tortellini"], ["Linguine"],
+      ["Rigatoni"], ["Conchiglie", "Muszelki"], ["Orzo"], ["Gnocchi"], ["Pappardelle"], ["Bucatini"],
+      ["Capellini", "Anielskie włosy"], ["Vermicelli"], ["Ditalini"], ["Orecchiette"], ["Paccheri"],
+      ["Gemelli"], ["Cavatappi"], ["Ziti"], ["Tortiglioni"], ["Nitki"], ["Łazanki"], ["Kolanka"],
+      ["Zacierka"], ["Ramen"], ["Udon"], ["Soba"], ["Makaron ryżowy"], ["Rurki"], ["Gwiazdki"]
+    ]
+  },
+  {
+    "id": "sery",
+    "nazwa": "Rodzaje sera",
+    "kategoria": "jedzenie",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Gouda"], ["Edamski", "Edam"], ["Cheddar"], ["Mozzarella"], ["Parmezan", "Parmigiano"],
+      ["Camembert"], ["Brie"], ["Feta"], ["Gorgonzola"], ["Roquefort"], ["Ricotta"], ["Mascarpone"],
+      ["Emmentaler"], ["Gruyère"], ["Halloumi"], ["Oscypek"], ["Bundz"], ["Bryndza"], ["Twaróg", "Biały ser"],
+      ["Ser koryciński", "Koryciński"], ["Rokpol"], ["Tylżycki"], ["Manchego"], ["Pecorino"],
+      ["Grana Padano"], ["Raclette"], ["Provolone"], ["Burrata"], ["Stilton"], ["Jarlsberg"], ["Maasdam"],
+      ["Leerdammer"], ["Havarti"], ["Serek wiejski", "Cottage"], ["Mimolette"], ["Ser pleśniowy"]
+    ]
+  }
+]

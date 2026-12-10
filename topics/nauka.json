@@ -1,0 +1,110 @@
+[
+  {
+    "id": "pierwiastki",
+    "nazwa": "Pierwiastki chemiczne",
+    "kategoria": "nauka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Wodór"], ["Hel"], ["Lit"], ["Beryl"], ["Bor"], ["Węgiel"], ["Azot"], ["Tlen"], ["Fluor"], ["Neon"],
+      ["Sód"], ["Magnez"], ["Glin", "Aluminium"], ["Krzem"], ["Fosfor"], ["Siarka"], ["Chlor"], ["Argon"],
+      ["Potas"], ["Wapń"], ["Skand"], ["Tytan"], ["Wanad"], ["Chrom"], ["Mangan"], ["Żelazo"], ["Kobalt"],
+      ["Nikiel"], ["Miedź"], ["Cynk"], ["Gal"], ["German"], ["Arsen"], ["Selen"], ["Brom"], ["Krypton"],
+      ["Rubid"], ["Stront"], ["Itr"], ["Cyrkon"], ["Niob"], ["Molibden"], ["Technet"], ["Ruten"], ["Rod"],
+      ["Pallad"], ["Srebro"], ["Kadm"], ["Ind"], ["Cyna"], ["Antymon"], ["Tellur"], ["Jod"], ["Ksenon"],
+      ["Cez"], ["Bar"], ["Lantan"], ["Cer"], ["Prazeodym"], ["Neodym"], ["Promet"], ["Samar"], ["Europ"],
+      ["Gadolin"], ["Terb"], ["Dysproz"], ["Holm"], ["Erb"], ["Tul"], ["Iterb"], ["Lutet"], ["Hafn"],
+      ["Tantal"], ["Wolfram"], ["Ren"], ["Osm"], ["Iryd"], ["Platyna"], ["Złoto"], ["Rtęć"], ["Tal"],
+      ["Ołów"], ["Bizmut"], ["Polon"], ["Astat"], ["Radon"], ["Frans"], ["Rad"], ["Aktyn"], ["Tor"],
+      ["Protaktyn"], ["Uran"], ["Neptun"], ["Pluton"], ["Ameryk"], ["Kiur"], ["Berkel"], ["Kaliforn"],
+      ["Einstein"], ["Ferm"], ["Mendelew"], ["Nobel"], ["Lorens"], ["Rutherford"], ["Dubn"], ["Seaborg"],
+      ["Bohr"], ["Has"], ["Meitner"], ["Darmsztadt"], ["Roentgen"], ["Kopernik"], ["Nihon"], ["Flerow"],
+      ["Moskow"], ["Liwermor"], ["Tenes"], ["Oganeson"]
+    ]
+  },
+  {
+    "id": "ssaki",
+    "nazwa": "Ssaki",
+    "kategoria": "nauka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Pies"], ["Kot"], ["Koń"], ["Krowa"], ["Świnia"], ["Owca"], ["Koza"], ["Królik"], ["Zając"], ["Mysz"],
+      ["Szczur"], ["Chomik"], ["Świnka morska"], ["Wiewiórka"], ["Jeż"], ["Kret"], ["Nietoperz"], ["Wilk"],
+      ["Lis"], ["Niedźwiedź"], ["Ryś"], ["Żubr"], ["Łoś"], ["Jeleń"], ["Sarna"], ["Dzik"], ["Bóbr"], ["Wydra"],
+      ["Borsuk"], ["Kuna"], ["Łasica"], ["Tchórz"], ["Lew"], ["Tygrys"], ["Lampart"], ["Gepard"], ["Jaguar"],
+      ["Puma"], ["Słoń"], ["Żyrafa"], ["Zebra"], ["Hipopotam"], ["Nosorożec"], ["Wielbłąd"], ["Lama"],
+      ["Alpaka"], ["Kangur"], ["Koala"], ["Wombat"], ["Dziobak"], ["Kolczatka"], ["Szympans"], ["Goryl"],
+      ["Orangutan"], ["Pawian"], ["Lemur"], ["Delfin"], ["Wieloryb"], ["Orka"], ["Foka"], ["Mors"],
+      ["Lew morski"], ["Niedźwiedź polarny"], ["Panda"], ["Leniwiec"], ["Mrówkojad"], ["Pancernik"],
+      ["Hiena"], ["Szakal"], ["Surykatka"], ["Mangusta"], ["Renifer"], ["Antylopa"], ["Bawół"], ["Bizon"],
+      ["Jak"], ["Tapir"], ["Okapi"], ["Guziec"], ["Suseł"], ["Świstak"], ["Ryjówka"], ["Kapibara"],
+      ["Jeżozwierz"], ["Nutria"], ["Szop pracz", "Szop"], ["Gnu"], ["Osioł"], ["Muł"], ["Człowiek"]
+    ]
+  },
+  {
+    "id": "ptaki",
+    "nazwa": "Ptaki",
+    "kategoria": "nauka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Wróbel"], ["Sikorka", "Sikora"], ["Kos"], ["Szpak"], ["Gołąb"], ["Wrona"], ["Kruk"], ["Sroka"],
+      ["Gawron"], ["Kawka"], ["Jaskółka"], ["Jerzyk"], ["Bocian"], ["Czapla"], ["Żuraw"], ["Łabędź"],
+      ["Kaczka"], ["Gęś"], ["Mewa"], ["Kormoran"], ["Pelikan"], ["Flaming"], ["Orzeł"], ["Bielik"],
+      ["Sokół"], ["Jastrząb"], ["Myszołów"], ["Sowa"], ["Puszczyk"], ["Puchacz"], ["Płomykówka"],
+      ["Dzięcioł"], ["Kukułka"], ["Słowik"], ["Skowronek"], ["Zięba"], ["Szczygieł"], ["Gil"], ["Dzwoniec"],
+      ["Kowalik"], ["Pliszka"], ["Rudzik"], ["Strzyżyk"], ["Zimorodek"], ["Dudek"], ["Kura", "Kogut"],
+      ["Indyk"], ["Perlica"], ["Paw"], ["Bażant"], ["Kuropatwa"], ["Przepiórka"], ["Struś"], ["Emu"],
+      ["Kiwi"], ["Pingwin"], ["Papuga"], ["Ara"], ["Kakadu"], ["Kanarek"], ["Koliber"], ["Tukan"],
+      ["Albatros"], ["Sęp"], ["Kondor"], ["Czajka"], ["Bekas"], ["Słonka"], ["Cietrzew"], ["Głuszec"],
+      ["Nur"], ["Perkoz"], ["Łyska"], ["Sójka"], ["Wilga"], ["Nandu"], ["Kazuar"], ["Ibis"], ["Marabut"]
+    ]
+  },
+  {
+    "id": "rasy-psow",
+    "nazwa": "Rasy psów",
+    "kategoria": "nauka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Owczarek niemiecki"], ["Labrador", "Labrador retriever"], ["Golden retriever", "Golden"],
+      ["Husky", "Syberian husky"], ["Buldog angielski", "Buldog"], ["Buldog francuski", "Frenchie"], ["Mops"],
+      ["Jamnik"], ["Chihuahua", "Cziłała"], ["Pudel"], ["Beagle"], ["Bokser"], ["Dalmatyńczyk"], ["Doberman"],
+      ["Rottweiler"], ["Yorkshire terrier", "York"], ["Maltańczyk"], ["Shih tzu"], ["Szpic miniaturowy", "Pomeranian"],
+      ["Border collie"], ["Owczarek szkocki", "Collie"], ["Owczarek podhalański"], ["Chart angielski", "Greyhound"],
+      ["Chart polski"], ["Dog niemiecki"], ["Bernardyn"], ["Berneński pies pasterski", "Berneńczyk"],
+      ["Nowofundland"], ["Akita"], ["Shiba inu", "Shiba"], ["Samojed"], ["Malamut"], ["Sznaucer"],
+      ["Cocker spaniel", "Spaniel"], ["Cavalier king charles spaniel", "Cavalier"], ["Seter irlandzki", "Seter"],
+      ["Pointer"], ["Wyżeł"], ["Jack Russell terrier", "Jack Russell"], ["Bulterier"],
+      ["Amstaff", "Amerykański staffordshire terier"], ["Pitbull"], ["Corgi"], ["Basset"],
+      ["Posokowiec", "Bloodhound"], ["Chow chow"], ["Shar pei"], ["Mastif"], ["Cane corso"],
+      ["Owczarek australijski"], ["Owczarek belgijski"], ["Pekińczyk"], ["West highland white terrier", "Westie"],
+      ["Papillon"], ["Charcik włoski"], ["Leonberger"], ["Dog argentyński"], ["Ogar polski"]
+    ]
+  },
+  {
+    "id": "naukowcy",
+    "nazwa": "Słynni naukowcy",
+    "kategoria": "nauka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Albert Einstein", "Einstein"], ["Isaac Newton", "Izaak Newton", "Newton"],
+      ["Maria Skłodowska-Curie", "Skłodowska", "Maria Curie", "Curie"], ["Mikołaj Kopernik", "Kopernik"],
+      ["Galileusz", "Galileo Galilei", "Galileo"], ["Charles Darwin", "Karol Darwin", "Darwin"],
+      ["Nikola Tesla", "Tesla"], ["Thomas Edison", "Edison"], ["Stephen Hawking", "Hawking"], ["Archimedes"],
+      ["Pitagoras"], ["Euklides"], ["Arystoteles"], ["Johannes Kepler", "Kepler"],
+      ["Ludwik Pasteur", "Louis Pasteur", "Pasteur"], ["Aleksander Fleming", "Alexander Fleming", "Fleming"],
+      ["Dmitrij Mendelejew", "Mendelejew"], ["Michael Faraday", "Faraday"], ["James Clerk Maxwell", "Maxwell"],
+      ["Niels Bohr", "Bohr"], ["Max Planck", "Planck"], ["Werner Heisenberg", "Heisenberg"],
+      ["Erwin Schrödinger", "Schrödinger"], ["Richard Feynman", "Feynman"], ["Alan Turing", "Turing"],
+      ["Ada Lovelace", "Lovelace"], ["Grzegorz Mendel", "Gregor Mendel", "Mendel"], ["Robert Koch", "Koch"],
+      ["Zygmunt Freud", "Sigmund Freud", "Freud"], ["Leonardo da Vinci", "Leonardo"], ["Carl Sagan", "Sagan"],
+      ["Enrico Fermi", "Fermi"], ["Ernest Rutherford", "Rutherford"], ["Alfred Nobel", "Nobel"],
+      ["Blaise Pascal", "Pascal"], ["Kartezjusz", "Descartes"], ["Gottfried Leibniz", "Leibniz"],
+      ["Leonhard Euler", "Euler"], ["Carl Friedrich Gauss", "Gauss"], ["Jan Heweliusz", "Heweliusz"],
+      ["Ignacy Łukasiewicz", "Łukasiewicz"], ["Stefan Banach", "Banach"], ["Marian Rejewski", "Rejewski"],
+      ["Kazimierz Funk", "Funk"], ["Hipokrates"], ["Edwin Hubble", "Hubble"], ["Rosalind Franklin"],
+      ["James Watson", "Watson"], ["Francis Crick", "Crick"], ["Robert Oppenheimer", "Oppenheimer"],
+      ["Linus Pauling", "Pauling"], ["Jane Goodall", "Goodall"], ["Antoine Lavoisier", "Lavoisier"],
+      ["Robert Hooke", "Hooke"], ["Tycho Brahe", "Brahe"], ["Wilhelm Röntgen", "Röntgen", "Rentgen"],
+      ["Paul Dirac", "Dirac"], ["Emmy Noether", "Noether"], ["Ptolemeusz"], ["Hypatia"]
+    ]
+  }
+]

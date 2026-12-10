@@ -1,0 +1,73 @@
+[
+  {
+    "id": "polscy-piosenkarze",
+    "nazwa": "Polscy piosenkarze i piosenkarki",
+    "kategoria": "muzyka",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Dawid Podsiadło", "Podsiadło"], ["Sanah"], ["Daria Zawiałow", "Zawiałow"], ["Doda"],
+      ["Edyta Górniak", "Górniak"], ["Maryla Rodowicz", "Rodowicz"], ["Krzysztof Krawczyk", "Krawczyk"],
+      ["Czesław Niemen", "Niemen"], ["Anna Jantar", "Jantar"], ["Kayah"], ["Kasia Kowalska"],
+      ["Ania Dąbrowska"], ["Sylwia Grzeszczak", "Grzeszczak"], ["Margaret"], ["Ewa Farna", "Farna"],
+      ["Michał Szpak", "Szpak"], ["Ralph Kaminski"], ["Krzysztof Zalewski", "Zalewski"], ["Brodka", "Monika Brodka"],
+      ["Kortez"], ["Artur Rojek", "Rojek"], ["Katarzyna Nosowska", "Nosowska", "Kasia Nosowska"],
+      ["Grzegorz Ciechowski", "Ciechowski"], ["Kuba Badach", "Badach"], ["Andrzej Piaseczny", "Piasek", "Piaseczny"],
+      ["Ryszard Rynkowski", "Rynkowski"], ["Zbigniew Wodecki", "Wodecki"], ["Krzysztof Cugowski", "Cugowski"],
+      ["Irena Santor", "Santor"], ["Beata Kozidrak", "Kozidrak"], ["Justyna Steczkowska", "Steczkowska"],
+      ["Natalia Kukulska", "Kukulska"], ["Anna Maria Jopek", "Jopek"], ["Kasia Sochacka", "Sochacka"],
+      ["Viki Gabor"], ["Roksana Węgiel"], ["Blanka"], ["Mrozu"], ["Igo"], ["Vito Bambino"],
+      ["Natalia Szroeder", "Szroeder"], ["Cleo"], ["Halina Frąckowiak", "Frąckowiak"], ["Seweryn Krajewski"],
+      ["Marek Grechuta", "Grechuta"], ["Grzegorz Turnau", "Turnau"], ["Edyta Bartosiewicz", "Bartosiewicz"],
+      ["Anita Lipnicka", "Lipnicka"], ["Tomasz Organek", "Organek"], ["Małgorzata Ostrowska"],
+      ["Zenek Martyniuk", "Zenon Martyniuk", "Martyniuk"], ["Kamil Bednarek", "Bednarek"],
+      ["Natalia Nykiel", "Nykiel"], ["Lanberry"], ["Sarsa"], ["Ania Wyszkoni"], ["Kasia Cerekwicka"]
+    ]
+  },
+  {
+    "id": "zagraniczni-wykonawcy",
+    "nazwa": "Zagraniczni piosenkarze i piosenkarki",
+    "kategoria": "muzyka",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Michael Jackson"], ["Madonna"], ["Elvis Presley", "Elvis"], ["Freddie Mercury"], ["Whitney Houston"],
+      ["Mariah Carey"], ["Céline Dion", "Celine Dion"], ["Beyoncé", "Beyonce"], ["Rihanna"], ["Taylor Swift"],
+      ["Lady Gaga"], ["Adele"], ["Ed Sheeran"], ["Justin Bieber"], ["Billie Eilish"], ["Ariana Grande"],
+      ["Katy Perry"], ["Britney Spears"], ["Christina Aguilera"], ["Shakira"], ["Jennifer Lopez", "J.Lo"],
+      ["Bruno Mars"], ["The Weeknd"], ["Harry Styles"], ["Dua Lipa"], ["Elton John"], ["David Bowie"],
+      ["Frank Sinatra"], ["Stevie Wonder"], ["Prince"], ["Bob Marley"], ["Bob Dylan"], ["Tina Turner"],
+      ["Amy Winehouse"], ["Sia"], ["Pink", "P!nk"], ["Robbie Williams"], ["Sting"], ["Phil Collins"],
+      ["George Michael"], ["Eminem"], ["Drake"], ["Kanye West", "Ye"], ["Snoop Dogg"], ["Jay-Z"],
+      ["Kendrick Lamar"], ["Travis Scott"], ["Post Malone"], ["Olivia Rodrigo"], ["Miley Cyrus"],
+      ["Selena Gomez"], ["Lana Del Rey"], ["Sabrina Carpenter"], ["Shawn Mendes"], ["Lewis Capaldi"],
+      ["Sam Smith"], ["Enrique Iglesias"], ["Ricky Martin"], ["Bad Bunny"], ["Doja Cat"], ["Cher"],
+      ["Aretha Franklin"], ["Ray Charles"], ["Johnny Cash"], ["Chappell Roan"], ["Rosalía", "Rosalia"]
+    ]
+  },
+  {
+    "id": "kompozytorzy",
+    "nazwa": "Kompozytorzy",
+    "kategoria": "muzyka",
+    "trudnosc": 3,
+    "odpowiedzi": [
+      ["Fryderyk Chopin", "Chopin"], ["Wolfgang Amadeusz Mozart", "Mozart"], ["Ludwig van Beethoven", "Beethoven"],
+      ["Jan Sebastian Bach", "Johann Sebastian Bach", "Bach"], ["Antonio Vivaldi", "Vivaldi"],
+      ["Piotr Czajkowski", "Czajkowski"], ["Johannes Brahms", "Brahms"], ["Franz Schubert", "Schubert"],
+      ["Robert Schumann", "Schumann"], ["Felix Mendelssohn", "Mendelssohn"], ["Joseph Haydn", "Haydn"],
+      ["Georg Friedrich Händel", "Händel", "Haendel"], ["Giuseppe Verdi", "Verdi"], ["Giacomo Puccini", "Puccini"],
+      ["Richard Wagner", "Wagner"], ["Johann Strauss", "Strauss"], ["Antonín Dvořák", "Dvořák", "Dworzak"],
+      ["Edvard Grieg", "Grieg"], ["Claude Debussy", "Debussy"], ["Maurice Ravel", "Ravel"],
+      ["Igor Strawiński", "Strawiński", "Stravinsky"], ["Siergiej Rachmaninow", "Rachmaninow"],
+      ["Siergiej Prokofiew", "Prokofiew"], ["Dmitrij Szostakowicz", "Szostakowicz"], ["Gustav Mahler", "Mahler"],
+      ["Franciszek Liszt", "Liszt"], ["Gioachino Rossini", "Rossini"], ["Camille Saint-Saëns", "Saint-Saëns"],
+      ["Georges Bizet", "Bizet"], ["Hector Berlioz", "Berlioz"], ["Stanisław Moniuszko", "Moniuszko"],
+      ["Karol Szymanowski", "Szymanowski"], ["Henryk Wieniawski", "Wieniawski"],
+      ["Krzysztof Penderecki", "Penderecki"], ["Witold Lutosławski", "Lutosławski"],
+      ["Henryk Mikołaj Górecki", "Górecki"], ["Wojciech Kilar", "Kilar"], ["Ignacy Jan Paderewski", "Paderewski"],
+      ["Michał Kleofas Ogiński", "Ogiński"], ["Erik Satie", "Satie"], ["Modest Musorgski", "Musorgski"],
+      ["Nikołaj Rimski-Korsakow", "Rimski-Korsakow"], ["Jean Sibelius", "Sibelius"], ["Philip Glass"],
+      ["Hans Zimmer", "Zimmer"], ["John Williams"], ["Ennio Morricone", "Morricone"],
+      ["Zbigniew Preisner", "Preisner"], ["Jan A.P. Kaczmarek"], ["Ludovico Einaudi", "Einaudi"],
+      ["Claudio Monteverdi", "Monteverdi"], ["Gabriel Fauré", "Fauré"]
+    ]
+  }
+]

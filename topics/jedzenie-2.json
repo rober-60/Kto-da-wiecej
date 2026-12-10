@@ -1,0 +1,70 @@
+[
+  {
+    "id": "dania-swiata",
+    "nazwa": "Dania kuchni świata",
+    "kategoria": "jedzenie",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Pizza"], ["Spaghetti", "Spaghetti bolognese"], ["Lasagne", "Lazania"], ["Risotto"], ["Carbonara"],
+      ["Sushi"], ["Ramen"], ["Pad thai"], ["Curry"], ["Kebab", "Döner", "Doner kebab"], ["Falafel"], ["Hummus"],
+      ["Gyros"], ["Musaka", "Moussaka"], ["Tacos", "Taco"], ["Burrito"], ["Nachos"], ["Quesadilla"],
+      ["Enchilada"], ["Hamburger", "Burger"], ["Hot dog"], ["Paella"], ["Tapas"], ["Gazpacho"],
+      ["Tortilla"], ["Ratatouille"], ["Fondue"], ["Fish and chips"], ["Sznycel wiedeński", "Sznycel"],
+      ["Pielmieni"], ["Chili con carne"], ["Ceviche"], ["Dim sum"], ["Gyoza"], ["Kimchi"], ["Bibimbap"],
+      ["Pho"], ["Sajgonki"], ["Kaczka po pekińsku"], ["Tom yum"], ["Tikka masala", "Kurczak tikka masala"],
+      ["Biryani"], ["Samosa"], ["Szakszuka", "Shakshuka"], ["Kuskus"], ["Tadżin", "Tajine"], ["Poutine"],
+      ["Souvlaki"], ["Tzatziki"], ["Bruschetta"], ["Minestrone"], ["Gnocchi"], ["Chop suey"],
+      ["Kurczak słodko-kwaśny"], ["Teriyaki"], ["Tempura"], ["Onigiri"], ["Chaczapuri"],
+      ["Chinkali"], ["Pljeskavica"], ["Ćevapčići", "Czewapczici"], ["Gulasz węgierski"], ["Langosz"]
+    ]
+  },
+  {
+    "id": "desery",
+    "nazwa": "Słodycze i desery",
+    "kategoria": "jedzenie",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Lody"], ["Tiramisu"], ["Sernik", "Cheesecake"], ["Szarlotka"], ["Brownie"], ["Muffinka", "Muffin"],
+      ["Pączek"], ["Eklerka", "Ekler"], ["Makaroniki", "Makaronik"], ["Beza"], ["Panna cotta"],
+      ["Crème brûlée", "Creme brulee"], ["Tort"], ["Babeczka"], ["Budyń"], ["Kisiel"], ["Galaretka"],
+      ["Gofry", "Gofr"], ["Naleśniki"], ["Czekolada"], ["Pralinki"], ["Cukierki"], ["Lizak"], ["Żelki"],
+      ["Karmel"], ["Chałwa"], ["Marcepan"], ["Piernik", "Pierniczki"], ["Makowiec"], ["Rogal świętomarciński"],
+      ["Napoleonka", "Kremówka"], ["Karpatka"], ["Wuzetka"], ["Rurki z kremem"], ["Ptyś"], ["Baklawa"],
+      ["Churros"], ["Donut", "Pączek amerykański"], ["Cynamonka", "Bułka cynamonowa"], ["Suflet"],
+      ["Mus czekoladowy"], ["Pavlova"], ["Strudel", "Strucla"], ["Sorbet"], ["Krówki"], ["Faworki", "Chrust"],
+      ["Kogel-mogel"], ["Jagodzianka"], ["Drożdżówka"], ["Bajaderka"], ["Mazurek"], ["Fondant"], ["Lava cake"],
+      ["Zefirki"], ["Tartaletka"], ["Cannoli"], ["Mochi"]
+    ]
+  },
+  {
+    "id": "alkohole-drinki",
+    "nazwa": "Napoje alkoholowe i drinki",
+    "kategoria": "jedzenie",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Piwo"], ["Wino"], ["Wódka"], ["Whisky", "Whiskey"], ["Rum"], ["Gin"], ["Tequila"], ["Koniak"],
+      ["Brandy"], ["Likier"], ["Szampan"], ["Prosecco"], ["Cydr"], ["Miód pitny"], ["Nalewka"], ["Absynt"],
+      ["Sake"], ["Soju"], ["Porto"], ["Martini"], ["Mojito"], ["Margarita"], ["Cuba libre"], ["Piña colada", "Pina colada"],
+      ["Sex on the beach"], ["Cosmopolitan"], ["Aperol spritz", "Aperol"], ["Long Island iced tea", "Long Island"],
+      ["Daiquiri"], ["Bloody Mary"], ["Tequila sunrise"], ["Blue lagoon"], ["White Russian"], ["Wściekły pies"],
+      ["Grzaniec", "Grzane wino"], ["Sangria"], ["Ouzo"], ["Rakija"], ["Śliwowica"], ["Bimber"], ["Negroni"],
+      ["Old fashioned"], ["Manhattan"], ["Caipirinha"], ["Gin z tonikiem", "Gin tonic"], ["Mai tai"],
+      ["Moscow mule"], ["Espresso martini"], ["Pisco"], ["Mezcal"], ["Grappa"],
+      ["Wermut"], ["Sherry"] 
+    ]
+  },
+  {
+    "id": "pieczywo",
+    "nazwa": "Rodzaje pieczywa",
+    "kategoria": "jedzenie",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Chleb"], ["Bułka"], ["Bagietka"], ["Rogal", "Rogalik"], ["Croissant"], ["Chałka"], ["Ciabatta"],
+      ["Focaccia"], ["Bajgiel", "Bajgel"], ["Obwarzanek"], ["Precel"], ["Tortilla"], ["Pita"], ["Naan"],
+      ["Lawasz"], ["Chleb żytni"], ["Chleb razowy"], ["Pumpernikiel"], ["Grahamka"], ["Kajzerka"], ["Weka"],
+      ["Maca"], ["Chleb tostowy", "Tost"], ["Brioszka", "Brioche"], ["Bułka maślana"], ["Chleb na zakwasie"],
+      ["Chleb orkiszowy"], ["Podpłomyk"], ["Cebularz"], ["Paluchy", "Paluszki"], ["Chapati"], ["Chleb pszenny"],
+      ["Chleb wieloziarnisty"] 
+    ]
+  }
+]

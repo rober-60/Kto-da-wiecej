@@ -1,0 +1,85 @@
+[
+  {
+    "id": "superbohaterowie",
+    "nazwa": "Superbohaterowie",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Spider-Man", "Człowiek Pająk"], ["Batman"], ["Superman"], ["Iron Man"], ["Kapitan Ameryka", "Captain America"],
+      ["Thor"], ["Hulk"], ["Czarna Wdowa", "Black Widow"], ["Hawkeye"], ["Wonder Woman"], ["Aquaman"],
+      ["Flash"], ["Zielona Latarnia", "Green Lantern"], ["Cyborg"], ["Wolverine"], ["Deadpool"],
+      ["Czarna Pantera", "Black Panther"], ["Doktor Strange", "Doctor Strange"], ["Ant-Man"], ["Osa", "Wasp"],
+      ["Kapitan Marvel", "Captain Marvel"], ["Scarlet Witch", "Wanda"], ["Vision"], ["Falcon"],
+      ["Zimowy Żołnierz", "Winter Soldier", "Bucky"], ["Star-Lord"], ["Groot"], ["Rocket"], ["Gamora"],
+      ["Drax"], ["Daredevil"], ["Punisher"], ["Silver Surfer", "Srebrny Surfer"], ["Storm"], ["Cyclops"],
+      ["Jean Grey"], ["Profesor X", "Profesor Xavier"], ["Gambit"], ["Ghost Rider"], ["Shazam"], ["Robin"],
+      ["Batgirl"], ["Supergirl"], ["Catwoman"], ["Green Arrow", "Zielona Strzała"], ["Moon Knight"],
+      ["Ms. Marvel"], ["She-Hulk"], ["Blade"], ["Hellboy"], ["Nightwing"], ["Beast"], ["Mystique"],
+      ["Nick Fury"], ["Invincible"], ["Homelander"]
+    ]
+  },
+  {
+    "id": "animacje-disney-pixar",
+    "nazwa": "Filmy animowane Disneya i Pixara",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Król Lew"], ["Kraina Lodu", "Frozen"], ["Mała Syrenka"], ["Piękna i Bestia"], ["Aladyn"], ["Mulan"],
+      ["Pocahontas"], ["Herkules"], ["Tarzan"], ["Dzwonnik z Notre Dame"], ["Królewna Śnieżka"],
+      ["Kopciuszek"], ["Śpiąca Królewna"], ["Pinokio"], ["Bambi"], ["Dumbo"], ["Zakochany kundel"],
+      ["101 dalmatyńczyków"], ["Księga dżungli"], ["Piotruś Pan"], ["Alicja w Krainie Czarów"], ["Robin Hood"],
+      ["Lilo i Stitch"], ["Zaplątani"], ["Vaiana", "Moana"], ["Zwierzogród"], ["Big Hero 6"], ["Ralph Demolka"],
+      ["Nasze magiczne Encanto", "Encanto"], ["Raya i ostatni smok"], ["Toy Story"], ["Gdzie jest Nemo", "Nemo"],
+      ["Gdzie jest Dory"], ["Potwory i spółka"], ["Iniemamocni"], ["Auta"], ["Ratatuj"], ["WALL-E"], ["Odlot"],
+      ["W głowie się nie mieści"], ["Coco"], ["Uniwersytet potworny"], ["Dobry dinozaur"], ["Luca"],
+      ["To nie wypanda"], ["Elemental"], ["Co w duszy gra", "Soul"], ["Naprzód"], ["Merida waleczna"],
+      ["Dawno temu w trawie"], ["Bolt"], ["Księżniczka i żaba"], ["Atlantyda"], ["Mój brat niedźwiedź"],
+      ["Nowe szaty króla"], ["Życzenie"], ["Aryskotraci"], ["Lis i pies"]
+    ]
+  },
+  {
+    "id": "polskie-seriale",
+    "nazwa": "Polskie seriale",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Ranczo"], ["M jak miłość"], ["Klan"], ["Na Wspólnej"], ["Plebania"], ["Złotopolscy"],
+      ["Czterdziestolatek"], ["Czterej pancerni i pies"], ["Stawka większa niż życie"], ["Alternatywy 4"],
+      ["Miodowe lata"], ["Świat według Kiepskich", "Kiepscy"], ["Rodzina zastępcza"], ["Ojciec Mateusz"],
+      ["Barwy szczęścia"], ["Pierwsza miłość"], ["Kryminalni"], ["Ekstradycja"], ["Pitbull"], ["Glina"],
+      ["Wataha"], ["1983"], ["Belfer"], ["Rojst"], ["Król"], ["Sexify"], ["Wielka woda"], ["Skazana"],
+      ["Szadź"], ["Przyjaciółki"], ["Rodzinka.pl", "Rodzinka"], ["BrzydUla", "Brzydula"], ["Niania"],
+      ["Magda M."], ["Teraz albo nigdy"], ["Londyńczycy"], ["Dom"], ["Noce i dnie"], ["Janosik"],
+      ["Wojna domowa"], ["Daleko od szosy"], ["Zmiennicy"], ["Lombard. Życie pod presją", "Lombard"],
+      ["Chłopi"], ["Gliniarze"], ["Komisarz Alex"], ["Na dobre i na złe"], ["Blondynka"],
+      ["Krew z krwi"], ["Odwilż"], ["Usta usta"], ["Ślepnąc od świateł"], ["Szpilki na Giewoncie"]
+    ]
+  },
+  {
+    "id": "harry-potter",
+    "nazwa": "Postacie z Harry'ego Pottera",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Harry Potter", "Harry"], ["Hermiona Granger", "Hermiona"], ["Ron Weasley", "Ron"],
+      ["Albus Dumbledore", "Dumbledore"], ["Severus Snape", "Snape"],
+      ["Lord Voldemort", "Voldemort", "Tom Riddle", "Sami-Wiecie-Kto"], ["Rubeus Hagrid", "Hagrid"],
+      ["Draco Malfoy", "Draco"], ["Lucjusz Malfoy", "Lucius Malfoy", "Lucjusz"], ["Narcyza Malfoy", "Narcyza"],
+      ["Syriusz Black", "Syriusz", "Sirius Black"], ["Remus Lupin", "Lupin"], ["Peter Pettigrew", "Glizdogon"],
+      ["Minerwa McGonagall", "McGonagall"], ["Ginny Weasley", "Ginny"], ["Fred Weasley", "Fred"],
+      ["George Weasley", "George"], ["Percy Weasley", "Percy"], ["Bill Weasley"], ["Charlie Weasley"],
+      ["Molly Weasley"], ["Artur Weasley", "Arthur Weasley"], ["Neville Longbottom", "Neville"],
+      ["Luna Lovegood", "Luna"], ["Cedrik Diggory", "Cedric Diggory", "Cedrik"], ["Cho Chang"],
+      ["Zgredek", "Dobby"], ["Stworek"], ["Bellatriks Lestrange", "Bellatriks", "Bellatrix"],
+      ["Dolores Umbridge", "Umbridge"], ["Gilderoy Lockhart", "Lockhart"], ["Argus Filch", "Filch"],
+      ["Pani Norris"], ["Hedwiga"], ["Krzywołap"], ["Alastor Moody", "Szalonooki", "Moody"],
+      ["Nimfadora Tonks", "Tonks"], ["Kingsley Shacklebolt"], ["Horacy Slughorn", "Slughorn"],
+      ["Kwiryniusz Quirrell", "Quirrell"], ["Wiktor Krum", "Krum"], ["Fleur Delacour", "Fleur"],
+      ["Vernon Dursley", "Wuj Vernon"], ["Petunia Dursley", "Ciotka Petunia"], ["Dudley Dursley", "Dudley"],
+      ["Lily Potter"], ["James Potter"], ["Hardodziob"], ["Aragog"], ["Firenzo"], ["Gellert Grindelwald", "Grindelwald"],
+      ["Irytek"], ["Prawie Bezgłowy Nick"], ["Jęcząca Marta"], ["Crabbe"], ["Goyle"],
+      ["Sybilla Trelawney", "Trelawney"], ["Pomona Sprout", "Sprout"], ["Filius Flitwick", "Flitwick"],
+      ["Korneliusz Knot", "Knot"], ["Puszek"], ["Fawkes"], ["Olivander", "Ollivander"]
+    ]
+  }
+]

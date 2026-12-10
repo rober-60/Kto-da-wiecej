@@ -1,0 +1,63 @@
+[
+  {
+    "id": "marki-samochodow",
+    "nazwa": "Marki samochodów",
+    "kategoria": "różne",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Toyota"], ["Volkswagen", "VW"], ["BMW"], ["Mercedes", "Mercedes-Benz"], ["Audi"], ["Opel"], ["Ford"],
+      ["Fiat"], ["Renault"], ["Peugeot"], ["Citroën"], ["Škoda"], ["Seat"], ["Kia"], ["Hyundai"], ["Honda"],
+      ["Mazda"], ["Nissan"], ["Mitsubishi"], ["Subaru"], ["Suzuki"], ["Lexus"], ["Volvo"], ["Saab"], ["Porsche"],
+      ["Ferrari"], ["Lamborghini"], ["Maserati"], ["Alfa Romeo"], ["Lancia"], ["Bugatti"], ["Bentley"],
+      ["Rolls-Royce"], ["Aston Martin"], ["Jaguar"], ["Land Rover"], ["Mini"], ["McLaren"], ["Lotus"],
+      ["Tesla"], ["Chevrolet"], ["Cadillac"], ["Dodge"], ["Jeep"], ["Chrysler"], ["Lincoln"], ["Buick"],
+      ["GMC"], ["Dacia"], ["Lada"], ["FSO"], ["Trabant"], ["Wartburg"], ["Tatra"], ["Smart"], ["Cupra"],
+      ["DS"], ["BYD"], ["Geely"], ["MG"], ["Infiniti"], ["Acura"], ["Polestar"], ["Daewoo"], ["SsangYong", "KGM"],
+      ["Isuzu"], ["Genesis"], ["Pagani"], ["Koenigsegg"], ["Hummer"], ["Tata"], ["Izera"], ["Rivian"],
+      ["Lucid"], ["Chery"], ["Abarth"], ["Alpine"], ["Syrena"]
+    ]
+  },
+  {
+    "id": "zawody",
+    "nazwa": "Zawody",
+    "kategoria": "różne",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Lekarz", "Lekarka"], ["Pielęgniarka", "Pielęgniarz"], ["Nauczyciel", "Nauczycielka"],
+      ["Policjant", "Policjantka"], ["Strażak"], ["Żołnierz"], ["Kucharz", "Kucharka"], ["Kelner", "Kelnerka"],
+      ["Piekarz"], ["Rzeźnik"], ["Fryzjer", "Fryzjerka"], ["Kosmetyczka"], ["Krawiec", "Krawcowa"], ["Szewc"],
+      ["Stolarz"], ["Cieśla"], ["Murarz"], ["Hydraulik"], ["Elektryk"], ["Mechanik"], ["Kierowca"], ["Pilot"],
+      ["Stewardessa", "Steward"], ["Marynarz"], ["Rybak"], ["Rolnik"], ["Ogrodnik"], ["Leśniczy"],
+      ["Weterynarz"], ["Dentysta", "Stomatolog"], ["Farmaceuta"], ["Ratownik medyczny", "Ratownik"],
+      ["Psycholog"], ["Prawnik"], ["Adwokat"], ["Sędzia"], ["Prokurator"], ["Notariusz"], ["Księgowy", "Księgowa"],
+      ["Ekonomista"], ["Bankier"], ["Programista", "Programistka"], ["Informatyk"], ["Inżynier"], ["Architekt"],
+      ["Grafik"], ["Fotograf"], ["Dziennikarz", "Dziennikarka"], ["Pisarz", "Pisarka"], ["Aktor", "Aktorka"],
+      ["Muzyk"], ["Piosenkarz", "Piosenkarka"], ["Tancerz", "Tancerka"], ["Malarz"], ["Rzeźbiarz"],
+      ["Sprzedawca", "Sprzedawczyni"], ["Kasjer", "Kasjerka"], ["Listonosz"], ["Kurier"], ["Magazynier"],
+      ["Sprzątaczka", "Sprzątacz"], ["Ochroniarz"], ["Kominiarz"], ["Górnik"], ["Hutnik"], ["Spawacz"],
+      ["Ślusarz"], ["Tokarz"], ["Zegarmistrz"], ["Jubiler"], ["Bibliotekarz", "Bibliotekarka"], ["Tłumacz"],
+      ["Przewodnik"], ["Ksiądz"], ["Naukowiec"], ["Archeolog"], ["Astronom"], ["Geolog"],
+      ["Astronauta", "Kosmonauta"], ["Detektyw"], ["Sekretarka"], ["Urzędnik"], ["Polityk"], ["Dyplomata"],
+      ["Trener"], ["Barman", "Barmanka"], ["Cukiernik"], ["Opiekunka"], ["Niania"], ["Położna"], ["Chirurg"],
+      ["Youtuber"], ["Influencer"], ["Dekarz"], ["Glazurnik"], ["Kowal"], ["Taksówkarz"], ["Maszynista"]
+    ]
+  },
+  {
+    "id": "kolory",
+    "nazwa": "Kolory i odcienie",
+    "kategoria": "różne",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Czerwony"], ["Niebieski"], ["Zielony"], ["Żółty"], ["Pomarańczowy"], ["Fioletowy"], ["Różowy"],
+      ["Brązowy"], ["Czarny"], ["Biały"], ["Szary"], ["Granatowy"], ["Błękitny"], ["Turkusowy"], ["Beżowy"],
+      ["Bordowy"], ["Złoty"], ["Srebrny"], ["Kremowy"], ["Oliwkowy"], ["Khaki"], ["Łososiowy"], ["Purpurowy"],
+      ["Karmazynowy"], ["Amarantowy"], ["Lila", "Liliowy"], ["Lawendowy"], ["Miętowy"], ["Seledynowy"],
+      ["Morski"], ["Butelkowa zieleń", "Butelkowy"], ["Szmaragdowy"], ["Cyjan"], ["Magenta"], ["Indygo"],
+      ["Ecru"], ["Malinowy"], ["Wiśniowy"], ["Koralowy"], ["Karmelowy"], ["Musztardowy"], ["Cytrynowy"],
+      ["Grafitowy"], ["Antracytowy"], ["Kobaltowy"], ["Ultramaryna"], ["Chabrowy"], ["Fuksja"], ["Rdzawy"],
+      ["Miedziany"], ["Piaskowy"], ["Ceglasty"], ["Kość słoniowa"], ["Śliwkowy"], ["Bakłażanowy"],
+      ["Pistacjowy"], ["Brzoskwiniowy"], ["Szafirowy"], ["Rubinowy"], ["Bursztynowy"], ["Czekoladowy"],
+      ["Mahoniowy"], ["Błotny"], ["Pudrowy róż"]
+    ]
+  }
+]

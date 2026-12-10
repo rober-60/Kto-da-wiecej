@@ -1,0 +1,105 @@
+[
+  {
+    "id": "panstwa-europy",
+    "nazwa": "Państwa Europy",
+    "kategoria": "geografia",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Polska"], ["Niemcy", "RFN"], ["Francja"], ["Hiszpania"], ["Portugalia"], ["Włochy"],
+      ["Wielka Brytania", "UK", "Zjednoczone Królestwo"], ["Irlandia"], ["Islandia"], ["Norwegia"],
+      ["Szwecja"], ["Finlandia"], ["Dania"], ["Estonia"], ["Łotwa"], ["Litwa"], ["Białoruś"],
+      ["Ukraina"], ["Mołdawia"], ["Rumunia"], ["Bułgaria"], ["Grecja"], ["Turcja"], ["Albania"],
+      ["Macedonia Północna", "Macedonia"], ["Kosowo"], ["Serbia"], ["Czarnogóra"],
+      ["Bośnia i Hercegowina", "Bośnia"], ["Chorwacja"], ["Słowenia"], ["Węgry"], ["Słowacja"],
+      ["Czechy", "Republika Czeska"], ["Austria"], ["Szwajcaria"], ["Liechtenstein"], ["Luksemburg"],
+      ["Belgia"], ["Holandia", "Niderlandy"], ["Monako", "Monaco"], ["Andora"], ["San Marino"],
+      ["Watykan"], ["Malta"], ["Cypr"], ["Rosja"]
+    ]
+  },
+  {
+    "id": "stolice-europy",
+    "nazwa": "Stolice państw Europy",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Warszawa"], ["Berlin"], ["Paryż"], ["Madryt"], ["Lizbona"], ["Rzym"], ["Londyn"], ["Dublin"],
+      ["Reykjavik"], ["Oslo"], ["Sztokholm"], ["Helsinki"], ["Kopenhaga"], ["Tallinn", "Tallin"],
+      ["Ryga"], ["Wilno"], ["Mińsk"], ["Kijów"], ["Kiszyniów"], ["Bukareszt"], ["Sofia"], ["Ateny"],
+      ["Ankara"], ["Tirana"], ["Skopje"], ["Prisztina"], ["Belgrad"], ["Podgorica"], ["Sarajewo"],
+      ["Zagrzeb"], ["Lublana"], ["Budapeszt"], ["Bratysława"], ["Praga"], ["Wiedeń"], ["Berno"],
+      ["Vaduz"], ["Luksemburg"], ["Bruksela"], ["Amsterdam"], ["Monako", "Monaco"],
+      ["Andora", "Andora la Vella"], ["San Marino"], ["Watykan"], ["Valletta", "La Valletta"],
+      ["Nikozja"], ["Moskwa"]
+    ]
+  },
+  {
+    "id": "panstwa-afryki",
+    "nazwa": "Państwa Afryki",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Egipt"], ["Libia"], ["Tunezja"], ["Algieria"], ["Maroko"], ["Mauretania"], ["Mali"], ["Niger"],
+      ["Czad"], ["Sudan"], ["Sudan Południowy"], ["Etiopia"], ["Erytrea"], ["Dżibuti"], ["Somalia"],
+      ["Kenia"], ["Uganda"], ["Tanzania"], ["Rwanda"], ["Burundi"],
+      ["Demokratyczna Republika Konga", "DRK", "Kongo-Kinszasa"],
+      ["Kongo", "Republika Konga", "Kongo-Brazzaville"], ["Gabon"], ["Gwinea Równikowa"], ["Kamerun"],
+      ["Republika Środkowoafrykańska", "RŚA"], ["Nigeria"], ["Benin"], ["Togo"], ["Ghana"],
+      ["Wybrzeże Kości Słoniowej", "Côte d'Ivoire"], ["Liberia"], ["Sierra Leone"], ["Gwinea"],
+      ["Gwinea Bissau"], ["Senegal"], ["Gambia"], ["Burkina Faso"],
+      ["Republika Zielonego Przylądka", "Wyspy Zielonego Przylądka", "Cabo Verde"], ["Angola"],
+      ["Zambia"], ["Malawi"], ["Mozambik"], ["Zimbabwe"], ["Botswana"], ["Namibia"],
+      ["RPA", "Republika Południowej Afryki"], ["Lesotho"], ["Eswatini", "Suazi"], ["Madagaskar"],
+      ["Mauritius"], ["Seszele"], ["Komory"], ["Wyspy Świętego Tomasza i Książęca", "Sao Tome i Principe"]
+    ]
+  },
+  {
+    "id": "panstwa-azji",
+    "nazwa": "Państwa Azji",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Chiny"], ["Japonia"], ["Korea Południowa"], ["Korea Północna"], ["Mongolia"], ["Indie"],
+      ["Pakistan"], ["Bangladesz"], ["Nepal"], ["Bhutan"], ["Sri Lanka"], ["Malediwy"], ["Afganistan"],
+      ["Iran"], ["Irak"], ["Syria"], ["Liban"], ["Izrael"], ["Jordania"], ["Arabia Saudyjska"],
+      ["Jemen"], ["Oman"], ["Zjednoczone Emiraty Arabskie", "ZEA", "Emiraty"], ["Katar"], ["Bahrajn"],
+      ["Kuwejt"], ["Turcja"], ["Gruzja"], ["Armenia"], ["Azerbejdżan"], ["Kazachstan"], ["Uzbekistan"],
+      ["Turkmenistan"], ["Kirgistan"], ["Tadżykistan"], ["Rosja"], ["Tajlandia"], ["Wietnam"], ["Laos"],
+      ["Kambodża"], ["Mjanma", "Birma"], ["Malezja"], ["Singapur"], ["Indonezja"], ["Filipiny"],
+      ["Brunei"], ["Timor Wschodni"], ["Tajwan"], ["Palestyna"]
+    ]
+  },
+  {
+    "id": "panstwa-ameryki",
+    "nazwa": "Państwa Ameryki Północnej i Południowej",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Stany Zjednoczone", "USA", "Stany", "Ameryka"], ["Kanada"], ["Meksyk"], ["Gwatemala"],
+      ["Belize"], ["Honduras"], ["Salwador"], ["Nikaragua"], ["Kostaryka"], ["Panama"], ["Kuba"],
+      ["Jamajka"], ["Haiti"], ["Dominikana", "Republika Dominikańska"], ["Bahamy"], ["Barbados"],
+      ["Trynidad i Tobago"], ["Grenada"], ["Dominika"], ["Saint Lucia"], ["Saint Vincent i Grenadyny"],
+      ["Saint Kitts i Nevis"], ["Antigua i Barbuda"], ["Kolumbia"], ["Wenezuela"], ["Gujana"],
+      ["Surinam"], ["Ekwador"], ["Peru"], ["Brazylia"], ["Boliwia"], ["Paragwaj"], ["Urugwaj"],
+      ["Argentyna"], ["Chile"]
+    ]
+  },
+  {
+    "id": "stany-usa",
+    "nazwa": "Stany USA",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Alabama"], ["Alaska"], ["Arizona"], ["Arkansas"], ["Kalifornia", "California"],
+      ["Kolorado", "Colorado"], ["Connecticut"], ["Delaware"], ["Floryda", "Florida"], ["Georgia"],
+      ["Hawaje", "Hawaii"], ["Idaho"], ["Illinois"], ["Indiana"], ["Iowa"], ["Kansas"], ["Kentucky"],
+      ["Luizjana", "Louisiana"], ["Maine"], ["Maryland"], ["Massachusetts"], ["Michigan"], ["Minnesota"],
+      ["Missisipi", "Mississippi"], ["Missouri"], ["Montana"], ["Nebraska"], ["Nevada"], ["New Hampshire"],
+      ["New Jersey"], ["Nowy Meksyk", "New Mexico"], ["Nowy Jork", "New York"],
+      ["Karolina Północna", "North Carolina"], ["Dakota Północna", "North Dakota"], ["Ohio"],
+      ["Oklahoma"], ["Oregon"], ["Pensylwania", "Pennsylvania"], ["Rhode Island"],
+      ["Karolina Południowa", "South Carolina"], ["Dakota Południowa", "South Dakota"], ["Tennessee"],
+      ["Teksas", "Texas"], ["Utah"], ["Vermont"], ["Wirginia", "Virginia"],
+      ["Waszyngton", "Washington"], ["Wirginia Zachodnia", "West Virginia"], ["Wisconsin"], ["Wyoming"]
+    ]
+  }
+]

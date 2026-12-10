@@ -1,0 +1,78 @@
+[
+  {
+    "id": "gry-wideo",
+    "nazwa": "Gry wideo",
+    "kategoria": "internet",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Minecraft"], ["Fortnite"], ["GTA", "Grand Theft Auto", "GTA V", "GTA 5"], ["Wiedźmin", "The Witcher", "Wiedźmin 3"],
+      ["Cyberpunk 2077", "Cyberpunk"], ["The Sims", "Simsy", "Sims"], ["League of Legends", "LoL"],
+      ["Counter-Strike", "CS", "CS:GO", "CS2"], ["Dota 2", "Dota"], ["World of Warcraft", "WoW"],
+      ["Call of Duty", "CoD"], ["FIFA", "EA FC", "EA Sports FC"], ["Tetris"], ["Pac-Man"], ["Super Mario", "Mario"],
+      ["Pokémon", "Pokemon"], ["The Legend of Zelda", "Zelda"], ["Red Dead Redemption", "RDR"],
+      ["Skyrim", "The Elder Scrolls"], ["Fallout"], ["Assassin's Creed"], ["Dark Souls"], ["Elden Ring"],
+      ["Hollow Knight"], ["Among Us"], ["Roblox"], ["Overwatch"], ["Valorant"], ["Apex Legends", "Apex"],
+      ["PUBG"], ["Diablo"], ["StarCraft"], ["Heroes of Might and Magic", "Heroes", "HoMM"], ["Age of Empires"],
+      ["Civilization", "Cywilizacja"], ["Half-Life"], ["Portal"], ["Doom"], ["Tomb Raider"], ["God of War"],
+      ["The Last of Us"], ["Uncharted"], ["Halo"], ["Angry Birds"], ["Candy Crush"], ["Clash of Clans"],
+      ["Clash Royale"], ["Rocket League"], ["Stardew Valley"], ["Terraria"], ["Baldur's Gate"], ["Gothic"],
+      ["Need for Speed", "NFS"], ["Mortal Kombat"], ["Street Fighter"], ["Tekken"], ["Resident Evil"],
+      ["Silent Hill"], ["Hitman"], ["Dying Light"], ["This War of Mine"], ["Frostpunk"], ["Sonic"],
+      ["Crash Bandicoot"], ["Animal Crossing"], ["Mario Kart"], ["Subway Surfers"], ["Brawl Stars"],
+      ["Genshin Impact"], ["Hearthstone"], ["Medal of Honor"], ["Battlefield"], ["The Witness"], ["Celeste"]
+    ]
+  },
+  {
+    "id": "pokemony",
+    "nazwa": "Pokémony",
+    "kategoria": "internet",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Pikachu"], ["Raichu"], ["Bulbasaur"], ["Ivysaur"], ["Venusaur"], ["Charmander"], ["Charmeleon"],
+      ["Charizard"], ["Squirtle"], ["Wartortle"], ["Blastoise"], ["Caterpie"], ["Butterfree"], ["Pidgey"],
+      ["Rattata"], ["Ekans"], ["Arbok"], ["Sandshrew"], ["Nidoran"], ["Clefairy"], ["Vulpix"], ["Ninetales"],
+      ["Jigglypuff"], ["Zubat"], ["Oddish"], ["Psyduck"], ["Growlithe"], ["Arcanine"], ["Poliwag"], ["Abra"],
+      ["Kadabra"], ["Alakazam"], ["Machop"], ["Machamp"], ["Geodude"], ["Golem"], ["Ponyta"], ["Slowpoke"],
+      ["Magnemite"], ["Farfetch'd"], ["Gastly"], ["Haunter"], ["Gengar"], ["Onix"], ["Drowzee"], ["Cubone"],
+      ["Hitmonlee"], ["Hitmonchan"], ["Lickitung"], ["Koffing"], ["Weezing"], ["Chansey"], ["Kangaskhan"],
+      ["Staryu"], ["Starmie"], ["Mr. Mime"], ["Scyther"], ["Jynx"], ["Magikarp"], ["Gyarados"], ["Lapras"],
+      ["Ditto"], ["Eevee"], ["Vaporeon"], ["Jolteon"], ["Flareon"], ["Porygon"], ["Snorlax"], ["Articuno"],
+      ["Zapdos"], ["Moltres"], ["Dratini"], ["Dragonite"], ["Mewtwo"], ["Mew"], ["Meowth"], ["Togepi"],
+      ["Marill"], ["Totodile"], ["Chikorita"], ["Cyndaquil"], ["Mudkip"], ["Torchic"], ["Treecko"],
+      ["Lucario"], ["Greninja"], ["Sylveon"], ["Umbreon"], ["Espeon"], ["Rayquaza"], ["Piplup"], ["Bidoof"]
+    ]
+  },
+  {
+    "id": "skroty-internetowe",
+    "nazwa": "Skróty internetowe (wpisz skrót)",
+    "kategoria": "internet",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["LOL"], ["XD"], ["OMG"], ["BRB"], ["BTW"], ["IMO"], ["IMHO"], ["WTF"], ["FYI"], ["ASAP"], ["IDK"],
+      ["TBH"], ["NVM"], ["THX"], ["PLS", "PLZ"], ["GG"], ["AFK"], ["NP"], ["DM"], ["PW"], ["LMAO"],
+      ["ROTFL", "ROFL"], ["FOMO"], ["YOLO"], ["TL;DR", "TLDR"], ["IRL"], ["POV"], ["NSFW"], ["AMA"], ["ICYMI"],
+      ["SMH"], ["JK"], ["GLHF", "GL HF"], ["WP"], ["OP"], ["BFF"], ["ELI5"], ["FAQ"], ["DIY"], ["NWM"],
+      ["ZW"], ["NMZC"], ["WGL"], ["MSZ"], ["OOTD"], ["TBT"], ["HBD"], ["GN"], ["NPC"], ["OG"],
+      ["GOAT"], ["IKR"], ["ILY"], ["XOXO"], ["CU", "CYA"], ["DND"]
+    ]
+  },
+  {
+    "id": "postacie-z-gier",
+    "nazwa": "Postacie z gier wideo",
+    "kategoria": "internet",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Mario"], ["Luigi"], ["Księżniczka Peach", "Peach"], ["Bowser"], ["Yoshi"], ["Link"], ["Zelda"],
+      ["Ganondorf", "Ganon"], ["Sonic"], ["Tails"], ["Knuckles"], ["Pac-Man"], ["Lara Croft"],
+      ["Geralt z Rivii", "Geralt"], ["Yennefer"], ["Ciri"], ["Jaskier"], ["Triss Merigold", "Triss"],
+      ["Master Chief"], ["Kratos"], ["Steve"], ["Creeper"], ["Kirby"], ["Donkey Kong"], ["Samus Aran", "Samus"],
+      ["Pikachu"], ["Solid Snake", "Snake"], ["Nathan Drake"], ["Ellie"], ["Joel"], ["Arthur Morgan"],
+      ["CJ", "Carl Johnson"], ["Niko Bellic"], ["Trevor Philips", "Trevor"], ["Ezio Auditore", "Ezio"],
+      ["Altaïr", "Altair"], ["Sub-Zero"], ["Scorpion"], ["Ryu"], ["Chun-Li"], ["Crash Bandicoot", "Crash"],
+      ["Spyro"], ["Rayman"], ["Gordon Freeman"], ["GLaDOS"], ["Doomguy", "Doom Slayer"], ["Agent 47"],
+      ["Leon Kennedy", "Leon"], ["Jill Valentine"], ["Cloud Strife", "Cloud"], ["Sephiroth"], ["Bezimienny"],
+      ["Dante"], ["Aloy"], ["Johnny Silverhand"], ["Ratchet"], ["Clank"], ["Sackboy"], ["Shadow"], ["Wario"],
+      ["Tracer"], ["Jinx"], ["Pyramid Head"], ["Shovel Knight"]
+    ]
+  }
+]

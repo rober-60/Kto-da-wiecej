@@ -1,0 +1,121 @@
+[
+  {
+    "id": "seriale-zagraniczne",
+    "nazwa": "Seriale zagraniczne",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Przyjaciele", "Friends"], ["Breaking Bad"], ["Gra o tron", "Game of Thrones"], ["Stranger Things"],
+      ["The Office", "Biuro"], ["Teoria wielkiego podrywu", "The Big Bang Theory"],
+      ["Jak poznałem waszą matkę", "How I Met Your Mother"], ["Simpsonowie", "The Simpsons"],
+      ["Rodzina Soprano", "The Sopranos"], ["Dr House", "House"], ["Chirurdzy", "Grey's Anatomy"],
+      ["Zagubieni", "Lost"], ["Dexter"], ["Skazany na śmierć", "Prison Break"], ["Wiedźmin", "The Witcher"],
+      ["Squid Game"], ["Dom z papieru", "La Casa de Papel"], ["Peaky Blinders"], ["Sherlock"], ["Black Mirror"],
+      ["The Crown"], ["Wednesday"], ["The Last of Us"], ["Ród smoka", "House of the Dragon"],
+      ["The Mandalorian", "Mandalorian"], ["Better Call Saul"], ["The Walking Dead"], ["Narcos"], ["Ozark"],
+      ["Westworld"], ["Euforia", "Euphoria"], ["Sex Education"], ["Rick i Morty", "Rick and Morty"],
+      ["South Park"], ["Głowa rodziny", "Family Guy"], ["Futurama"], ["Seinfeld"], ["Twin Peaks"],
+      ["Z archiwum X", "The X-Files"], ["Doktor Who", "Doctor Who"], ["Mr. Robot"], ["Fargo"],
+      ["Detektyw", "True Detective"], ["The Boys"], ["Bridgertonowie", "Bridgerton"], ["Dark"],
+      ["Plotkara", "Gossip Girl"], ["Seks w wielkim mieście", "Sex and the City"],
+      ["Gotowe na wszystko", "Desperate Housewives"], ["Kości", "Bones"], ["Nie z tego świata", "Supernatural"],
+      ["Wikingowie", "Vikings"], ["Szogun", "Shōgun", "Shogun"], ["Sukcesja", "Succession"],
+      ["Biały Lotos", "The White Lotus"], ["Ted Lasso"], ["Brooklyn 9-9", "Brooklyn Nine-Nine"],
+      ["Współczesna rodzina", "Modern Family"], ["Kochane kłopoty", "Gilmore Girls"], ["Arcane"],
+      ["The Bear"], ["Rozdzielenie", "Severance"], ["Lupin"], ["Dynastia"], ["Pamiętniki wampirów", "The Vampire Diaries"]
+    ]
+  },
+  {
+    "id": "aktorzy-hollywood",
+    "nazwa": "Aktorzy i aktorki z Hollywood",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Leonardo DiCaprio", "DiCaprio"], ["Brad Pitt", "Pitt"], ["Tom Hanks", "Hanks"], ["Tom Cruise", "Cruise"],
+      ["Johnny Depp", "Depp"], ["Robert De Niro", "De Niro"], ["Al Pacino", "Pacino"],
+      ["Morgan Freeman", "Freeman"], ["Denzel Washington"], ["Will Smith"], ["Keanu Reeves", "Reeves"],
+      ["Robert Downey Jr.", "Robert Downey"], ["Scarlett Johansson", "Johansson"], ["Angelina Jolie", "Jolie"],
+      ["Jennifer Aniston", "Aniston"], ["Julia Roberts"], ["Meryl Streep", "Streep"], ["Nicole Kidman", "Kidman"],
+      ["Natalie Portman", "Portman"], ["Anne Hathaway", "Hathaway"], ["Emma Stone"], ["Margot Robbie", "Robbie"],
+      ["Jennifer Lawrence"], ["Zendaya"], ["Timothée Chalamet", "Chalamet"], ["Ryan Gosling", "Gosling"],
+      ["Ryan Reynolds", "Reynolds"], ["Chris Hemsworth", "Hemsworth"], ["Chris Evans"], ["Chris Pratt", "Pratt"],
+      ["Dwayne Johnson", "The Rock"], ["Vin Diesel"], ["Jason Statham", "Statham"],
+      ["Arnold Schwarzenegger", "Schwarzenegger"], ["Sylvester Stallone", "Stallone"], ["Bruce Willis", "Willis"],
+      ["Harrison Ford"], ["Matt Damon", "Damon"], ["Ben Affleck", "Affleck"], ["Christian Bale"],
+      ["Joaquin Phoenix"], ["Heath Ledger", "Ledger"], ["Jack Nicholson", "Nicholson"],
+      ["Anthony Hopkins", "Hopkins"], ["Samuel L. Jackson", "Samuel Jackson"], ["Cillian Murphy"],
+      ["Tom Holland"], ["Daniel Radcliffe", "Radcliffe"], ["Emma Watson"], ["Keira Knightley", "Knightley"],
+      ["Sandra Bullock", "Bullock"], ["Cameron Diaz"], ["Charlize Theron", "Theron"], ["Kate Winslet", "Winslet"],
+      ["Jim Carrey", "Carrey"], ["Adam Sandler", "Sandler"], ["Eddie Murphy"], ["Pedro Pascal"],
+      ["Florence Pugh"], ["Marilyn Monroe", "Monroe"], ["Audrey Hepburn"], ["Clint Eastwood", "Eastwood"],
+      ["Marlon Brando", "Brando"], ["Hugh Jackman", "Jackman"], ["Jake Gyllenhaal", "Gyllenhaal"]
+    ]
+  },
+  {
+    "id": "postacie-z-bajek",
+    "nazwa": "Postacie z bajek i kreskówek",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 1,
+    "odpowiedzi": [
+      ["Myszka Miki", "Miki", "Mickey Mouse"], ["Myszka Minnie", "Minnie"], ["Kaczor Donald", "Donald"],
+      ["Goofy"], ["Pluto"], ["Kubuś Puchatek", "Puchatek"], ["Prosiaczek"], ["Tygrysek"], ["Kłapouchy"],
+      ["Królik Bugs", "Bugs Bunny", "Bugs"], ["Kaczor Daffy", "Daffy"], ["Tweety"], ["Kot Sylwester", "Sylwester"],
+      ["Struś Pędziwiatr"], ["Kojot", "Wile E. Coyote"], ["Tom"], ["Jerry"], ["Scooby-Doo", "Scooby"],
+      ["Kudłaty"], ["Fred Flintstone", "Flintstone"], ["Smerfetka"], ["Papa Smerf"], ["Gargamel"], ["Bolek"],
+      ["Lolek"], ["Reksio"], ["Koziołek Matołek"], ["Miś Uszatek"], ["Krecik"], ["Pszczółka Maja", "Maja"],
+      ["Gucio"], ["Pinokio"], ["Shrek"], ["Osioł"], ["Fiona"], ["Kot w butach"], ["Simba"], ["Mufasa"], ["Skaza"],
+      ["Timon"], ["Pumba"], ["Nemo"], ["Dory"], ["Elsa"], ["Olaf"], ["Stitch"], ["Ariel"], ["Aladyn"], ["Dżin"],
+      ["SpongeBob"], ["Patryk"], ["Skalmar"], ["Pan Krab"], ["Homer Simpson", "Homer"], ["Bart Simpson", "Bart"],
+      ["Lisa Simpson"], ["Marge Simpson", "Marge"], ["Świnka Peppa", "Peppa"], ["Masza"], ["Bob Budowniczy"],
+      ["Strażak Sam"], ["Garfield"], ["Snoopy"], ["Popeye"], ["Różowa Pantera"], ["Chudy", "Woody"],
+      ["Buzz Astral", "Buzz"], ["Zygzak McQueen", "Zygzak"], ["Po", "Kung Fu Panda"], ["Gru"], ["Minionki"],
+      ["Asterix"], ["Obelix"], ["Muminek"], ["Pikachu"], ["Doraemon"]
+    ]
+  },
+  {
+    "id": "gwiezdne-wojny",
+    "nazwa": "Postacie z Gwiezdnych wojen",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Luke Skywalker", "Luke"], ["Darth Vader", "Vader", "Anakin Skywalker", "Anakin"],
+      ["Leia Organa", "Leia", "Księżniczka Leia"], ["Han Solo"], ["Chewbacca", "Chewie"], ["Yoda", "Mistrz Yoda"],
+      ["Obi-Wan Kenobi", "Obi-Wan", "Kenobi"], ["R2-D2"], ["C-3PO"],
+      ["Imperator Palpatine", "Palpatine", "Darth Sidious"], ["Padmé Amidala", "Padme", "Amidala"],
+      ["Qui-Gon Jinn", "Qui-Gon"], ["Darth Maul", "Maul"], ["Hrabia Dooku", "Dooku"], ["Mace Windu", "Windu"],
+      ["Jabba"], ["Boba Fett"], ["Jango Fett"], ["Lando Calrissian", "Lando"], ["Rey"], ["Finn"],
+      ["Poe Dameron", "Poe"], ["Kylo Ren", "Ben Solo"], ["BB-8"], ["Grogu", "Baby Yoda"],
+      ["Din Djarin", "Mandalorianin", "Mando"], ["Ahsoka Tano", "Ahsoka"], ["Generał Grievous", "Grievous"],
+      ["Jar Jar Binks", "Jar Jar"], ["Tarkin", "Wielki Moff Tarkin"], ["Admirał Ackbar", "Ackbar"], ["Snoke"],
+      ["Kapitan Phasma", "Phasma"], ["Jyn Erso"], ["Cassian Andor", "Andor"], ["K-2SO"], ["Wicket"],
+      ["Cad Bane"], ["Rose Tico"], ["Watto"], ["Sebulba"], ["Greedo"], ["Thrawn"], ["Bo-Katan"],
+      ["Saw Gerrera"], ["Kapitan Rex", "Rex"], ["Orson Krennic", "Krennic"], ["Ezra Bridger"], ["Hera Syndulla"]
+    ]
+  },
+  {
+    "id": "polscy-aktorzy",
+    "nazwa": "Polscy aktorzy i aktorki",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "odpowiedzi": [
+      ["Bogusław Linda", "Linda"], ["Cezary Pazura", "Pazura"], ["Marek Kondrat", "Kondrat"],
+      ["Daniel Olbrychski", "Olbrychski"], ["Andrzej Seweryn", "Seweryn"], ["Janusz Gajos", "Gajos"],
+      ["Jerzy Stuhr"], ["Maciej Stuhr"], ["Zbigniew Zamachowski", "Zamachowski"], ["Krystyna Janda", "Janda"],
+      ["Maja Ostaszewska", "Ostaszewska"], ["Agata Kulesza", "Kulesza"], ["Agnieszka Grochowska", "Grochowska"],
+      ["Joanna Kulig", "Kulig"], ["Magdalena Cielecka", "Cielecka"], ["Małgorzata Kożuchowska", "Kożuchowska"],
+      ["Katarzyna Figura", "Figura"], ["Borys Szyc", "Szyc"], ["Tomasz Kot"], ["Andrzej Chyra", "Chyra"],
+      ["Robert Więckiewicz", "Więckiewicz"], ["Dawid Ogrodnik", "Ogrodnik"], ["Bartosz Bielenia", "Bielenia"],
+      ["Mateusz Damięcki", "Damięcki"], ["Piotr Adamczyk", "Adamczyk"], ["Piotr Fronczewski", "Fronczewski"],
+      ["Jan Englert", "Englert"], ["Kazimierz Kaczor", "Kaczor"], ["Wojciech Pszoniak", "Pszoniak"],
+      ["Zbigniew Cybulski", "Cybulski"], ["Tadeusz Łomnicki", "Łomnicki"], ["Kalina Jędrusik", "Jędrusik"],
+      ["Beata Tyszkiewicz", "Tyszkiewicz"], ["Barbara Brylska", "Brylska"], ["Stanisław Tym", "Tym"],
+      ["Krzysztof Kowalewski", "Kowalewski"], ["Jan Machulski"], ["Olaf Lubaszenko"],
+      ["Marcin Dorociński", "Dorociński"], ["Michał Żebrowski", "Żebrowski"], ["Paweł Małaszyński", "Małaszyński"],
+      ["Tomasz Karolak", "Karolak"], ["Karolina Gruszka", "Gruszka"], ["Magdalena Boczarska", "Boczarska"],
+      ["Danuta Stenka", "Stenka"], ["Kinga Preis", "Preis"], ["Anna Dymna", "Dymna"],
+      ["Wojciech Malajkat", "Malajkat"], ["Maciej Musiał", "Musiał"], ["Julia Wieniawa", "Wieniawa"],
+      ["Jakub Gierszał", "Gierszał"], ["Arkadiusz Jakubik", "Jakubik"], ["Jerzy Radziwiłowicz"],
+      ["Krystyna Feldman"], ["Bronisław Pawlik"], ["Jan Frycz", "Frycz"]
+    ]
+  }
+]
