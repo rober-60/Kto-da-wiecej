@@ -191,6 +191,11 @@
                  <span class="muted small">(np. gdy przychodzi twoja kolej)</span></label>`
             : '<p class="muted small">Ta przeglądarka nie obsługuje wibracji (np. iPhone).</p>'
         }
+        <div class="kbd-hint prefs-keys">
+          <div class="muted small">Skróty klawiszowe w licytacji</div>
+          <div class="small"><kbd>Spacja</kbd>, <kbd>↑</kbd> lub <kbd>Enter</kbd> – najniższa możliwa stawka</div>
+          <div class="small"><kbd>P</kbd> lub <kbd>↓</kbd> – pas</div>
+        </div>
         <p class="muted small">Ustawienia są zapisane na tym urządzeniu.</p>
         <button class="btn primary" data-close>Gotowe</button>
       </div>`;

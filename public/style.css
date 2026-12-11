@@ -77,6 +77,16 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 }
 .logo-text span { display: block; }
 
+/* Logo w lobby: tylko na komputerze, gdzie pasek górny przechodzi do rogów okna. */
+.lobby-logo { display: none; }
+@media (min-width: 1000px) {
+  .lobby-logo { display: block; font-size: 56px; line-height: 1.1; margin: 0 0 4px; white-space: nowrap; }
+  /* W lobby napis stoi przy samej górze, między rogami paska (pasek bez tła). */
+  #app:has(> .topbar):has(.lobby-logo) { padding-top: 10px; }
+  #app:has(.lobby-logo) > .topbar { background: none; pointer-events: none; }
+  #app:has(.lobby-logo) > .topbar > * { pointer-events: auto; }
+}
+
 .card {
   background: var(--panel);
   border: var(--bw) solid var(--line);
@@ -387,6 +397,10 @@ details li { margin-bottom: 4px; }
 .settings summary b::after { content: ' ▾'; font-weight: 400; }
 .settings[open] summary b::after { content: ' ▴'; }
 .settings summary .muted { font-weight: 500; }
+/* Podsumowanie ustawień: pierwsza pozycja z lewej, druga na środku, trzecia z prawej. */
+.settings-sum { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
+.settings-sum span { white-space: nowrap; }
+@media (max-width: 420px) { .settings-sum { font-size: 12px; column-gap: 6px; } }
 .slider { display: flex; flex-direction: column; gap: 6px; }
 .slider input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
 
@@ -492,6 +506,7 @@ details li { margin-bottom: 4px; }
 :root { --zoom: 1; }
 .deco { display: none; }
 .kbd-hint { display: none; }
+.prefs-keys > div + div { margin-top: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .kbd-hint { display: block; }
 }
@@ -519,6 +534,21 @@ kbd {
   .deco-l { left: 0; }
   .deco-r { right: 0; }
   #app { position: relative; z-index: 1; }
+  #app:has(> .topbar) { padding-top: 76px; }
+  /* Na komputerze pasek górny rozciąga się na całą szerokość okna:
+     kod pokoju w lewym rogu, pauza, trybik i „Wyjdź” w prawym. */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 14px 24px;
+    font-size: 15px;
+    background: var(--bg);
+  }
+  .home-top { position: fixed; top: 14px; right: 24px; z-index: 10; margin: 0; }
 }
 @media (min-width: 1100px) and (min-height: 820px) {
   :root { --zoom: 1.15; }
@@ -611,10 +641,9 @@ kbd {
   from { opacity: 0; transform: scale(1.4); }
   to { opacity: 1; transform: none; }
 }
-.sold-who { opacity: 0; animation: call-in 0.3s ease-out 2.05s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .gavel, .gavel-block, .gavel-ring { animation: none; }
   .gavel { transform: rotate(0deg); }
-  .call, .sold-who { animation: none; opacity: 1; }
+  .call { animation: none; opacity: 1; }
 }

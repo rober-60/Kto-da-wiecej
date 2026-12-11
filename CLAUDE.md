@@ -60,8 +60,9 @@ The server is authoritative. All game state and all timers live in the server pr
   - These are personal settings, separate from the host's game settings.
 - **Desktop:** the layout is mobile-first, a single column at most 560 px wide.
   - At ≥1000 px width, `public/deco.js` draws decorative stickers in the side margins (`.deco`, hidden on phones).
+  - At the same width the `.topbar` is fixed across the whole window (room code in the top-left corner; pause, gear and "Wyjdź" in the top-right), and the home screen gear (`.home-top`) is fixed in the top-right corner. The lobby then shows the title "Kto Da Więcej" in one line at the very top, between the corners of the bar, which has no background there (`.lobby-logo`, desktop only).
   - On big screens `#app` is enlarged with CSS `zoom` (`--zoom`: 1.15 at ≥1100×820, 1.3 at ≥1500×980).
-  - During your bidding turn, Space, ↑ or Enter bids the minimum and P or ↓ passes. The hint (`.kbd-hint`) shows only with a fine pointer.
+  - During your bidding turn, Space, ↑ or Enter bids the minimum and P or ↓ passes. They are listed in the gear panel (`.kbd-hint` in `sound.js`), shown only with a fine pointer.
 - **Game-over screen (`renderGameover`):** a separate screen, no longer part of the lobby.
   - The podium shows the top 3. Blocks pop in 3 → 2 → 1, the winner gets a crown and confetti falls.
   - It is built once per `view` key. Later state updates re-render only `#goBottom` (results, stats and buttons), so the animation never restarts.

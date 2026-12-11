@@ -246,7 +246,7 @@
   const detailsAttrs = (key) => `data-key="${key}" ${openDetails.has(key) ? 'open' : ''}`;
 
   const answerExample = (perItem) =>
-    `Na start jest dodatkowo ${baseSecs()} s. Stawka 5 = ${secsFor(5, perItem)} s, stawka 10 = ${secsFor(10, perItem)} s.`;
+    `Na start jest dodatkowo ${baseSecs()} s.`;
 
   function slider(key, label, hint) {
     const r = S.timeRanges[key];
@@ -271,22 +271,24 @@
       st.endMode === 'rounds' ? 'każdy zaczyna 2×' : `do ${S.pointsToWin} pkt`,
       `${st.times.turn} s na decyzję`,
       `${st.times.answerPerItem} s na odpowiedź`,
-    ].join(' · ');
+    ]
+      .map((x) => `<span>${x}</span>`)
+      .join('');
     return `
       <details class="card settings" ${detailsAttrs('settings')}>
-        <summary><b>Ustawienia gry</b><div class="muted small">${summary}</div></summary>
+        <summary><b>Ustawienia gry</b><div class="muted small settings-sum">${summary}</div></summary>
         <div class="stack" style="margin-top:12px">
           <div class="muted small">Koniec gry</div>
           <div class="seg">
             <button class="btn ${st.endMode === 'rounds' ? 'on' : ''}" data-act="mode" data-v="rounds">Każdy zaczyna 2×</button>
             <button class="btn ${st.endMode === 'points' ? 'on' : ''}" data-act="mode" data-v="points">Do ${S.pointsToWin} pkt</button>
           </div>
-          ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki albo pas.')}
+          ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki.')}
           ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
           <div class="muted small">Kategorie (kliknij, żeby wyłączyć)</div>
           <div class="cats">${cats}</div>
           <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
-            Wyjście z karty w trakcie wymieniania = porażka</label>
+            Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
       </details>`;
   }
@@ -301,7 +303,7 @@
         <li>Odpowiedzi spoza listy rozstrzyga głosowanie (remis na korzyść odpowiadającego).</li>
         <li>Udało się: + stawka. Nie udało się: − połowa stawki, a gracz z drugą najwyższą stawką dostaje +1.</li>
       </ol>
-      <p class="small muted">Gra dla 2–10 osób, każdy na swoim telefonie.</p>
+      <p class="small muted">Gra dla 2 – 10 osób.</p>
     </details>`;
 
   // ---------- ekrany ----------
@@ -357,6 +359,7 @@
     app.innerHTML = `
       ${topbar()}
       <div class="stack">
+        <div class="lobby-logo logo-text outlined">Kto Da Więcej</div>
         <div class="card stack center">
           <div class="muted small">Kod pokoju</div>
           <div class="room-code outlined">${esc(S.code)}</div>
@@ -544,8 +547,7 @@
         <div class="extra">${[1, 2, 4, 7]
           .map((k) => `<button class="btn" data-act="bid" data-v="${min + k}">${min + k}</button>`)
           .join('')}</div>
-        <p class="center muted small">Stawka ${min} = ${secsFor(min)} s na wymienianie</p>
-        <p class="center muted small kbd-hint"><kbd>Spacja</kbd> lub <kbd>↑</kbd> = ${min}${first ? '' : ' · <kbd>P</kbd> = pas'}</p>`;
+        <p class="center muted small">Stawka ${min} = ${secsFor(min)} s na wymienianie</p>`;
     } else if (!r.eligible.includes(me)) {
       dock = '<p class="center muted">Dogrywka – oglądasz.</p>';
     } else if (r.passed.includes(me)) {
@@ -580,7 +582,7 @@
   const LOGO_MARK = `
     <svg class="logo-mark" viewBox="0 0 230 150" aria-hidden="true">
       <g stroke="#141414" stroke-width="4" stroke-linecap="round">
-        <path d="M22 52l14 7M30 32l10 13M22 76l15 0"/>
+        <path d="M17 55L30 60M16 75L30 75M24 93L37 87"/>
       </g>
       <g transform="translate(78 64) rotate(30)">
         <g transform="translate(4 5)" stroke="#141414" stroke-width="4" stroke-linejoin="round">${gavelShapes('#141414')}</g>
@@ -628,8 +630,6 @@
     </svg>`;
 
   function renderSold() {
-    const r = S.round;
-    const mine = r.answererId === me;
     app.innerHTML = `
       ${topbar()}
       ${topicLine()}
@@ -639,10 +639,6 @@
           <div class="call c1">Po raz pierwszy…</div>
           <div class="call c2">Po raz drugi…</div>
           <div class="call c3 outlined">Sprzedane!</div>
-        </div>
-        <div class="sold-who">
-          ${mine ? '<b>Wymieniasz!</b>' : `Wymienia <b>${nick(r.answererId)}</b>`}
-          <div class="muted">stawka ${r.target} · ${secsFor(r.target)} s</div>
         </div>
       </div>`;
   }
