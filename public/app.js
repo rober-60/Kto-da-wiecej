@@ -547,7 +547,7 @@
         <div class="extra">${[1, 2, 4, 7]
           .map((k) => `<button class="btn" data-act="bid" data-v="${min + k}">${min + k}</button>`)
           .join('')}</div>
-        <p class="center muted small">Stawka ${min} = ${secsFor(min)} s na wymienianie</p>`;
+        <p class="center muted small">Stawka ${min} – ${secsFor(min)} s na wymienianie</p>`;
     } else if (!r.eligible.includes(me)) {
       dock = '<p class="center muted">Dogrywka – oglądasz.</p>';
     } else if (r.passed.includes(me)) {
