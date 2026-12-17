@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { matchAnswer, matchKey } from './match.ts';
-import { CATEGORIES, TOPICS, type Topic } from './topics.ts';
+import { CATEGORIES, TOPICS, customTopic, type Topic } from './topics.ts';
 
 export type Phase = 'lobby' | 'topic' | 'bidding' | 'sold' | 'answering' | 'voting' | 'steal' | 'result' | 'gameover';
 
@@ -96,8 +96,17 @@ export interface Settings {
   awayLoses: boolean;
   /** Przejęcie po wtopie przez gracza z drugą stawką. */
   steal: boolean;
+  /** Skąd losujemy tematy: baza + własne, tylko własne, tylko baza. */
+  topicSource: 'mixed' | 'custom' | 'base';
+  /** Czy wbudowane tematy otwarte (bez listy) mogą wypaść. */
+  openTopics: boolean;
+  /** Własne tematy gospodarza (same nazwy). */
+  customTopics: string[];
   times: Times;
 }
+
+export const MAX_CUSTOM_TOPICS = 20;
+export const CUSTOM_TOPIC_LEN = { min: 3, max: 60 };
 
 /** Zakresy suwaków. `def` to wartość domyślna z planu gry. */
 export const TIME_RANGES: Record<keyof Times, { min: number; max: number; step: number; def: number }> = {
@@ -119,7 +128,9 @@ export type Action =
   | { type: 'visibility'; hidden: boolean }
   | { type: 'pause'; paused: boolean }
   | { type: 'next' }
-  | { type: 'lobby' };
+  | { type: 'lobby' }
+  | { type: 'addTopic'; name: string }
+  | { type: 'removeTopic'; name: string };
 
 // TIME_SCALE pozwala przyspieszyć timery w testach (np. 0.05).
 const SCALE = Number(process.env.TIME_SCALE ?? 1) || 1;
@@ -128,7 +139,9 @@ const T = {
   topic: 5000,
   sold: 2600, // animacja młotka: „po raz pierwszy, po raz drugi, sprzedane!”
   answerBase: 15000,
-  vote: 10000,
+  vote: 10000, // + voteAnswer za każdą odpowiedź do sprawdzenia, najwyżej voteMax
+  voteAnswer: 2000,
+  voteMax: 40000,
   review: 6000,
   result: 9000,
   lobbyGrace: 15000,
@@ -165,6 +178,9 @@ export class Room {
     categories: CATEGORIES.map((c) => c.id),
     awayLoses: false,
     steal: true,
+    topicSource: 'mixed',
+    openTopics: true,
+    customTopics: [],
     times: defaultTimes(),
   };
   roundNo = 0;
@@ -399,6 +415,12 @@ export class Room {
         return null;
       case 'visibility':
         return this.visibility(p, !!a.hidden);
+      case 'addTopic':
+        if (!isHost) return 'Tematy dodaje gospodarz.';
+        return this.addTopic(String(a.name ?? ''));
+      case 'removeTopic':
+        if (!isHost) return 'Tematy usuwa gospodarz.';
+        return this.removeTopic(String(a.name ?? ''));
       case 'bid':
         return blocked() ?? this.bid(p.id, Number(a.amount));
       case 'pass':
@@ -431,6 +453,8 @@ export class Room {
     if (s.endMode === 'rounds' || s.endMode === 'points') this.settings.endMode = s.endMode;
     if (typeof s.awayLoses === 'boolean') this.settings.awayLoses = s.awayLoses;
     if (typeof s.steal === 'boolean') this.settings.steal = s.steal;
+    if (typeof s.openTopics === 'boolean') this.settings.openTopics = s.openTopics;
+    if (s.topicSource === 'mixed' || s.topicSource === 'custom' || s.topicSource === 'base') this.settings.topicSource = s.topicSource;
     if (Array.isArray(s.categories)) {
       const valid = s.categories.filter((c) => CATEGORIES.some((x) => x.id === c));
       if (valid.length === 0) return 'Zostaw włączoną co najmniej jedną kategorię.';
@@ -446,12 +470,35 @@ export class Room {
     return null;
   }
 
+  private addTopic(raw: string): string | null {
+    if (this.phase !== 'lobby' && this.phase !== 'gameover') return 'Tematy można zmieniać tylko przed grą.';
+    const name = raw.replace(/\s+/g, ' ').trim();
+    const { min, max } = CUSTOM_TOPIC_LEN;
+    if (name.length < min || name.length > max) return `Temat musi mieć od ${min} do ${max} znaków.`;
+    const key = matchKey(name);
+    if (!key) return 'Temat musi zawierać litery albo cyfry.';
+    const list = this.settings.customTopics;
+    if (list.some((t) => matchKey(t) === key)) return 'Taki temat już jest na liście.';
+    if (list.length >= MAX_CUSTOM_TOPICS) return `Można dodać najwyżej ${MAX_CUSTOM_TOPICS} własnych tematów.`;
+    list.push(name);
+    return null;
+  }
+
+  private removeTopic(name: string): string | null {
+    if (this.phase !== 'lobby' && this.phase !== 'gameover') return 'Tematy można zmieniać tylko przed grą.';
+    this.settings.customTopics = this.settings.customTopics.filter((t) => t !== name);
+    return null;
+  }
+
   // ---------- przebieg gry ----------
 
   private start(): string | null {
     if (this.phase !== 'lobby' && this.phase !== 'gameover') return 'Gra już trwa.';
     this.players = this.players.filter((p) => p.connected);
     if (this.players.length < 2) return 'Do gry potrzeba co najmniej 2 graczy.';
+    if (this.settings.topicSource === 'custom' && this.settings.customTopics.length === 0) {
+      return 'Przy źródle „tylko własne” dodaj co najmniej jeden własny temat.';
+    }
     for (const p of this.players) p.score = 0;
     this.roundNo = 0;
     this.totalRounds = this.settings.endMode === 'rounds' ? this.players.length * 2 : 0;
@@ -517,16 +564,29 @@ export class Room {
   }
 
   private pickTopic(): Topic {
-    let pool = TOPICS.filter((t) => this.settings.categories.includes(t.kategoria));
-    if (pool.length === 0) pool = TOPICS;
+    const { topicSource, customTopics, categories, openTopics } = this.settings;
+    const random = (list: Topic[]) => list[Math.floor(Math.random() * list.length)];
+    const take = (t: Topic) => (this.usedTopics.add(t.id), t);
+
+    // Własne tematy mają pierwszeństwo: najpierw każdy raz, potem baza.
+    if (topicSource !== 'base' && customTopics.length) {
+      const custom = customTopics.map((name) => customTopic(name, matchKey(name)));
+      const fresh = custom.filter((t) => !this.usedTopics.has(t.id));
+      if (fresh.length) return take(random(fresh));
+      if (topicSource === 'custom') {
+        for (const t of custom) this.usedTopics.delete(t.id);
+        return take(random(custom));
+      }
+    }
+
+    let pool = TOPICS.filter((t) => categories.includes(t.kategoria) && (openTopics || !t.otwarty));
+    if (pool.length === 0) pool = TOPICS.filter((t) => !t.otwarty);
     let fresh = pool.filter((t) => !this.usedTopics.has(t.id));
     if (fresh.length === 0) {
       for (const t of pool) this.usedTopics.delete(t.id);
       fresh = pool;
     }
-    const topic = fresh[Math.floor(Math.random() * fresh.length)];
-    this.usedTopics.add(topic.id);
-    return topic;
+    return take(random(fresh));
   }
 
   // ---------- licytacja ----------
@@ -662,6 +722,8 @@ export class Room {
     if (r.answers.some((x) => x.key === key)) {
       a.status = 'rejected';
       a.note = 'powtórzenie';
+    } else if (r.topic.otwarty) {
+      // Temat otwarty: bez listy, każdą odpowiedź rozstrzyga głosowanie.
     } else {
       const m = matchAnswer(r.topic.index, text);
       const used = m && r.answers.find((x) => x.item === m.item && x.status !== 'rejected');
@@ -728,7 +790,9 @@ export class Room {
     this.phase = 'voting';
     r.votes = {};
     r.votingDone = [];
-    this.schedule(ms(hasPending ? T.vote : T.review), () => this.endVoting());
+    const pending = r.answers.filter((a) => a.status === 'pending').length;
+    const voteTime = Math.min(T.voteMax, T.vote + T.voteAnswer * pending);
+    this.schedule(ms(hasPending ? voteTime : T.review), () => this.endVoting());
     this.checkVotingDone();
   }
 
@@ -815,7 +879,8 @@ export class Room {
           secondId = id;
         }
       }
-      if (secondId && this.settings.steal && this.player(secondId)!.connected) {
+      // Przy temacie otwartym nie ma przejęcia: bez listy nie da się go sprawdzić automatycznie.
+      if (secondId && this.settings.steal && !r.topic.otwarty && this.player(secondId)!.connected) {
         r.draft = res;
         return this.startSteal(secondId, Math.max(1, r.target - ok));
       }
@@ -833,6 +898,7 @@ export class Room {
     const r = this.round!;
     const all = [...r.answers, ...(r.steal?.answers ?? [])];
     const named = new Set(all.filter((a) => a.status === 'ok' && a.item !== null).map((a) => a.item));
+    // Temat otwarty nie ma listy, więc nie ma też próbki „nie padło”.
     res.missed = r.topic.odpowiedzi
       .map((spellings, i) => ({ name: spellings[0], i }))
       .filter((x) => !named.has(x.i))
@@ -959,6 +1025,7 @@ export class Room {
       timeRanges: TIME_RANGES,
       answerBaseSecs: T.answerBase / 1000,
       stealTimes: { baseSecs: T.stealBase / 1000, maxSecs: T.stealMax / 1000 },
+      customTopicLimits: { count: MAX_CUSTOM_TOPICS, minLen: CUSTOM_TOPIC_LEN.min, maxLen: CUSTOM_TOPIC_LEN.max },
       roundNo: this.roundNo,
       totalRounds: this.totalRounds,
       winners: this.winners,
@@ -976,7 +1043,7 @@ export class Room {
       round: r && {
         no: r.no,
         tiebreak: r.tiebreak,
-        topic: { nazwa: r.topic.nazwa, kategoria: r.topic.kategoria, trudnosc: r.topic.trudnosc },
+        topic: { nazwa: r.topic.nazwa, kategoria: r.topic.kategoria, trudnosc: r.topic.trudnosc, otwarty: !!r.topic.otwarty },
         starterId: r.starterId,
         eligible: r.eligible,
         bids: r.bids,

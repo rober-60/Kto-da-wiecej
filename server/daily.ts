@@ -37,10 +37,11 @@ function hash(text: string): number {
 }
 
 /**
- * Id tematu na dany dzień: hash daty wskazuje pozycję na posortowanej liście id.
+ * Id tematu na dany dzień: hash daty wskazuje pozycję na posortowanej liście id
+ * (tylko tematy z listą odpowiedzi, nigdy otwarte).
  * Liczymy kolejno od DAILY_START, żeby nigdy nie powtórzyć tematu z poprzedniego dnia.
  */
-export function dailyTopicId(date: string, ids = TOPICS.map((t) => t.id).sort()): string {
+export function dailyTopicId(date: string, ids = TOPICS.filter((t) => !t.otwarty).map((t) => t.id).sort()): string {
   const n = ids.length;
   const pick = (d: string, prev: string | null) => {
     let i = hash(d) % n;

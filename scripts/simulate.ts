@@ -227,6 +227,64 @@ try {
     E.socket.disconnect();
   }
 
+  // --- Własne tematy i tematy otwarte ---
+  {
+    const H = makeBot('Hania', 'Hania-token-ct1');
+    const I = makeBot('Igor', 'Igor-token-ct1');
+    const room = await emit(H, 'create', { token: H.token, nick: 'Hania' });
+    H.id = room.playerId;
+    I.id = (await emit(I, 'join', { code: room.code, token: I.token, nick: 'Igor' })).playerId;
+    await act(H, 'settings', { settings: { topicSource: 'custom' } });
+    await until(H, (s) => s.settings.topicSource === 'custom');
+    check((await act(H, 'start')).error, 'tylko własne bez tematów: start odrzucony');
+    check((await act(I, 'addTopic', { name: 'Rzeczy w plecaku' })).error, 'tematy dodaje tylko gospodarz');
+    check((await act(H, 'addTopic', { name: 'ab' })).error, 'temat krótszy niż 3 znaki odrzucony');
+    check((await act(H, 'addTopic', { name: 'x'.repeat(61) })).error, 'temat dłuższy niż 60 znaków odrzucony');
+    check(!(await act(H, 'addTopic', { name: '  Rzeczy  w plecaku ' })).error, 'temat dodany');
+    check((await act(H, 'addTopic', { name: 'rzeczy w PLECAKU!' })).error, 'powtórzony temat odrzucony');
+    for (let i = 1; i < 20; i++) await act(H, 'addTopic', { name: `Temat numer ${i}` });
+    check((await act(H, 'addTopic', { name: 'Temat ponad limit' })).error, 'najwyżej 20 własnych tematów');
+    let w = await until(I, (s) => s.settings.customTopics.length === 20);
+    check(w.settings.customTopics[0] === 'Rzeczy w plecaku', 'gracze widzą listę, spacje przycięte');
+    check((await act(I, 'removeTopic', { name: 'Temat numer 1' })).error, 'tematy usuwa tylko gospodarz');
+    for (let i = 1; i < 20; i++) await act(H, 'removeTopic', { name: `Temat numer ${i}` });
+    w = await until(H, (s) => s.settings.customTopics.length === 1);
+
+    await act(H, 'start');
+    w = await until(H, (s) => s.phase === 'topic');
+    check(w.round.topic.nazwa === 'Rzeczy w plecaku' && w.round.topic.otwarty, 'runda z własnym tematem, oznaczonym jako otwarty');
+    await until(H, (s) => s.phase === 'bidding');
+    const [first, second] = w.round.starterId === H.id ? [H, I] : [I, H];
+    await act(first, 'bid', { amount: 2 });
+    await act(second, 'bid', { amount: 3 });
+    await act(first, 'pass');
+    await until(H, (s) => s.phase === 'answering');
+    for (const text of ['Kanapka', 'kanapka!', 'Zeszyt', 'Xyzzy']) await act(second, 'answer', { text });
+    w = await until(H, (s) => s.round.answers.length === 4);
+    const st = w.round.answers.map((a: any) => a.status).join(',');
+    check(st === 'pending,rejected,pending,pending', `temat otwarty: wszystko do sprawdzenia, powtórka raz (${st})`);
+    await act(second, 'finish');
+    w = await until(H, (s) => s.phase === 'voting');
+    check(w.timerTotal === (10000 + 2000 * 3) * 0.2, 'głosowanie: 10 s + 2 s za każdą odpowiedź do sprawdzenia');
+    const xyzzy = w.round.answers.find((a: any) => a.text === 'Xyzzy');
+    await act(first, 'vote', { answerId: xyzzy.id, accept: false });
+    await act(first, 'votingDone');
+    w = await until(H, (s) => s.phase === 'result' || s.phase === 'steal');
+    check(w.phase === 'result' && !w.round.result.steal, 'temat otwarty: bez przejęcia');
+    check(w.round.result.missed.length === 0, 'temat otwarty: bez próbki „nie padło”');
+    check(sc2(w, second.id) === -2 && sc2(w, first.id) === 1, 'odrzucona w głosowaniu: 2/3, wtopa −2, druga stawka +1');
+
+    await act(H, 'lobby');
+    await until(H, (s) => s.phase === 'lobby');
+    await act(H, 'settings', { settings: { topicSource: 'base', openTopics: false } });
+    w = await until(H, (s) => s.settings.topicSource === 'base' && !s.settings.openTopics);
+    await act(H, 'start');
+    w = await until(H, (s) => s.phase === 'topic');
+    check(!w.round.topic.otwarty && w.round.topic.nazwa !== 'Rzeczy w plecaku', 'tylko baza bez tematów otwartych: temat z listą');
+    H.socket.disconnect();
+    I.socket.disconnect();
+  }
+
   // --- Walkower: zostaje jeden gracz ---
   {
     const P = makeBot('Piotr', 'Piotr-token-wo1');
@@ -291,6 +349,10 @@ try {
     }
     check(repeats === 0, 'temat nigdy nie powtarza się dzień po dniu (120 dni)');
     check(seen.size > 30, `tematy się zmieniają (${seen.size} różnych w 121 dni)`);
+    const open = new Set(TOPICS.filter((t) => t.otwarty).map((t) => t.id));
+    let openPicked = 0;
+    for (let i = 0; i < 365; i++) if (open.has(dailyTopicId(new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10)))) openPicked++;
+    check(openPicked === 0, `wyzwanie dnia nie losuje tematów otwartych (${open.size} w bazie)`);
     check(dailyTopicId('2027-01-01', ['a', 'b', 'c']) === dailyTopicId('2027-01-01', ['a', 'b', 'c']), 'wybór zależy tylko od daty i listy id');
   }
 

@@ -1,12 +1,25 @@
-// Sprawdza listy tematów: powtórzone zapisy w obrębie tematu (błąd)
-// oraz pary pozycji tak podobnych, że literówka może zaliczyć jedną za drugą (ostrzeżenie).
+// Sprawdza listy tematów. Błędy: powtórzone zapisy w obrębie tematu, temat z listą
+// krótszą niż MIN_ITEMS, temat otwarty z odpowiedziami albo polem `zlote`.
+// Ostrzeżenia: pary pozycji tak podobnych, że literówka może zaliczyć jedną za drugą.
 import { levenshtein, matchKey, typoLimit } from '../server/match.ts';
 import { CATEGORIES, TOPICS } from '../server/topics.ts';
 
+const MIN_ITEMS = 30;
 let errors = 0;
 let warnings = 0;
 
+function error(msg: string) {
+  console.log(`BŁĄD   ${msg}`);
+  errors++;
+}
+
 for (const t of TOPICS) {
+  if (t.otwarty) {
+    if (t.odpowiedzi.length) error(`${t.id}: temat otwarty nie może mieć odpowiedzi`);
+    if ('zlote' in t) error(`${t.id}: temat otwarty nie może mieć pola „zlote”`);
+    continue;
+  }
+  if (t.odpowiedzi.length < MIN_ITEMS) error(`${t.id}: tylko ${t.odpowiedzi.length} odpowiedzi (minimum ${MIN_ITEMS})`);
   const seen = new Map<string, number>();
   t.odpowiedzi.forEach((spellings, item) => {
     for (const s of spellings) {
@@ -37,13 +50,9 @@ for (const t of TOPICS) {
       }
     }
   }
-  if (t.odpowiedzi.length < 25) {
-    console.log(`uwaga  ${t.id}: tylko ${t.odpowiedzi.length} odpowiedzi`);
-    warnings++;
-  }
 }
 
-console.log(`\nTematów: ${TOPICS.length}`);
+console.log(`\nTematów: ${TOPICS.length} (otwartych: ${TOPICS.filter((t) => t.otwarty).length})`);
 for (const c of CATEGORIES) console.log(`  ${c.id}: ${c.count}`);
 console.log(`Błędy: ${errors}, ostrzeżenia: ${warnings}`);
 process.exit(errors ? 1 : 0);

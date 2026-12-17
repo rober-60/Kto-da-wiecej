@@ -354,6 +354,13 @@ h3 { font-size: 18px; }
 .opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
 .opt input { width: 20px; height: 20px; accent-color: var(--ink); }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg3 { grid-template-columns: 1fr 1fr 1fr; }
+.seg3 .btn { padding-left: 4px; padding-right: 4px; font-size: 14px; }
+.custom-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.custom-topics li { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 2px solid var(--line); border-radius: 10px; padding: 4px 4px 4px 10px; font-weight: 700; word-break: break-word; }
+.custom-topics .btn.icon { min-width: 32px; padding: 2px 6px; border-color: transparent; }
+.open-label { display: inline-block; margin-top: 6px; background: var(--panel); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 800; }
+.topic-line .open-label { margin-top: 0; font-size: 12px; }
 
 details summary { cursor: pointer; color: var(--ink); font-weight: 700; }
 details ol, details ul { padding-left: 20px; margin: 8px 0 0; }

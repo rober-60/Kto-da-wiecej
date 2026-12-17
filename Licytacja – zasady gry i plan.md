@@ -51,7 +51,7 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 | Tylko głosowanie | Każdą odpowiedź oceniają pozostali gracze. Wystarczą tematy bez listy. | Tematy otwarte i własne tematy graczy | Wersja 2 |
 | Głosowy | Gracze mówią na callu. Strona prowadzi licytację i timer, a pozostali klikają „zalicz” lub „odrzuć”. | Discord, impreza | Wersja 2 |
 
-**Głosowanie:** decyduje większość pozostałych graczy, remis jest na korzyść odpowiadającego, a na głos jest 10 sekund.
+**Głosowanie:** decyduje większość pozostałych graczy, a remis jest na korzyść odpowiadającego. Na głos jest 10 sekund plus 2 sekundy za każdą odpowiedź do sprawdzenia, najwyżej 40 sekund. Głosowanie kończy się wcześniej, gdy wszyscy zagłosują.
 
 **Dopasowanie polskich odpowiedzi** działa w tej kolejności:
 
@@ -59,6 +59,23 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 2. Aliasy w danych tematu: „USA”, „Stany”, „Stany Zjednoczone” to jedna pozycja.
 3. Literówki: odległość Levenshteina do 1 dla słów do 6 liter, do 2 dla dłuższych.
 4. Odmiana: tematy proszą o mianownik, a typowe formy można dopisać jako aliasy. Nie potrzeba do tego pełnego słownika fleksyjnego.
+
+### Własne tematy i tematy otwarte
+
+**Temat otwarty** nie ma listy odpowiedzi (`"otwarty": true` i puste `odpowiedzi`), np. „Wymówki na spóźnienie”.
+
+- Każda odpowiedź jest „do sprawdzenia” i rozstrzyga ją głosowanie. Powtórzenia w obrębie rundy (po normalizacji) liczą się raz.
+- Bez listy runda nie kończy się sama po dojściu do stawki: odpowiadający kończy przyciskiem albo czeka do końca czasu, więc może wpisać kilka zapasowych odpowiedzi.
+- Po rundzie nie ma próbki „nie padło”. Nie ma przejęcia po wtopie: gracz z drugą stawką dostaje +1 jak bez przejęcia.
+- Na ekranie tematu widać etykietę „temat otwarty – decyduje głosowanie” zamiast poziomu trudności.
+- Wyzwanie dnia nigdy nie losuje tematu otwartego.
+
+**Własne tematy:** w lobby gospodarz może dodać do 20 własnych tematów (sama nazwa, 3–60 znaków, bez powtórzeń) i je usuwać. Wszyscy gracze widzą listę, a edytuje ją tylko gospodarz. Własne tematy działają jak tematy otwarte i nie podlegają wyłączaniu kategorii.
+
+**Opcje gospodarza:**
+
+- **Źródło tematów:** „baza + własne” (domyślnie), „tylko własne”, „tylko baza”. Przy „baza + własne” najpierw losowo wypadają wszystkie własne tematy (każdy raz), potem tematy z bazy. „Tylko własne” wymaga co najmniej jednego tematu, inaczej start gry pokazuje błąd.
+- **Tematy otwarte z bazy** (domyślnie włączone): pozwala wyłączyć wbudowane tematy otwarte.
 
 ## Punktacja i koniec gry
 

@@ -20,6 +20,7 @@
   let view = ''; // klucz aktualnie zbudowanego ekranu
   let lastAnswerId = -1;
   let dragging = false; // gospodarz przeciąga suwak w lobby
+  let topicDraft = ''; // wpisywany własny temat: przetrwa przerysowanie lobby
 
   const urlCode = (new URLSearchParams(location.search).get('pokoj') || '').toUpperCase().slice(0, 4);
 
@@ -225,7 +226,9 @@
 
   function topicLine() {
     const t = S.round.topic;
-    return `<div class="topic-line"><span class="chip">${esc(t.kategoria)}</span><span class="name">${esc(t.nazwa)}</span></div>`;
+    return `<div class="topic-line"><span class="chip">${esc(t.kategoria)}</span><span class="name">${esc(t.nazwa)}</span>${
+      t.otwarty ? '<span class="open-label small">temat otwarty</span>' : ''
+    }</div>`;
   }
 
   function playerTags(p) {
@@ -298,14 +301,68 @@
           </div>
           ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki.')}
           ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
+          ${topicsSettings()}
           <div class="muted small">Kategorie (kliknij, żeby wyłączyć)</div>
           <div class="cats">${cats}</div>
+          <label class="opt"><input type="checkbox" id="openTopics" ${st.openTopics ? 'checked' : ''}>
+            Tematy otwarte z bazy <span class="muted small">(bez listy, decyduje głosowanie)</span></label>
           <label class="opt"><input type="checkbox" id="steal" ${st.steal ? 'checked' : ''}>
             Przejęcie po wtopie <span class="muted small">(gracz z drugą stawką próbuje dokończyć)</span></label>
           <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
             Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
       </details>`;
+  }
+
+  const SOURCES = [
+    ['mixed', 'Baza + własne'],
+    ['custom', 'Tylko własne'],
+    ['base', 'Tylko baza'],
+  ];
+
+  /** Lista własnych tematów; ✕ do usuwania tylko u gospodarza. Nazwy wpisał gracz, więc zawsze przez esc(). */
+  function customTopicList(editable) {
+    const list = S.settings.customTopics;
+    if (!list.length) return '<p class="muted small">Brak własnych tematów.</p>';
+    return `<ul class="custom-topics">${list
+      .map(
+        (t) => `<li><span class="grow">${esc(t)}</span>${
+          editable ? `<button class="btn small ghost icon" data-act="removeTopic" data-v="${esc(t)}" aria-label="Usuń temat" title="Usuń">✕</button>` : ''
+        }</li>`,
+      )
+      .join('')}</ul>`;
+  }
+
+  function topicsSettings() {
+    const st = S.settings;
+    const lim = S.customTopicLimits;
+    return `
+      <div class="muted small">Źródło tematów</div>
+      <div class="seg seg3">${SOURCES.map(
+        ([v, label]) => `<button class="btn ${st.topicSource === v ? 'on' : ''}" data-act="topicSource" data-v="${v}">${label}</button>`,
+      ).join('')}</div>
+      <div class="muted small">Własne tematy <b>${st.customTopics.length}/${lim.count}</b>
+        <span class="muted">· działają jak tematy otwarte</span></div>
+      ${customTopicList(true)}
+      ${
+        st.customTopics.length < lim.count
+          ? `<form class="row" id="topicForm" autocomplete="off">
+               <input id="customTopic" class="input" maxlength="${lim.maxLen}" placeholder="np. Rzeczy w plecaku" value="${esc(topicDraft)}">
+               <button class="btn">Dodaj</button>
+             </form>`
+          : ''
+      }`;
+  }
+
+  /** Gracze (nie gospodarz) widzą własne tematy tylko do odczytu. */
+  function customTopicsCard() {
+    const st = S.settings;
+    if (!st.customTopics.length) return '';
+    const source = SOURCES.find(([v]) => v === st.topicSource)?.[1] ?? '';
+    return `<div class="card stack">
+        <div class="row"><b class="grow">Własne tematy (${st.customTopics.length})</b><span class="muted small">${source}</span></div>
+        ${customTopicList(false)}
+      </div>`;
   }
 
   const rules = () => `
@@ -380,6 +437,7 @@
   }
 
   function renderLobby() {
+    const focused = document.activeElement?.id === 'customTopic';
     const host = isHost();
     const link = `${location.origin}${location.pathname}?pokoj=${S.code}`;
     app.innerHTML = `
@@ -400,7 +458,7 @@
             .map((p) => `<div class="player"><span class="dot ${p.connected ? '' : 'off'}"></span><span class="nick">${esc(p.nick)}${playerTags(p)}</span></div>`)
             .join('')}</div>
         </div>
-        ${host ? settingsCard() : ''}
+        ${host ? settingsCard() : customTopicsCard()}
         ${rules()}
       </div>
       <div class="dock">
@@ -411,6 +469,11 @@
             : '<p class="muted center">Czekamy, aż gospodarz rozpocznie grę…</p>'
         }
       </div>`;
+    const input = document.getElementById('customTopic');
+    if (input && focused) {
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
   }
 
   // ---------- koniec gry: podium i podsumowanie ----------
@@ -531,8 +594,9 @@
     app.innerHTML = `
       ${topbar()}
       <div class="topic-hero">
-        <span class="chip">${esc(t.kategoria)} · ${'●'.repeat(t.trudnosc)}${'○'.repeat(3 - t.trudnosc)}</span>
+        <span class="chip">${esc(t.kategoria)}${t.otwarty ? '' : ` · ${'●'.repeat(t.trudnosc)}${'○'.repeat(3 - t.trudnosc)}`}</span>
         <div class="name">${esc(t.nazwa)}</div>
+        ${t.otwarty ? '<div class="open-label">temat otwarty – decyduje głosowanie</div>' : ''}
         <div class="muted">Ile z tego wymienisz?</div>
       </div>
       ${timer()}
@@ -817,7 +881,7 @@
         ${mine ? answerForm() : ''}
         <ul class="answers" id="alist"></ul>
         <div class="spacer"></div>
-        <details class="card"><summary>Wcześniej zaliczone · ${esc(nick(r.answererId))} (${r.answers.filter((a) => a.status === 'ok').length})</summary>
+        <details class="card"><summary>Wcześniej zaliczone · ${nick(r.answererId)} (${r.answers.filter((a) => a.status === 'ok').length})</summary>
           <div class="spacer"></div><ul class="answers" id="prevlist"></ul></details>
         ${mine ? '<div class="dock"><button class="btn ghost" style="width:100%" data-act="finish">Kończę</button></div>' : ''}`;
       document.getElementById('prevlist').innerHTML = r.answers
@@ -1257,6 +1321,12 @@
       case 'mode':
         send('settings', { settings: { endMode: v } });
         break;
+      case 'topicSource':
+        send('settings', { settings: { topicSource: v } });
+        break;
+      case 'removeTopic':
+        send('removeTopic', { name: v });
+        break;
       case 'cat': {
         const set = new Set(S.settings.categories);
         set.has(v) ? set.delete(v) : set.add(v);
@@ -1309,6 +1379,7 @@
   app.addEventListener('change', (e) => {
     if (e.target.id === 'awayLoses') send('settings', { settings: { awayLoses: e.target.checked } });
     if (e.target.id === 'steal') send('settings', { settings: { steal: e.target.checked } });
+    if (e.target.id === 'openTopics') send('settings', { settings: { openTopics: e.target.checked } });
     if (e.target.dataset.time) {
       dragging = false;
       send('settings', { settings: { times: { [e.target.dataset.time]: Number(e.target.value) } } });
@@ -1322,7 +1393,22 @@
   document.addEventListener('pointerup', () => {
     if (dragging) setTimeout(() => (dragging = false), 300);
   });
+  // Własny temat: szkic przetrwa przerysowanie lobby, wysyłka Enterem albo „Dodaj”.
+  app.addEventListener('submit', (e) => {
+    if (e.target.id !== 'topicForm') return;
+    e.preventDefault();
+    const name = topicDraft.trim();
+    if (!name) return;
+    socket.emit('act', { type: 'addTopic', name }, (res) => {
+      if (res?.error) return toast(res.error);
+      topicDraft = '';
+      const input = document.getElementById('customTopic');
+      if (input) input.value = '';
+    });
+  });
+
   app.addEventListener('input', (e) => {
+    if (e.target.id === 'customTopic') topicDraft = e.target.value;
     const key = e.target.dataset?.time;
     if (!key) return;
     const v = Number(e.target.value);

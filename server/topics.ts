@@ -7,6 +7,8 @@ export interface TopicData {
   kategoria: string;
   trudnosc: number;
   odpowiedzi: string[][];
+  /** Temat otwarty: bez listy odpowiedzi, wszystko rozstrzyga głosowanie. */
+  otwarty?: boolean;
 }
 
 export interface Topic extends TopicData {
@@ -35,18 +37,23 @@ function load(): Topic[] {
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     const raw = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
     for (const t of (Array.isArray(raw) ? raw : [raw]) as TopicData[]) {
-      if (!t.id || !t.nazwa || !t.kategoria || !Array.isArray(t.odpowiedzi) || t.odpowiedzi.length === 0) {
+      if (!t.id || !t.nazwa || !t.kategoria || !Array.isArray(t.odpowiedzi) || (!t.otwarty && t.odpowiedzi.length === 0)) {
         throw new Error(`Niepoprawny temat w ${file}: ${JSON.stringify(t).slice(0, 80)}`);
       }
       if (ids.has(t.id)) throw new Error(`Powtórzone id tematu: ${t.id} (${file})`);
       ids.add(t.id);
-      topics.push({ ...t, trudnosc: t.trudnosc ?? 2, index: buildIndex(t.odpowiedzi) });
+      topics.push({ ...t, otwarty: !!t.otwarty, trudnosc: t.trudnosc ?? 2, index: buildIndex(t.odpowiedzi) });
     }
   }
   return topics;
 }
 
 export const TOPICS = load();
+
+/** Własny temat gospodarza: działa jak temat otwarty i nie należy do żadnej kategorii z bazy. */
+export function customTopic(name: string, key: string): Topic {
+  return { id: `wlasny:${key}`, nazwa: name, kategoria: 'własne', trudnosc: 0, odpowiedzi: [], otwarty: true, index: buildIndex([]) };
+}
 
 export const CATEGORIES: { id: string; count: number }[] = [...new Set(TOPICS.map((t) => t.kategoria))]
   .sort((a, b) => {
