@@ -4,6 +4,7 @@
     "nazwa": "Części garderoby",
     "kategoria": "różne",
     "trudnosc": 1,
+    "zlote": ["Prochowiec", "Kominiarka", "Frak", "Kilt", "Ponczo"],
     "odpowiedzi": [
       ["Koszulka", "T-shirt"], ["Koszula"], ["Bluza"], ["Sweter"], ["Kurtka"], ["Płaszcz"], ["Marynarka"],
       ["Kamizelka"], ["Spodnie"], ["Dżinsy", "Jeansy"], ["Szorty", "Spodenki", "Krótkie spodenki"], ["Spódnica"],
@@ -22,6 +23,7 @@
     "nazwa": "Meble i wyposażenie domu",
     "kategoria": "różne",
     "trudnosc": 1,
+    "zlote": ["Wersalka", "Kredens", "Toaletka", "Pufa", "Okap"],
     "odpowiedzi": [
       ["Stół"], ["Krzesło"], ["Fotel"], ["Kanapa", "Sofa"], ["Łóżko"], ["Szafa"], ["Komoda"], ["Regał"], ["Półka"],
       ["Biurko"], ["Stolik"], ["Taboret"], ["Ława"], ["Pufa"], ["Szafka nocna"], ["Toaletka"], ["Lustro"],
@@ -39,6 +41,7 @@
     "nazwa": "Narzędzia",
     "kategoria": "różne",
     "trudnosc": 2,
+    "zlote": ["Punktak", "Gwintownik", "Kątownik", "Strug", "Suwmiarka"],
     "odpowiedzi": [
       ["Młotek"], ["Śrubokręt", "Wkrętak"], ["Klucz płaski", "Klucz"], ["Klucz francuski"], ["Kombinerki"],
       ["Obcęgi"], ["Szczypce"], ["Piła"], ["Piła łańcuchowa"], ["Piła tarczowa"], ["Wiertarka"], ["Wkrętarka"],
@@ -55,6 +58,7 @@
     "nazwa": "Gry planszowe i karciane",
     "kategoria": "różne",
     "trudnosc": 2,
+    "zlote": ["Neuroshima Hex", "Superfarmer", "Kolejka", "Cashflow", "Magiczny miecz"],
     "odpowiedzi": [
       ["Szachy"], ["Warcaby"], ["Chińczyk", "Ludo"], ["Monopoly", "Eurobiznes"], ["Scrabble", "Literaki"],
       ["Catan", "Osadnicy z Catanu"], ["Dixit"], ["Carcassonne"], ["Wsiąść do pociągu", "Ticket to Ride"],

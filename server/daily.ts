@@ -151,6 +151,11 @@ export class DailyRun {
     return this.answers.filter((a) => a.status === 'ok').length;
   }
 
+  /** W wyzwaniu złote są zawsze włączone (nie ma gospodarza). */
+  private isGold(a: DailyAnswer) {
+    return a.status === 'ok' && a.item !== null && this.topic.gold.has(a.item);
+  }
+
   private finish() {
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
@@ -181,8 +186,9 @@ export class DailyRun {
       topic: started ? { nazwa: this.topic.nazwa, kategoria: this.topic.kategoria } : null,
       deadline: this.deadline,
       timerTotal: Math.round(DURATION * SCALE),
-      answers: this.answers.map(({ key: _key, ...a }) => a),
+      answers: this.answers.map((a) => ({ ...a, key: undefined, gold: this.isGold(a) })),
       ok: this.okCount(),
+      gold: this.answers.filter((a) => this.isGold(a)).length,
       listSize: this.stage === 'done' ? this.topic.odpowiedzi.length : null,
       missed: this.stage === 'done' ? this.missed : [],
       nextAt: nextDailyAt(),

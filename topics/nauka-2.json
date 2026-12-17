@@ -4,6 +4,7 @@
     "nazwa": "Owady",
     "kategoria": "nauka",
     "trudnosc": 2,
+    "zlote": ["Złotook", "Kowal bezskrzydły", "Rybik cukrowy", "Bzyg", "Jętka"],
     "odpowiedzi": [
       ["Mucha"], ["Komar"], ["Pszczoła"], ["Osa"], ["Szerszeń"], ["Trzmiel"], ["Mrówka"], ["Motyl"], ["Ćma"],
       ["Biedronka"], ["Chrząszcz"], ["Żuk"], ["Karaluch", "Karaczan"], ["Prusak"], ["Konik polny"], ["Szarańcza"],
@@ -20,6 +21,7 @@
     "nazwa": "Ryby",
     "kategoria": "nauka",
     "trudnosc": 1,
+    "zlote": ["Sielawa", "Miętus", "Lipień", "Tołpyga", "Ciernik"],
     "odpowiedzi": [
       ["Karp"], ["Szczupak"], ["Okoń"], ["Sum"], ["Węgorz"], ["Pstrąg"], ["Łosoś"], ["Dorsz"], ["Śledź"],
       ["Makrela"], ["Tuńczyk"], ["Sardynka"], ["Flądra"], ["Halibut"], ["Sola"], ["Mintaj"], ["Morszczuk"],
@@ -36,6 +38,7 @@
     "nazwa": "Części ciała",
     "kategoria": "nauka",
     "trudnosc": 1,
+    "zlote": ["Przepona", "Krtań", "Śledziona", "Obojczyk", "Ścięgno Achillesa"],
     "odpowiedzi": [
       ["Głowa"], ["Szyja"], ["Ramię"], ["Ręka"], ["Dłoń"], ["Palec"], ["Kciuk"], ["Paznokieć"], ["Łokieć"],
       ["Nadgarstek"], ["Pacha"], ["Plecy"], ["Brzuch"], ["Pępek"], ["Klatka piersiowa"], ["Pierś"], ["Biodro"],
@@ -53,6 +56,7 @@
     "nazwa": "Drzewa",
     "kategoria": "nauka",
     "trudnosc": 2,
+    "zlote": ["Miłorząb", "Limba", "Daglezja", "Korkowiec", "Czeremcha"],
     "odpowiedzi": [
       ["Dąb"], ["Buk"], ["Brzoza"], ["Sosna"], ["Świerk"], ["Jodła"], ["Modrzew"], ["Klon"], ["Jawor"],
       ["Jesion"], ["Lipa"], ["Wierzba"], ["Topola"], ["Osika"], ["Olcha"], ["Grab"], ["Wiąz"], ["Kasztanowiec", "Kasztan"],
@@ -69,6 +73,7 @@
     "nazwa": "Kwiaty",
     "kategoria": "nauka",
     "trudnosc": 1,
+    "zlote": ["Zawciąg", "Ostróżka", "Grzybień", "Sasanka", "Łubin"],
     "odpowiedzi": [
       ["Róża"], ["Tulipan"], ["Stokrotka"], ["Słonecznik"], ["Mak"], ["Chaber"], ["Bratek"], ["Fiołek"], ["Lilia"],
       ["Storczyk", "Orchidea"], ["Żonkil", "Narcyz"], ["Konwalia"], ["Hiacynt"], ["Krokus"], ["Przebiśnieg"],

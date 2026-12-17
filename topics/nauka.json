@@ -4,6 +4,7 @@
     "nazwa": "Pierwiastki chemiczne",
     "kategoria": "nauka",
     "trudnosc": 2,
+    "zlote": ["Prazeodym", "Technet", "Hafn", "Oganeson", "Darmsztadt"],
     "odpowiedzi": [
       ["Wodór"], ["Hel"], ["Lit"], ["Beryl"], ["Bor"], ["Węgiel"], ["Azot"], ["Tlen"], ["Fluor"], ["Neon"],
       ["Sód"], ["Magnez"], ["Glin", "Aluminium"], ["Krzem"], ["Fosfor"], ["Siarka"], ["Chlor"], ["Argon"],
@@ -26,6 +27,7 @@
     "nazwa": "Ssaki",
     "kategoria": "nauka",
     "trudnosc": 1,
+    "zlote": ["Kolczatka", "Okapi", "Ryjówka", "Guziec", "Człowiek"],
     "odpowiedzi": [
       ["Pies"], ["Kot"], ["Koń"], ["Krowa"], ["Świnia"], ["Owca"], ["Koza"], ["Królik"], ["Zając"], ["Mysz"],
       ["Szczur"], ["Chomik"], ["Świnka morska"], ["Wiewiórka"], ["Jeż"], ["Kret"], ["Nietoperz"], ["Wilk"],
@@ -45,6 +47,7 @@
     "nazwa": "Ptaki",
     "kategoria": "nauka",
     "trudnosc": 1,
+    "zlote": ["Kowalik", "Strzyżyk", "Płomykówka", "Marabut", "Kazuar"],
     "odpowiedzi": [
       ["Wróbel"], ["Sikorka", "Sikora"], ["Kos"], ["Szpak"], ["Gołąb"], ["Wrona"], ["Kruk"], ["Sroka"],
       ["Gawron"], ["Kawka"], ["Jaskółka"], ["Jerzyk"], ["Bocian"], ["Czapla"], ["Żuraw"], ["Łabędź"],
@@ -63,6 +66,7 @@
     "nazwa": "Rasy psów",
     "kategoria": "nauka",
     "trudnosc": 2,
+    "zlote": ["Ogar polski", "Leonberger", "Posokowiec", "Papillon", "Charcik włoski"],
     "odpowiedzi": [
       ["Owczarek niemiecki"], ["Labrador", "Labrador retriever"], ["Golden retriever", "Golden"],
       ["Husky", "Syberian husky"], ["Buldog angielski", "Buldog"], ["Buldog francuski", "Frenchie"], ["Mops"],
@@ -84,6 +88,7 @@
     "nazwa": "Słynni naukowcy",
     "kategoria": "nauka",
     "trudnosc": 2,
+    "zlote": ["Emmy Noether", "Hypatia", "Kazimierz Funk", "Paul Dirac", "Robert Hooke"],
     "odpowiedzi": [
       ["Albert Einstein", "Einstein"], ["Isaac Newton", "Izaak Newton", "Newton"],
       ["Maria Skłodowska-Curie", "Skłodowska", "Maria Curie", "Curie"], ["Mikołaj Kopernik", "Kopernik"],

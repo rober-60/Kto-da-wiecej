@@ -4,6 +4,7 @@
     "nazwa": "Gry wideo",
     "kategoria": "internet",
     "trudnosc": 1,
+    "zlote": ["The Witness", "Celeste", "This War of Mine", "Frostpunk", "Gothic"],
     "odpowiedzi": [
       ["Minecraft"], ["Fortnite"], ["GTA", "Grand Theft Auto", "GTA V", "GTA 5"], ["Wiedźmin", "The Witcher", "Wiedźmin 3"],
       ["Cyberpunk 2077", "Cyberpunk"], ["The Sims", "Simsy", "Sims"], ["League of Legends", "LoL"],
@@ -27,6 +28,7 @@
     "nazwa": "Pokémony",
     "kategoria": "internet",
     "trudnosc": 2,
+    "zlote": ["Farfetch'd", "Kangaskhan", "Lickitung", "Bidoof", "Porygon"],
     "odpowiedzi": [
       ["Pikachu"], ["Raichu"], ["Bulbasaur"], ["Ivysaur"], ["Venusaur"], ["Charmander"], ["Charmeleon"],
       ["Charizard"], ["Squirtle"], ["Wartortle"], ["Blastoise"], ["Caterpie"], ["Butterfree"], ["Pidgey"],
@@ -47,6 +49,7 @@
     "nazwa": "Skróty internetowe (wpisz skrót)",
     "kategoria": "internet",
     "trudnosc": 2,
+    "zlote": ["ICYMI", "ELI5", "SMH", "NMZC", "OOTD"],
     "odpowiedzi": [
       ["LOL"], ["XD"], ["OMG"], ["BRB"], ["BTW"], ["IMO"], ["IMHO"], ["WTF"], ["FYI"], ["ASAP"], ["IDK"],
       ["TBH"], ["NVM"], ["THX"], ["PLS", "PLZ"], ["GG"], ["AFK"], ["NP"], ["DM"], ["PW"], ["LMAO"],
@@ -61,6 +64,7 @@
     "nazwa": "Postacie z gier wideo",
     "kategoria": "internet",
     "trudnosc": 2,
+    "zlote": ["Pyramid Head", "Shovel Knight", "Sackboy", "Bezimienny", "Doomguy"],
     "odpowiedzi": [
       ["Mario"], ["Luigi"], ["Księżniczka Peach", "Peach"], ["Bowser"], ["Yoshi"], ["Link"], ["Zelda"],
       ["Ganondorf", "Ganon"], ["Sonic"], ["Tails"], ["Knuckles"], ["Pac-Man"], ["Lara Croft"],

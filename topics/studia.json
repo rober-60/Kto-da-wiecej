@@ -4,6 +4,7 @@
     "nazwa": "Kierunki studiów",
     "kategoria": "studia",
     "trudnosc": 1,
+    "zlote": ["Kognitywistyka", "Oceanografia", "Gospodarka przestrzenna", "Sinologia", "Muzykologia"],
     "odpowiedzi": [
       ["Informatyka"], ["Medycyna", "Kierunek lekarski"], ["Prawo"], ["Ekonomia"], ["Zarządzanie"],
       ["Finanse i rachunkowość", "Finanse"], ["Psychologia"], ["Socjologia"], ["Filozofia"], ["Historia"],
@@ -30,6 +31,7 @@
     "nazwa": "Polskie uczelnie (pełna nazwa albo skrót)",
     "kategoria": "studia",
     "trudnosc": 3,
+    "zlote": ["Uniwersytet Morski w Gdyni", "Politechnika Świętokrzyska", "Uniwersytet Kazimierza Wielkiego", "Uniwersytet Jana Kochanowskiego", "Akademia Teatralna"],
     "odpowiedzi": [
       ["Uniwersytet Warszawski", "UW"], ["Uniwersytet Jagielloński", "UJ"], ["Politechnika Warszawska", "PW"],
       ["Akademia Górniczo-Hutnicza", "AGH"], ["Politechnika Wrocławska", "PWr"], ["Uniwersytet Wrocławski", "UWr"],

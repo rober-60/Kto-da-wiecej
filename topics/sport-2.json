@@ -4,6 +4,7 @@
     "nazwa": "Piłkarze świata (dawni i obecni)",
     "kategoria": "sport",
     "trudnosc": 2,
+    "zlote": ["Ferenc Puskás", "Eusébio", "George Best", "Lothar Matthäus", "Gerd Müller"],
     "odpowiedzi": [
       ["Lionel Messi", "Messi"], ["Cristiano Ronaldo", "CR7"], ["Pelé", "Pele"], ["Diego Maradona", "Maradona"],
       ["Zinédine Zidane", "Zidane"], ["Johan Cruyff", "Cruyff"], ["Franz Beckenbauer", "Beckenbauer"],
@@ -31,6 +32,7 @@
     "nazwa": "Tenisiści i tenisistki",
     "kategoria": "sport",
     "trudnosc": 2,
+    "zlote": ["Wojciech Fibak", "Łukasz Kubot", "Gustavo Kuerten", "Marat Safin", "Maja Chwalińska"],
     "odpowiedzi": [
       ["Roger Federer", "Federer"], ["Rafael Nadal", "Nadal"], ["Novak Djoković", "Djoković", "Dżoković"],
       ["Andy Murray", "Murray"], ["Carlos Alcaraz", "Alcaraz"], ["Jannik Sinner", "Sinner"],
@@ -56,6 +58,7 @@
     "nazwa": "Drużyny NBA",
     "kategoria": "sport",
     "trudnosc": 3,
+    "zlote": ["Memphis Grizzlies", "New Orleans Pelicans", "Sacramento Kings", "Utah Jazz", "Orlando Magic"],
     "odpowiedzi": [
       ["Los Angeles Lakers", "Lakers"], ["Boston Celtics", "Celtics"], ["Chicago Bulls", "Bulls"],
       ["Golden State Warriors", "Warriors"], ["Miami Heat", "Heat"], ["San Antonio Spurs", "Spurs"],
@@ -75,6 +78,7 @@
     "nazwa": "Sprzęt sportowy",
     "kategoria": "sport",
     "trudnosc": 1,
+    "zlote": ["Ergometr wioślarski", "Kettlebell", "Floret", "Tyczka", "Kolce"],
     "odpowiedzi": [
       ["Piłka"], ["Rakieta"], ["Paletka", "Rakietka"], ["Lotka"], ["Kij golfowy"], ["Kij hokejowy"], ["Krążek"],
       ["Rękawice bokserskie"], ["Kask"], ["Ochraniacze"], ["Łyżwy"], ["Narty"], ["Kijki narciarskie", "Kijki"],

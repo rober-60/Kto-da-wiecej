@@ -160,11 +160,16 @@
     // Przy przejęciu dźwięki dają odpowiedzi przejmującego.
     const list = (x) => (s.phase === 'steal' ? x?.steal?.answers ?? [] : x?.answers ?? []);
     if (sameRound && list(r).length && s.phase !== 'result') {
-      const before = new Map(list(pr).map((a) => [a.id, a.status]));
+      const before = new Map(list(pr).map((a) => [a.id, a]));
       let sound = null;
       for (const a of list(r)) {
         const was = before.get(a.id);
-        if (was === a.status) continue;
+        if (a.gold && !was?.gold) {
+          // Złota odpowiedź przebija każdy inny dźwięk.
+          sound = 'gold';
+          continue;
+        }
+        if (was?.status === a.status || sound === 'gold') continue;
         // Najważniejszy dźwięk wygrywa: odrzucenie > zaliczenie > do sprawdzenia.
         if (a.status === 'rejected') sound = 'rejected';
         else if (a.status === 'ok' && sound !== 'rejected') sound = 'ok';
@@ -240,12 +245,16 @@
     return tags;
   }
 
-  function scoreboard(deltas = {}) {
+  /** Tabela wyników; `gold` (złote bonusy) pokazujemy osobno od punktów za stawkę. */
+  function scoreboard(deltas = {}, gold = {}) {
     const sorted = [...S.players].sort((a, b) => b.score - a.score);
     return `<div class="players">${sorted
       .map((p, i) => {
-        const d = deltas[p.id];
-        const delta = d ? ` <span class="delta ${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</span>` : '';
+        const g = gold[p.id] || 0;
+        const d = (deltas[p.id] || 0) - g;
+        const delta =
+          (d ? ` <span class="delta ${d > 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</span>` : '') +
+          (g ? ` <span class="delta goldd" title="złote odpowiedzi">✦+${g}</span>` : '');
         return `<div class="player"><span class="muted">${i + 1}.</span><span class="dot ${p.connected ? '' : 'off'}"></span>
           <span class="nick">${esc(p.nick)}${playerTags(p)}</span><span class="val">${p.score}${delta}</span></div>`;
       })
@@ -308,6 +317,8 @@
             Tematy otwarte z bazy <span class="muted small">(bez listy, decyduje głosowanie)</span></label>
           <label class="opt"><input type="checkbox" id="steal" ${st.steal ? 'checked' : ''}>
             Przejęcie po wtopie <span class="muted small">(gracz z drugą stawką próbuje dokończyć)</span></label>
+          <label class="opt"><input type="checkbox" id="golden" ${st.golden ? 'checked' : ''}>
+            Złote odpowiedzi <span class="muted small">(mało oczywiste pozycje: +1 ekstra)</span></label>
           <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
             Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
@@ -379,6 +390,7 @@
             : `<li>Udało się: + stawka. Nie udało się: − połowa stawki.</li>
                <li>Po wtopie gracz z drugą najwyższą stawką ma szansę na przejęcie: dopisuje brakujące pozycje. Udane przejęcie daje mu + połowę stawki, nieudane +1.</li>`
         }
+        ${S?.settings?.golden === false ? '' : '<li>Złote odpowiedzi (mało oczywiste pozycje) dają +1 ekstra, nawet gdy runda się nie uda. Złote błyskają dopiero po zaliczeniu.</li>'}
       </ol>
       <p class="small muted">Gra dla 2 – 10 osób.</p>
     </details>`;
@@ -541,6 +553,7 @@
     if (st.biggestFail) {
       items.push(['Największa wtopa', `${nick(st.biggestFail.playerId)}: stawka ${st.biggestFail.target}, trafione ${st.biggestFail.ok}`, st.biggestFail.topic]);
     }
+    if (st.mostGold) items.push(['Najwięcej złotych', `${nick(st.mostGold.playerId)}: ${st.mostGold.count} ${golds(st.mostGold.count)}`, '']);
     if (!items.length) return '';
     return `<h3>Ciekawostki</h3>
       <div class="facts">${items
@@ -733,10 +746,23 @@
       </div>`;
   }
 
+  // Złota odpowiedź błyska tylko przy pierwszym pokazaniu jako złota (ekrany przerysowują listy).
+  const goldShown = new Set();
+  function shine(a) {
+    if (a.id < 0) return '';
+    const key = `${dailyOpen ? `d${D?.date}` : `${S?.code}${S?.roundNo}${S?.phase === 'steal' ? 's' : ''}`}|${a.id}|${a.text}`;
+    if (goldShown.has(key)) return '';
+    goldShown.add(key);
+    return 'shine';
+  }
+
   function answerItem(a, { canChallenge, voting }) {
     const mark = { ok: '✓', rejected: '✗', pending: '?' }[a.status];
     const shown = a.display && a.display.toLowerCase() !== a.text.toLowerCase() ? ` <span class="muted">→ ${esc(a.display)}</span>` : '';
-    const notes = [a.note, a.challengedBy ? `kwestionuje: ${a.challengedBy}` : ''].filter(Boolean).map(esc).join(' · ');
+    const notes = [a.gold ? 'złota odpowiedź · +1' : '', a.note, a.challengedBy ? `kwestionuje: ${a.challengedBy}` : '']
+      .filter(Boolean)
+      .map(esc)
+      .join(' · ');
     let right = '';
     if (voting && a.status === 'pending') {
       const votes = Object.entries(S.round.votes[a.id] || {});
@@ -752,8 +778,8 @@
     } else if (canChallenge && a.status === 'ok') {
       right = `<button class="btn small ghost" data-act="challenge" data-id="${a.id}" title="Zakwestionuj">Kwestionuj</button>`;
     }
-    return `<li class="answer ${a.status} ${a.id > lastAnswerId ? 'fresh' : ''}" data-id="${a.id}">
-      <span class="mark">${mark}</span>
+    return `<li class="answer ${a.status} ${a.id > lastAnswerId ? 'fresh' : ''} ${a.gold ? `gold ${shine(a)}` : ''}" data-id="${a.id}">
+      <span class="mark">${a.gold ? '✦' : mark}</span>
       <span class="body"><span class="text">${esc(a.text)}</span>${shown}${notes ? `<div class="note">${notes}</div>` : ''}</span>
       ${right}</li>`;
   }
@@ -961,10 +987,14 @@
                ? `<div class="small">+1 dla ${nick(res.secondId)} za drugą najwyższą stawkę</div>`
                : ''
          }`;
+    const goldLine = Object.entries(res.gold || {})
+      .map(([id, n]) => `${nick(id)} <span class="delta goldd">✦+${n}</span>`)
+      .join(', ');
     app.innerHTML = `
       ${topbar()}
       ${topicLine()}
-      <div class="verdict ${res.success ? 'win' : 'lose'}">${verdict}</div>
+      <div class="verdict ${res.success ? 'win' : 'lose'}">${verdict}
+        ${goldLine ? `<div class="gold-res">Złote odpowiedzi: ${goldLine}</div>` : ''}</div>
       <div class="spacer"></div>
       ${
         res.missed.length
@@ -984,7 +1014,7 @@
           : ''
       }
       <div class="spacer"></div>
-      ${scoreboard(res.deltas)}
+      ${scoreboard(res.deltas, res.gold)}
       <div class="dock">
         ${timer()}
         ${isHost() ? '<div class="spacer"></div><button class="btn big primary" style="width:100%" data-act="next">Dalej</button>' : ''}
@@ -1042,6 +1072,13 @@
     new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
   /** 1 trafienie, 2–4 trafienia, 5+ trafień (12–14 też „trafień”). */
+  function golds(n) {
+    if (n === 1) return 'złota';
+    const d = n % 10;
+    const dd = n % 100;
+    return d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? 'złote' : 'złotych';
+  }
+
   function hits(n) {
     if (n === 1) return 'trafienie';
     const d = n % 10;
@@ -1091,14 +1128,22 @@
     if (state.stage === 'done') {
       localStorage.setItem(
         'lic.dailyResult',
-        JSON.stringify({ date: state.date, number: state.number, topic: state.topic.nazwa, ok: state.ok, listSize: state.listSize, missed: state.missed }),
+        JSON.stringify({
+          date: state.date,
+          number: state.number,
+          topic: state.topic.nazwa,
+          ok: state.ok,
+          gold: state.gold,
+          listSize: state.listSize,
+          missed: state.missed,
+        }),
       );
     }
     if (prev && window.Sfx) {
       if (prev.stage === 'playing' && state.stage === 'done') window.Sfx.play(state.ok ? 'win' : 'lose');
       const was = new Set(prev.answers.map((a) => a.id));
       const fresh = state.answers.filter((a) => !was.has(a.id));
-      if (fresh.length) window.Sfx.play(fresh.some((a) => a.status === 'rejected') ? 'rejected' : 'ok');
+      if (fresh.length) window.Sfx.play(fresh.some((a) => a.gold) ? 'gold' : fresh.some((a) => a.status === 'rejected') ? 'rejected' : 'ok');
     }
     render();
   }
@@ -1160,7 +1205,9 @@
         <ul class="answers" id="alist"></ul>`;
       wireAnswerInput((text) => socket.emit('daily:act', { type: 'answer', text }, (r) => r?.error && toast(r.error)));
     }
-    document.getElementById('cnt').innerHTML = `<div class="num outlined">${D.ok}</div><div class="sub">${hits(D.ok)}</div>`;
+    document.getElementById('cnt').innerHTML = `<div class="num outlined">${D.ok}</div><div class="sub">${hits(D.ok)}${
+      D.gold ? ` · <span class="gold-count">✦ ${D.gold} ${golds(D.gold)}</span>` : ''
+    }</div>`;
     document.getElementById('alist').innerHTML = [...D.answers]
       .reverse()
       .map((a) => answerItem(a, { canChallenge: false, voting: false }))
@@ -1169,7 +1216,8 @@
   }
 
   function dailyShareText(res) {
-    return `Kto da więcej #${res.number} · ${res.topic} · ${res.ok} ${hits(res.ok)} 🔨 ${location.origin}`;
+    const gold = res.gold ? `, ${res.gold} ${golds(res.gold)}` : '';
+    return `Kto da więcej #${res.number} · ${res.topic} · ${res.ok} ${hits(res.ok)}${gold} 🔨 ${location.origin}`;
   }
 
   function renderDailyResult(res) {
@@ -1179,7 +1227,7 @@
       <div class="stack center">
         <div class="go-title outlined">Wyzwanie #${res.number}</div>
         <div class="topic-line daily-topic"><span class="name">${esc(res.topic)}</span></div>
-        <div class="counter"><div class="num outlined">${res.ok}</div><div class="sub">${hits(res.ok)} · na liście: ${res.listSize}</div></div>
+        <div class="counter"><div class="num outlined">${res.ok}</div><div class="sub">${hits(res.ok)}${res.gold ? ` · <span class="gold-count">✦ ${res.gold} ${golds(res.gold)}</span>` : ''} · na liście: ${res.listSize}</div></div>
         ${
           res.missed?.length
             ? `<div class="card stack" style="text-align:left"><div class="muted small">Nie padło m.in.:</div>
@@ -1379,6 +1427,7 @@
   app.addEventListener('change', (e) => {
     if (e.target.id === 'awayLoses') send('settings', { settings: { awayLoses: e.target.checked } });
     if (e.target.id === 'steal') send('settings', { settings: { steal: e.target.checked } });
+    if (e.target.id === 'golden') send('settings', { settings: { golden: e.target.checked } });
     if (e.target.id === 'openTopics') send('settings', { settings: { openTopics: e.target.checked } });
     if (e.target.dataset.time) {
       dragging = false;

@@ -285,6 +285,83 @@ try {
     I.socket.disconnect();
   }
 
+  // --- Złote odpowiedzi ---
+  {
+    const J = makeBot('Jola', 'Jola-token-gold');
+    const K = makeBot('Karol', 'Karol-token-gold');
+    const room = await emit(J, 'create', { token: J.token, nick: 'Jola' });
+    J.id = room.playerId;
+    K.id = (await emit(K, 'join', { code: room.code, token: K.token, nick: 'Karol' })).playerId;
+    let w = await until(J, (s) => s.players.length === 2);
+    check(w.settings.golden === true, 'złote odpowiedzi domyślnie włączone');
+    await act(J, 'settings', { settings: { categories: ['geografia'] } });
+    await act(J, 'start');
+    w = await until(J, (s) => s.phase === 'bidding');
+    const topicOf = (st: State) => TOPICS.find((t) => t.nazwa === st.round.topic.nazwa)!;
+    let t = topicOf(w);
+    const golds = (t.zlote ?? []).slice();
+    const plain = t.odpowiedzi.map((x) => x[0]).find((n) => !golds.includes(n))!;
+    check(golds.length >= 3 && !('zlote' in w.round.topic) && !('gold' in w.round.topic), `temat „${t.nazwa}”: złote nie trafiają do przeglądarki`);
+    check(!golds.some((g) => JSON.stringify(w).includes(g)), 'stan gry nie zdradza nazw złotych odpowiedzi');
+    await act(J, 'bid', { amount: 3 });
+    await act(K, 'pass');
+    await until(J, (s) => s.phase === 'answering');
+    for (const text of [golds[0], plain]) await act(J, 'answer', { text });
+    w = await until(K, (s) => s.round.answers.length === 2);
+    const flags = w.round.answers.map((a: any) => `${a.status}${a.gold ? '+złota' : ''}`).join(',');
+    check(flags === 'ok+złota,ok', `złota widoczna dopiero przy zaliczonej (${flags})`);
+    await act(K, 'challenge', { answerId: 0 });
+    w = await until(K, (s) => s.round.answers[0].status === 'pending');
+    check(!w.round.answers[0].gold, 'zakwestionowana złota odpowiedź traci znacznik');
+    for (const text of [golds[1], golds[2]]) await act(J, 'answer', { text });
+    await until(K, (s) => s.phase === 'voting');
+    await act(K, 'vote', { answerId: 0, accept: false });
+    await act(K, 'votingDone');
+    w = await until(J, (s) => s.phase === 'result');
+    let res = w.round.result;
+    check(res.success && res.delta === 3 && res.gold[J.id] === 2 && res.deltas[J.id] === 5 && sc2(w, J.id) === 5,
+      'udana runda: +3 za stawkę i osobno +2 za złote (pierwsza odrzucona w głosowaniu)');
+    check(w.stats.mostGold?.playerId === J.id && w.stats.mostGold.count === 2, 'ciekawostki: najwięcej złotych');
+
+    // Runda 2: Karol zaczyna, Jola licytuje 6 i nie daje rady, Karol przejmuje.
+    await act(J, 'next');
+    w = await until(J, (s) => s.phase === 'bidding' && s.round.no === 2);
+    t = topicOf(w);
+    const g2 = (t.zlote ?? []).slice();
+    await act(K, 'bid', { amount: 5 });
+    await act(J, 'bid', { amount: 6 });
+    await act(K, 'pass');
+    await until(J, (s) => s.phase === 'answering');
+    await act(J, 'answer', { text: g2[0] });
+    await act(J, 'finish');
+    await until(K, (s) => s.phase === 'steal' && s.round.steal.stage === 'answering');
+    await act(K, 'answer', { text: g2[1] });
+    w = await until(K, (s) => s.round.steal.answers.length === 1);
+    check(w.round.steal.answers[0].gold === true, 'przejęcie: zaliczona złota odpowiedź błyska');
+    await act(K, 'finish');
+    w = await until(J, (s) => s.phase === 'result' && s.round.no === 2);
+    res = w.round.result;
+    check(!res.success && res.gold[J.id] === 1 && res.deltas[J.id] === -3 + 1, 'nieudana runda: −3 za stawkę, ale +1 za złotą');
+    check(!res.steal.success && res.gold[K.id] === 1 && res.deltas[K.id] === 1 + 1, 'nieudane przejęcie: +1 i +1 za złotą');
+    check(w.stats.mostGold.count === 3 && w.stats.mostGold.playerId === J.id, 'najwięcej złotych liczy całą grę');
+
+    await act(J, 'lobby');
+    await until(J, (s) => s.phase === 'lobby');
+    await act(J, 'settings', { settings: { golden: false } });
+    await until(J, (s) => s.settings.golden === false);
+    await act(J, 'start');
+    w = await until(J, (s) => s.phase === 'bidding');
+    t = topicOf(w);
+    await act(J, 'bid', { amount: 1 });
+    await act(K, 'pass');
+    await until(J, (s) => s.phase === 'answering');
+    await act(J, 'answer', { text: t.zlote![0] });
+    w = await until(J, (s) => s.phase === 'result');
+    check(!w.round.answers[0].gold && !Object.keys(w.round.result.gold).length && sc2(w, J.id) === 1, 'wyłączone złote: bez znacznika i bez bonusu');
+    J.socket.disconnect();
+    K.socket.disconnect();
+  }
+
   // --- Walkower: zostaje jeden gracz ---
   {
     const P = makeBot('Piotr', 'Piotr-token-wo1');
@@ -370,7 +447,8 @@ try {
     check(dt.id === dailyTopicId(warsawDate()) && d.stage === 'playing', `start: temat dnia „${dt.nazwa}”`);
     check(d.timerTotal === 60000 * 0.2 && !('odpowiedzi' in d.topic), '60 s (×0,2), lista odpowiedzi nie trafia do przeglądarki');
     check((await emit(G, 'daily:act', { type: 'start' })).error, 'drugi start w trakcie odrzucony');
-    for (const text of [dt.odpowiedzi[0][0], dt.odpowiedzi[0][0], 'Xyzzyland', dt.odpowiedzi[1][0], dt.odpowiedzi[2][0]]) {
+    const dGold = dt.zlote![0];
+    for (const text of [dt.odpowiedzi[0][0], dt.odpowiedzi[0][0], 'Xyzzyland', dt.odpowiedzi[1][0], dGold]) {
       await emit(G, 'daily:act', { type: 'answer', text });
     }
     // Odświeżenie: nowe połączenie z tym samym tokenem wraca do trwającej próby.
@@ -378,6 +456,10 @@ try {
     j = await emit(G2, 'daily:join', { token: G.token });
     const ds = j.state.answers.map((a: any) => a.status).join(',');
     check(j.state.stage === 'playing' && ds === 'ok,rejected,rejected,ok,ok' && j.state.ok === 3, `po odświeżeniu ta sama próba: ${ds}`);
+    const goldNames = new Set(dt.zlote ?? []);
+    const expectGold = [dt.odpowiedzi[0][0], dt.odpowiedzi[1][0], dGold].filter((n) => goldNames.has(n)).length;
+    check(j.state.gold === expectGold && j.state.answers.filter((a: any) => a.gold).length === expectGold, `wyzwanie: licznik złotych (${expectGold})`);
+    check(!('zlote' in j.state.topic), 'wyzwanie: lista złotych nie trafia do przeglądarki');
     d = await new Promise<any>((res) => G2.socket.on('daily:state', (s) => s.stage === 'done' && res(s)));
     check(d.ok === 3 && d.listSize === dt.odpowiedzi.length && d.missed.length > 0, 'po 60 s koniec: 3 trafione i „nie padło”');
     check(d.nextAt === nextDailyAt(), 'wynik podaje czas następnego wyzwania');

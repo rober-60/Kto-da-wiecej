@@ -107,6 +107,12 @@
       tone(880, 0.1, { vol: 0.4 });
       tone(1320, 0.18, { vol: 0.4, at: 0.07 });
     },
+    gold: () => {
+      // Złota odpowiedź: błyszczące arpeggio ponad zwykłym „ok”.
+      [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, 0.12, { type: 'triangle', vol: 0.32, at: i * 0.055 }));
+      tone(2637, 0.3, { type: 'sine', vol: 0.18, at: 0.22 });
+      noise(0.18, { vol: 0.12, freq: 6000, filter: 'highpass', at: 0.2 });
+    },
     pending: () => tone(600, 0.08, { vol: 0.25 }),
     rejected: () => {
       tone(150, 0.22, { type: 'sawtooth', vol: 0.18 });

@@ -4,6 +4,7 @@
     "nazwa": "Polscy piosenkarze i piosenkarki",
     "kategoria": "muzyka",
     "trudnosc": 2,
+    "zlote": ["Halina Frąckowiak", "Seweryn Krajewski", "Anita Lipnicka", "Kasia Sochacka", "Małgorzata Ostrowska"],
     "odpowiedzi": [
       ["Dawid Podsiadło", "Podsiadło"], ["Sanah"], ["Daria Zawiałow", "Zawiałow"], ["Doda"],
       ["Edyta Górniak", "Górniak"], ["Maryla Rodowicz", "Rodowicz"], ["Krzysztof Krawczyk", "Krawczyk"],
@@ -28,6 +29,7 @@
     "nazwa": "Zagraniczni piosenkarze i piosenkarki",
     "kategoria": "muzyka",
     "trudnosc": 1,
+    "zlote": ["Chappell Roan", "Rosalía", "Johnny Cash", "Aretha Franklin", "Lewis Capaldi"],
     "odpowiedzi": [
       ["Michael Jackson"], ["Madonna"], ["Elvis Presley", "Elvis"], ["Freddie Mercury"], ["Whitney Houston"],
       ["Mariah Carey"], ["Céline Dion", "Celine Dion"], ["Beyoncé", "Beyonce"], ["Rihanna"], ["Taylor Swift"],
@@ -48,6 +50,7 @@
     "nazwa": "Kompozytorzy",
     "kategoria": "muzyka",
     "trudnosc": 3,
+    "zlote": ["Claudio Monteverdi", "Gabriel Fauré", "Erik Satie", "Michał Kleofas Ogiński", "Henryk Wieniawski"],
     "odpowiedzi": [
       ["Fryderyk Chopin", "Chopin"], ["Wolfgang Amadeusz Mozart", "Mozart"], ["Ludwig van Beethoven", "Beethoven"],
       ["Jan Sebastian Bach", "Johann Sebastian Bach", "Bach"], ["Antonio Vivaldi", "Vivaldi"],

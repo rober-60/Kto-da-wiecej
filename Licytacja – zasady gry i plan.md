@@ -110,6 +110,16 @@ Opcja gospodarza w lobby, domyślnie włączona. Gdy licytujący nie wymieni tyl
 
 Przejmujący nigdy nie traci punktów. Przy wyłączonej opcji gracz z drugą stawką dostaje +1 jak dotąd. Statystyki na ekranie końca gry liczą tylko rundy licytującego.
 
+### Złote odpowiedzi
+
+Opcja gospodarza „Złote odpowiedzi”, domyślnie włączona. Temat może oznaczyć kilka mało oczywistych pozycji jako złote (pole `zlote`, zwykle 3–5 na temat).
+
+- Każda zaliczona złota odpowiedź daje odpowiadającemu +1 pkt ekstra, niezależnie od tego, czy runda się udała. Liczy się stan po głosowaniu: złota odpowiedź odrzucona w głosowaniu nie daje bonusu.
+- Przy przejęciu przejmujący dostaje +1 za każdą swoją złotą odpowiedź, także gdy przejęcie się nie uda.
+- Gracze dowiadują się, że odpowiedź jest złota, dopiero gdy zostanie zaliczona: odpowiedź błyska na złoto z osobnym dźwiękiem. Wcześniej serwer nie zdradza, które pozycje są złote.
+- Wynik rundy pokazuje złote bonusy osobno od punktów za stawkę. Ciekawostki na koniec gry pokazują gracza z największą liczbą złotych w całej grze.
+- Tematy otwarte i własne nie mają złotych odpowiedzi.
+
 ## Wyzwanie dnia
 
 Tryb dla jednej osoby, dostępny z ekranu głównego przyciskiem „Wyzwanie dnia”, bez pokoju i bez innych graczy.
@@ -118,7 +128,8 @@ Tryb dla jednej osoby, dostępny z ekranu głównego przyciskiem „Wyzwanie dni
 - **Numer:** wyzwania są numerowane od dnia pierwszego wyzwania (17 grudnia 2026 = #1).
 - **Przebieg:** temat pojawia się dopiero po kliknięciu „Start”. Gracz ma 60 sekund na wymienienie jak najwięcej pozycji. Tylko automatyczne dopasowanie: odpowiedzi spoza listy i powtórzenia są odrzucane. Wklejanie jest zablokowane.
 - **Serwer:** timer i sprawdzanie są na serwerze. Próba jest przypisana do gracza i daty, więc odświeżenie strony wraca do trwającej próby zamiast zaczynać od nowa.
-- **Wynik:** liczba trafionych, część niewymienionych pozycji i przycisk „Udostępnij”. Udostępnia (albo kopiuje do schowka) tekst „Kto da więcej #<numer dnia> · <temat> · <wynik> 🔨 <adres strony>”, np. „Kto da więcej #1 · Stolice Europy · 12 trafień 🔨 …”.
+- **Złote odpowiedzi:** zawsze włączone. Wynik ma osobny licznik złotych.
+- **Wynik:** liczba trafionych i złotych, część niewymienionych pozycji i przycisk „Udostępnij”. Udostępnia (albo kopiuje do schowka) tekst „Kto da więcej #<numer dnia> · <temat> · <wynik> 🔨 <adres strony>”, np. „Kto da więcej #1 · Stolice Europy · 12 trafień, 2 złote 🔨 …”. Bez złotych tekst pomija ich licznik.
 - **Jedna próba dziennie:** przeglądarka pamięta dzisiejszy wynik. Kolejne wejście tego samego dnia pokazuje tylko wynik i odliczanie do następnego wyzwania (północ czasu polskiego).
 
 ## Tryb wykładowy i uczciwość
@@ -164,7 +175,7 @@ Na start potrzeba około 150 tematów z listami odpowiedzi. Przy 10 rundach na g
 }
 ```
 
-Każda pozycja to lista zapisów tej samej rzeczy. Pierwszy zapis jest wyświetlany, a reszta to aliasy. Pierwsze listy można wygenerować z pomocą AI, ale trzeba je ręcznie przejrzeć.
+Każda pozycja to lista zapisów tej samej rzeczy. Pierwszy zapis jest wyświetlany, a reszta to aliasy. Opcjonalne pole `"zlote": ["…"]` wymienia pierwsze zapisy złotych pozycji. Temat otwarty ma `"otwarty": true` i puste `odpowiedzi`, bez `zlote`. Temat z listą musi mieć co najmniej 30 pozycji. Pierwsze listy można wygenerować z pomocą AI, ale trzeba je ręcznie przejrzeć.
 
 ## Plan techniczny
 

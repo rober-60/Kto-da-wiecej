@@ -1,5 +1,6 @@
 // Sprawdza listy tematów. Błędy: powtórzone zapisy w obrębie tematu, temat z listą
-// krótszą niż MIN_ITEMS, temat otwarty z odpowiedziami albo polem `zlote`.
+// krótszą niż MIN_ITEMS, temat otwarty z odpowiedziami albo polem `zlote`, nazwa ze `zlote`
+// spoza pierwszych zapisów pozycji.
 // Ostrzeżenia: pary pozycji tak podobnych, że literówka może zaliczyć jedną za drugą.
 import { levenshtein, matchKey, typoLimit } from '../server/match.ts';
 import { CATEGORIES, TOPICS } from '../server/topics.ts';
@@ -20,6 +21,11 @@ for (const t of TOPICS) {
     continue;
   }
   if (t.odpowiedzi.length < MIN_ITEMS) error(`${t.id}: tylko ${t.odpowiedzi.length} odpowiedzi (minimum ${MIN_ITEMS})`);
+  const shown = new Set(t.odpowiedzi.map((spellings) => spellings[0]));
+  for (const name of t.zlote ?? []) {
+    if (!shown.has(name)) error(`${t.id}: złota „${name}” nie jest pierwszym zapisem żadnej pozycji`);
+  }
+  if (new Set(t.zlote ?? []).size !== (t.zlote ?? []).length) error(`${t.id}: powtórzona złota odpowiedź`);
   const seen = new Map<string, number>();
   t.odpowiedzi.forEach((spellings, item) => {
     for (const s of spellings) {
@@ -54,5 +60,7 @@ for (const t of TOPICS) {
 
 console.log(`\nTematów: ${TOPICS.length} (otwartych: ${TOPICS.filter((t) => t.otwarty).length})`);
 for (const c of CATEGORIES) console.log(`  ${c.id}: ${c.count}`);
+const noGold = TOPICS.filter((t) => !t.otwarty && !(t.zlote ?? []).length);
+if (noGold.length) console.log(`Bez złotych: ${noGold.length} (${noGold.slice(0, 5).map((t) => t.id).join(', ')}${noGold.length > 5 ? ', …' : ''})`);
 console.log(`Błędy: ${errors}, ostrzeżenia: ${warnings}`);
 process.exit(errors ? 1 : 0);

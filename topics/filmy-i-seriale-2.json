@@ -4,6 +4,7 @@
     "nazwa": "Seriale zagraniczne",
     "kategoria": "filmy i seriale",
     "trudnosc": 1,
+    "zlote": ["Twin Peaks", "Rozdzielenie", "Szogun", "Dark", "Fargo"],
     "odpowiedzi": [
       ["Przyjaciele", "Friends"], ["Breaking Bad"], ["Gra o tron", "Game of Thrones"], ["Stranger Things"],
       ["The Office", "Biuro"], ["Teoria wielkiego podrywu", "The Big Bang Theory"],
@@ -30,6 +31,7 @@
     "nazwa": "Aktorzy i aktorki z Hollywood",
     "kategoria": "filmy i seriale",
     "trudnosc": 1,
+    "zlote": ["Audrey Hepburn", "Florence Pugh", "Cillian Murphy", "Jake Gyllenhaal"],
     "odpowiedzi": [
       ["Leonardo DiCaprio", "DiCaprio"], ["Brad Pitt", "Pitt"], ["Tom Hanks", "Hanks"], ["Tom Cruise", "Cruise"],
       ["Johnny Depp", "Depp"], ["Robert De Niro", "De Niro"], ["Al Pacino", "Pacino"],
@@ -56,6 +58,7 @@
     "nazwa": "Postacie z bajek i kreskówek",
     "kategoria": "filmy i seriale",
     "trudnosc": 1,
+    "zlote": ["Koziołek Matołek", "Gucio", "Doraemon", "Popeye", "Chudy"],
     "odpowiedzi": [
       ["Myszka Miki", "Miki", "Mickey Mouse"], ["Myszka Minnie", "Minnie"], ["Kaczor Donald", "Donald"],
       ["Goofy"], ["Pluto"], ["Kubuś Puchatek", "Puchatek"], ["Prosiaczek"], ["Tygrysek"], ["Kłapouchy"],
@@ -77,6 +80,7 @@
     "nazwa": "Postacie z Gwiezdnych wojen",
     "kategoria": "filmy i seriale",
     "trudnosc": 2,
+    "zlote": ["Watto", "Sebulba", "Wicket", "Saw Gerrera", "Orson Krennic"],
     "odpowiedzi": [
       ["Luke Skywalker", "Luke"], ["Darth Vader", "Vader", "Anakin Skywalker", "Anakin"],
       ["Leia Organa", "Leia", "Księżniczka Leia"], ["Han Solo"], ["Chewbacca", "Chewie"], ["Yoda", "Mistrz Yoda"],
@@ -97,6 +101,7 @@
     "nazwa": "Polscy aktorzy i aktorki",
     "kategoria": "filmy i seriale",
     "trudnosc": 2,
+    "zlote": ["Bronisław Pawlik", "Kalina Jędrusik", "Jerzy Radziwiłowicz", "Krystyna Feldman"],
     "odpowiedzi": [
       ["Bogusław Linda", "Linda"], ["Cezary Pazura", "Pazura"], ["Marek Kondrat", "Kondrat"],
       ["Daniel Olbrychski", "Olbrychski"], ["Andrzej Seweryn", "Seweryn"], ["Janusz Gajos", "Gajos"],

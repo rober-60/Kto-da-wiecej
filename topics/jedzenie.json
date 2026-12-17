@@ -4,6 +4,7 @@
     "nazwa": "Owoce",
     "kategoria": "jedzenie",
     "trudnosc": 1,
+    "zlote": ["Pigwa", "Kumkwat", "Rokitnik", "Karambola", "Morwa"],
     "odpowiedzi": [
       ["Jabłko"], ["Gruszka"], ["Śliwka"], ["Wiśnia"], ["Czereśnia"], ["Truskawka"], ["Poziomka"],
       ["Malina"], ["Jeżyna"], ["Borówka", "Borówka amerykańska"], ["Jagoda"], ["Porzeczka"], ["Agrest"],
@@ -19,6 +20,7 @@
     "nazwa": "Warzywa",
     "kategoria": "jedzenie",
     "trudnosc": 1,
+    "zlote": ["Topinambur", "Pasternak", "Patison", "Okra", "Endywia"],
     "odpowiedzi": [
       ["Marchew", "Marchewka"], ["Pietruszka"], ["Seler"], ["Por"], ["Cebula"], ["Czosnek"],
       ["Ziemniak", "Kartofel", "Ziemniaki"], ["Burak"], ["Kapusta"], ["Kalafior"], ["Brokuł"],
@@ -35,6 +37,7 @@
     "nazwa": "Przyprawy i zioła",
     "kategoria": "jedzenie",
     "trudnosc": 2,
+    "zlote": ["Kozieradka", "Czarnuszka", "Badian", "Cząber", "Lubczyk"],
     "odpowiedzi": [
       ["Sól"], ["Pieprz"], ["Papryka"], ["Chili"], ["Cynamon"], ["Goździki", "Goździk"],
       ["Gałka muszkatołowa"], ["Imbir"], ["Kurkuma"], ["Kmin rzymski", "Kumin"], ["Kminek"],
@@ -51,6 +54,7 @@
     "nazwa": "Dania kuchni polskiej",
     "kategoria": "jedzenie",
     "trudnosc": 1,
+    "zlote": ["Czernina", "Kartacze", "Gzik", "Kutia", "Kulebiak"],
     "odpowiedzi": [
       ["Pierogi"], ["Bigos"], ["Żurek"], ["Barszcz czerwony", "Barszcz"], ["Rosół"],
       ["Kotlet schabowy", "Schabowy"], ["Gołąbki"], ["Placki ziemniaczane"], ["Kopytka"], ["Pyzy"],
@@ -69,6 +73,7 @@
     "nazwa": "Rodzaje makaronu",
     "kategoria": "jedzenie",
     "trudnosc": 2,
+    "zlote": ["Orecchiette", "Bucatini", "Paccheri", "Ditalini", "Zacierka"],
     "odpowiedzi": [
       ["Spaghetti"], ["Penne"], ["Fusilli", "Świderki"], ["Farfalle", "Kokardki"], ["Tagliatelle"],
       ["Fettuccine"], ["Lasagne", "Lazania"], ["Cannelloni"], ["Ravioli"], ["Tortellini"], ["Linguine"],
@@ -83,6 +88,7 @@
     "nazwa": "Rodzaje sera",
     "kategoria": "jedzenie",
     "trudnosc": 2,
+    "zlote": ["Mimolette", "Bundz", "Ser koryciński", "Tylżycki", "Havarti"],
     "odpowiedzi": [
       ["Gouda"], ["Edamski", "Edam"], ["Cheddar"], ["Mozzarella"], ["Parmezan", "Parmigiano"],
       ["Camembert"], ["Brie"], ["Feta"], ["Gorgonzola"], ["Roquefort"], ["Ricotta"], ["Mascarpone"],

@@ -4,6 +4,7 @@
     "nazwa": "Serwisy i aplikacje internetowe",
     "kategoria": "internet",
     "trudnosc": 1,
+    "zlote": ["Joe Monster", "Endomondo", "Chomikuj", "Goodreads", "Mastodon"],
     "odpowiedzi": [
       ["Facebook", "FB"], ["Instagram", "Insta"], ["TikTok"], ["YouTube", "YT"], ["Twitter", "X"],
       ["Snapchat"], ["WhatsApp"], ["Messenger"], ["Telegram"], ["Signal"], ["Discord"], ["Reddit"],
@@ -24,6 +25,7 @@
     "nazwa": "Języki programowania",
     "kategoria": "internet",
     "trudnosc": 2,
+    "zlote": ["Ada", "Smalltalk", "Nim", "ABAP", "Mojo"],
     "odpowiedzi": [
       ["Python"], ["JavaScript", "JS"], ["TypeScript", "TS"], ["Java"], ["C"], ["C++", "cpp"],
       ["C#", "C sharp"], ["Go", "Golang"], ["Rust"], ["Ruby"], ["PHP"], ["Swift"], ["Kotlin"], ["Scala"],
@@ -40,6 +42,7 @@
     "nazwa": "Firmy technologiczne",
     "kategoria": "internet",
     "trudnosc": 1,
+    "zlote": ["ASML", "TSMC", "Comarch", "Fujitsu", "Xerox"],
     "odpowiedzi": [
       ["Apple"], ["Samsung"], ["Google", "Alphabet"], ["Microsoft"], ["Amazon"], ["Meta"], ["Sony"], ["LG"],
       ["Huawei"], ["Xiaomi"], ["Lenovo"], ["Dell"], ["HP", "Hewlett-Packard"], ["Asus"], ["Acer"], ["Intel"],

@@ -4,6 +4,7 @@
     "nazwa": "Superbohaterowie",
     "kategoria": "filmy i seriale",
     "trudnosc": 1,
+    "zlote": ["Silver Surfer", "Gambit", "Beast", "Moon Knight", "Invincible"],
     "odpowiedzi": [
       ["Spider-Man", "Człowiek Pająk"], ["Batman"], ["Superman"], ["Iron Man"], ["Kapitan Ameryka", "Captain America"],
       ["Thor"], ["Hulk"], ["Czarna Wdowa", "Black Widow"], ["Hawkeye"], ["Wonder Woman"], ["Aquaman"],
@@ -23,6 +24,7 @@
     "nazwa": "Filmy animowane Disneya i Pixara",
     "kategoria": "filmy i seriale",
     "trudnosc": 2,
+    "zlote": ["Atlantyda", "Nowe szaty króla", "Dobry dinozaur", "Aryskotraci", "Lis i pies"],
     "odpowiedzi": [
       ["Król Lew"], ["Kraina Lodu", "Frozen"], ["Mała Syrenka"], ["Piękna i Bestia"], ["Aladyn"], ["Mulan"],
       ["Pocahontas"], ["Herkules"], ["Tarzan"], ["Dzwonnik z Notre Dame"], ["Królewna Śnieżka"],
@@ -42,6 +44,7 @@
     "nazwa": "Polskie seriale",
     "kategoria": "filmy i seriale",
     "trudnosc": 2,
+    "zlote": ["Daleko od szosy", "Zmiennicy", "Rojst", "Szpilki na Giewoncie", "Odwilż"],
     "odpowiedzi": [
       ["Ranczo"], ["M jak miłość"], ["Klan"], ["Na Wspólnej"], ["Plebania"], ["Złotopolscy"],
       ["Czterdziestolatek"], ["Czterej pancerni i pies"], ["Stawka większa niż życie"], ["Alternatywy 4"],
@@ -60,6 +63,7 @@
     "nazwa": "Postacie z Harry'ego Pottera",
     "kategoria": "filmy i seriale",
     "trudnosc": 2,
+    "zlote": ["Firenzo", "Pomona Sprout", "Kingsley Shacklebolt", "Irytek", "Puszek"],
     "odpowiedzi": [
       ["Harry Potter", "Harry"], ["Hermiona Granger", "Hermiona"], ["Ron Weasley", "Ron"],
       ["Albus Dumbledore", "Dumbledore"], ["Severus Snape", "Snape"],

@@ -4,6 +4,7 @@
     "nazwa": "Jeziora w Polsce",
     "kategoria": "polska",
     "trudnosc": 3,
+    "zlote": ["Mausz", "Narie", "Ukiel", "Kisajno", "Bachotek"],
     "odpowiedzi": [
       ["Śniardwy"], ["Mamry"], ["Łebsko"], ["Dąbie"], ["Miedwie"], ["Jeziorak"], ["Niegocin"], ["Gardno"],
       ["Wigry"], ["Drawsko"], ["Hańcza"], ["Gopło"], ["Charzykowskie"], ["Bełdany"], ["Mikołajskie"], ["Tałty"],
@@ -19,6 +20,7 @@
     "nazwa": "Zabytki i atrakcje Polski",
     "kategoria": "polska",
     "trudnosc": 2,
+    "zlote": ["Krzyżtopór", "Maczuga Herkulesa", "Kościół Pokoju w Świdnicy", "Kanał Elbląski", "Zamek Czocha"],
     "odpowiedzi": [
       ["Wawel"], ["Zamek w Malborku", "Malbork", "Zamek krzyżacki"], ["Kopalnia Soli w Wieliczce", "Wieliczka", "Kopalnia soli"],
       ["Pałac Kultury i Nauki", "PKiN", "Pałac Kultury"], ["Zamek Królewski w Warszawie", "Zamek Królewski"],
@@ -41,6 +43,7 @@
     "nazwa": "Imiona żeńskie",
     "kategoria": "polska",
     "trudnosc": 1,
+    "zlote": ["Kornelia", "Marianna", "Ida", "Stanisława", "Klara"],
     "odpowiedzi": [
       ["Anna", "Ania"], ["Maria", "Marysia"], ["Katarzyna", "Kasia"], ["Małgorzata", "Gosia"], ["Agnieszka"],
       ["Barbara", "Basia"], ["Ewa"], ["Krystyna"], ["Elżbieta", "Ela"], ["Zofia", "Zosia"], ["Joanna", "Asia"],
@@ -59,6 +62,7 @@
     "nazwa": "Imiona męskie",
     "kategoria": "polska",
     "trudnosc": 1,
+    "zlote": ["Kajetan", "Gustaw", "Tymoteusz", "Bruno", "Eryk"],
     "odpowiedzi": [
       ["Jan", "Janek"], ["Piotr", "Piotrek"], ["Andrzej"], ["Krzysztof"], ["Tomasz", "Tomek"], ["Paweł"],
       ["Michał"], ["Marcin"], ["Marek"], ["Grzegorz"], ["Józef"], ["Łukasz"], ["Adam"], ["Zbigniew"], ["Jerzy"],

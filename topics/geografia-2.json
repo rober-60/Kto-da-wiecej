@@ -4,6 +4,7 @@
     "nazwa": "Stolice państw spoza Europy",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Naypyidaw", "Wientian", "Aszchabad", "Antananarywa", "Niamey"],
     "odpowiedzi": [
       ["Pekin"], ["Tokio"], ["Seul"], ["Phenian"], ["Ułan Bator"], ["Nowe Delhi", "Delhi"], ["Islamabad"],
       ["Dhaka", "Dakka"], ["Katmandu"], ["Kabul"], ["Teheran"], ["Bagdad"], ["Damaszek"], ["Bejrut"], ["Amman"],
@@ -23,6 +24,7 @@
     "nazwa": "Rzeki świata",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Oranje", "Limpopo", "Jukon", "Duero", "Syr-daria"],
     "odpowiedzi": [
       ["Nil"], ["Amazonka"], ["Jangcy"], ["Missisipi", "Mississippi"], ["Missouri"], ["Jenisej"], ["Ob"],
       ["Lena"], ["Amur"], ["Kongo"], ["Niger"], ["Mekong"], ["Huang He", "Żółta Rzeka"], ["Ganges"], ["Indus"],
@@ -39,6 +41,7 @@
     "nazwa": "Wyspy",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Helgoland", "Olandia", "Ziemia Baffina", "Celebes", "Spitsbergen"],
     "odpowiedzi": [
       ["Grenlandia"], ["Nowa Gwinea"], ["Borneo"], ["Madagaskar"], ["Sumatra"], ["Honsiu", "Honshu"],
       ["Wielka Brytania"], ["Islandia"], ["Irlandia"], ["Sycylia"], ["Sardynia"], ["Korsyka"], ["Kreta"],
@@ -56,6 +59,7 @@
     "nazwa": "Miasta świata (poza Polską)",
     "kategoria": "geografia",
     "trudnosc": 1,
+    "zlote": ["Marrakesz", "Kioto", "Kapsztad", "Edynburg", "Walencja"],
     "odpowiedzi": [
       ["Nowy Jork", "New York"], ["Los Angeles"], ["Chicago"], ["Londyn"], ["Paryż"], ["Berlin"], ["Rzym"],
       ["Madryt"], ["Barcelona"], ["Lizbona"], ["Amsterdam"], ["Wiedeń"], ["Praga"], ["Budapeszt"], ["Moskwa"],

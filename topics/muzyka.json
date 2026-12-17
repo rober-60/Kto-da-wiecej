@@ -4,6 +4,7 @@
     "nazwa": "Instrumenty muzyczne",
     "kategoria": "muzyka",
     "trudnosc": 1,
+    "zlote": ["Lira korbowa", "Theremin", "Okaryna", "Kalimba", "Cymbały"],
     "odpowiedzi": [
       ["Gitara", "Gitara elektryczna", "Gitara akustyczna"], ["Gitara basowa", "Bas"], ["Fortepian"],
       ["Pianino"], ["Keyboard"], ["Syntezator"], ["Organy"], ["Akordeon"], ["Harmonijka", "Harmonijka ustna"],
@@ -21,6 +22,7 @@
     "nazwa": "Polscy raperzy i raperki",
     "kategoria": "muzyka",
     "trudnosc": 2,
+    "zlote": ["Vienio", "Abradab", "Pih", "Waima", "Gibbs"],
     "odpowiedzi": [
       ["Taco Hemingway", "Taco"], ["Quebonafide", "Quebo"], ["Sokół"], ["O.S.T.R.", "Ostr"], ["Peja"],
       ["Tede"], ["Pezet"], ["Łona"], ["Fisz"], ["Eldo"], ["Mata"], ["Białas"], ["Bedoes"], ["Kizo"],
@@ -36,6 +38,7 @@
     "nazwa": "Gatunki muzyczne",
     "kategoria": "muzyka",
     "trudnosc": 2,
+    "zlote": ["Shoegaze", "Hyperpop", "Afrobeat", "Szanty", "Bossa nova"],
     "odpowiedzi": [
       ["Rock"], ["Pop"], ["Hip-hop", "Hip hop"], ["Rap"], ["Jazz"], ["Blues"], ["Metal", "Heavy metal"],
       ["Punk", "Punk rock"], ["Techno"], ["House"], ["Trance"], ["Drum and bass", "DnB", "Drum'n'bass"],
@@ -53,6 +56,7 @@
     "nazwa": "Zespoły rockowe",
     "kategoria": "muzyka",
     "trudnosc": 2,
+    "zlote": ["Lao Che", "Riverside", "Queens of the Stone Age", "Dire Straits", "Soundgarden"],
     "odpowiedzi": [
       ["The Beatles", "Beatlesi"], ["The Rolling Stones", "Rolling Stones", "Stonesi"], ["Queen"],
       ["Led Zeppelin"], ["Pink Floyd"], ["AC/DC"], ["Metallica"], ["Nirvana"],

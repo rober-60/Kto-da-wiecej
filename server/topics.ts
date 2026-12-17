@@ -9,10 +9,20 @@ export interface TopicData {
   odpowiedzi: string[][];
   /** Temat otwarty: bez listy odpowiedzi, wszystko rozstrzyga głosowanie. */
   otwarty?: boolean;
+  /** Złote odpowiedzi: wyświetlane nazwy (pierwszy zapis) mało oczywistych pozycji. */
+  zlote?: string[];
 }
 
 export interface Topic extends TopicData {
   index: TopicIndex;
+  /** Numery pozycji ze `zlote`. Nigdy nie trafiają do przeglądarki przed zaliczeniem. */
+  gold: Set<number>;
+}
+
+/** Numery pozycji złotych odpowiedzi (nazwy spoza listy pomija; wyłapuje je check-topics). */
+export function goldItems(t: TopicData): Set<number> {
+  const names = new Set(t.zlote ?? []);
+  return new Set(t.odpowiedzi.flatMap((spellings, i) => (names.has(spellings[0]) ? [i] : [])));
 }
 
 /** Kolejność kategorii w lobby. Kategorie spoza listy trafiają na koniec. */
@@ -42,7 +52,7 @@ function load(): Topic[] {
       }
       if (ids.has(t.id)) throw new Error(`Powtórzone id tematu: ${t.id} (${file})`);
       ids.add(t.id);
-      topics.push({ ...t, otwarty: !!t.otwarty, trudnosc: t.trudnosc ?? 2, index: buildIndex(t.odpowiedzi) });
+      topics.push({ ...t, otwarty: !!t.otwarty, trudnosc: t.trudnosc ?? 2, index: buildIndex(t.odpowiedzi), gold: goldItems(t) });
     }
   }
   return topics;
@@ -52,7 +62,7 @@ export const TOPICS = load();
 
 /** Własny temat gospodarza: działa jak temat otwarty i nie należy do żadnej kategorii z bazy. */
 export function customTopic(name: string, key: string): Topic {
-  return { id: `wlasny:${key}`, nazwa: name, kategoria: 'własne', trudnosc: 0, odpowiedzi: [], otwarty: true, index: buildIndex([]) };
+  return { id: `wlasny:${key}`, nazwa: name, kategoria: 'własne', trudnosc: 0, odpowiedzi: [], otwarty: true, index: buildIndex([]), gold: new Set() };
 }
 
 export const CATEGORIES: { id: string; count: number }[] = [...new Set(TOPICS.map((t) => t.kategoria))]

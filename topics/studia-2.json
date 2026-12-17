@@ -4,6 +4,7 @@
     "nazwa": "Przedmioty szkolne",
     "kategoria": "studia",
     "trudnosc": 1,
+    "zlote": ["Przysposobienie obronne", "Podstawy przedsiębiorczości", "Godzina wychowawcza", "Astronomia", "Edukacja dla bezpieczeństwa"],
     "odpowiedzi": [
       ["Matematyka", "Matma"], ["Język polski", "Polski"], ["Język angielski", "Angielski"],
       ["Język niemiecki", "Niemiecki"], ["Język francuski", "Francuski"], ["Język hiszpański", "Hiszpański"],
@@ -21,6 +22,7 @@
     "nazwa": "Lektury szkolne",
     "kategoria": "studia",
     "trudnosc": 2,
+    "zlote": ["Gloria victis", "Sposób na Alcybiadesa", "Lord Jim", "Odprawa posłów greckich", "Medaliony"],
     "odpowiedzi": [
       ["Pan Tadeusz"], ["Dziady"], ["Lalka"], ["Quo vadis"], ["Krzyżacy"], ["Potop"], ["Ogniem i mieczem"],
       ["Pan Wołodyjowski"], ["W pustyni i w puszczy"], ["Chłopi"], ["Wesele"], ["Ferdydurke"], ["Przedwiośnie"],
@@ -44,6 +46,7 @@
     "nazwa": "Programy komputerowe",
     "kategoria": "studia",
     "trudnosc": 2,
+    "zlote": ["Total Commander", "Winamp", "Mendeley", "Stata", "CorelDRAW"],
     "odpowiedzi": [
       ["Word"], ["Excel"], ["PowerPoint"], ["Outlook"], ["OneNote"], ["Access"], ["Photoshop"], ["Illustrator"],
       ["InDesign"], ["Premiere Pro", "Premiere"], ["After Effects"], ["Lightroom"], ["Paint"], ["Notatnik"],
@@ -63,6 +66,7 @@
     "nazwa": "Filozofowie",
     "kategoria": "studia",
     "trudnosc": 3,
+    "zlote": ["Ingarden", "Anaksymander", "Plotyn", "Levinas", "Tatarkiewicz"],
     "odpowiedzi": [
       ["Sokrates"], ["Platon"], ["Arystoteles"], ["Pitagoras"], ["Heraklit"], ["Parmenides"], ["Demokryt"],
       ["Epikur"], ["Diogenes"], ["Zenon z Kition"], ["Seneka"], ["Marek Aureliusz"], ["Epiktet"], ["Plotyn"],

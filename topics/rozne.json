@@ -4,6 +4,7 @@
     "nazwa": "Marki samochodów",
     "kategoria": "różne",
     "trudnosc": 1,
+    "zlote": ["Koenigsegg", "Wartburg", "Izera", "Polestar", "Pagani"],
     "odpowiedzi": [
       ["Toyota"], ["Volkswagen", "VW"], ["BMW"], ["Mercedes", "Mercedes-Benz"], ["Audi"], ["Opel"], ["Ford"],
       ["Fiat"], ["Renault"], ["Peugeot"], ["Citroën"], ["Škoda"], ["Seat"], ["Kia"], ["Hyundai"], ["Honda"],
@@ -22,6 +23,7 @@
     "nazwa": "Zawody",
     "kategoria": "różne",
     "trudnosc": 1,
+    "zlote": ["Kominiarz", "Zegarmistrz", "Tokarz", "Położna", "Glazurnik"],
     "odpowiedzi": [
       ["Lekarz", "Lekarka"], ["Pielęgniarka", "Pielęgniarz"], ["Nauczyciel", "Nauczycielka"],
       ["Policjant", "Policjantka"], ["Strażak"], ["Żołnierz"], ["Kucharz", "Kucharka"], ["Kelner", "Kelnerka"],
@@ -47,6 +49,7 @@
     "nazwa": "Kolory i odcienie",
     "kategoria": "różne",
     "trudnosc": 2,
+    "zlote": ["Ultramaryna", "Seledynowy", "Amarantowy", "Ecru", "Antracytowy"],
     "odpowiedzi": [
       ["Czerwony"], ["Niebieski"], ["Zielony"], ["Żółty"], ["Pomarańczowy"], ["Fioletowy"], ["Różowy"],
       ["Brązowy"], ["Czarny"], ["Biały"], ["Szary"], ["Granatowy"], ["Błękitny"], ["Turkusowy"], ["Beżowy"],

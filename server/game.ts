@@ -47,7 +47,10 @@ interface RoundResult {
   reason: string | null;
   listSize: number;
   missed: string[];
+  /** Łączna zmiana punktów w rundzie (stawka + złote). */
   deltas: Record<string, number>;
+  /** Złote bonusy w rundzie: gracz → liczba złotych (każda +1), osobno od punktów za stawkę. */
+  gold: Record<string, number>;
   steal: StealResult | null;
 }
 
@@ -96,6 +99,8 @@ export interface Settings {
   awayLoses: boolean;
   /** Przejęcie po wtopie przez gracza z drugą stawką. */
   steal: boolean;
+  /** Złote odpowiedzi: +1 za każdą zaliczoną, niezależnie od wyniku rundy. */
+  golden: boolean;
   /** Skąd losujemy tematy: baza + własne, tylko własne, tylko baza. */
   topicSource: 'mixed' | 'custom' | 'base';
   /** Czy wbudowane tematy otwarte (bez listy) mogą wypaść. */
@@ -164,9 +169,11 @@ export interface GameStats {
   bestRound: { playerId: string; ok: number; topic: string } | null;
   /** Największa różnica między stawką a wynikiem w przegranej rundzie. */
   biggestFail: { playerId: string; target: number; ok: number; topic: string } | null;
+  /** Najwięcej złotych odpowiedzi w całej grze (także przy przejęciu). */
+  mostGold: { playerId: string; count: number } | null;
 }
 
-const emptyStats = (): GameStats => ({ highestBid: null, bestRound: null, biggestFail: null });
+const emptyStats = (): GameStats => ({ highestBid: null, bestRound: null, biggestFail: null, mostGold: null });
 
 export class Room {
   code: string;
@@ -178,6 +185,7 @@ export class Room {
     categories: CATEGORIES.map((c) => c.id),
     awayLoses: false,
     steal: true,
+    golden: true,
     topicSource: 'mixed',
     openTopics: true,
     customTopics: [],
@@ -189,6 +197,8 @@ export class Room {
   winners: string[] = [];
   walkover = false;
   stats: GameStats = emptyStats();
+  /** Złote odpowiedzi graczy w bieżącej grze. */
+  private goldTotals: Record<string, number> = {};
   paused = false;
   lastActive = Date.now();
 
@@ -453,6 +463,7 @@ export class Room {
     if (s.endMode === 'rounds' || s.endMode === 'points') this.settings.endMode = s.endMode;
     if (typeof s.awayLoses === 'boolean') this.settings.awayLoses = s.awayLoses;
     if (typeof s.steal === 'boolean') this.settings.steal = s.steal;
+    if (typeof s.golden === 'boolean') this.settings.golden = s.golden;
     if (typeof s.openTopics === 'boolean') this.settings.openTopics = s.openTopics;
     if (s.topicSource === 'mixed' || s.topicSource === 'custom' || s.topicSource === 'base') this.settings.topicSource = s.topicSource;
     if (Array.isArray(s.categories)) {
@@ -506,6 +517,7 @@ export class Room {
     this.winners = [];
     this.walkover = false;
     this.stats = emptyStats();
+    this.goldTotals = {};
     this.round = null;
     this.paused = false;
     this.nextRound();
@@ -855,6 +867,8 @@ export class Room {
     answerer.score += delta;
     deltas[answerer.id] = delta;
     this.recordStats(answerer.id, r.target, ok, success, r.topic.nazwa);
+    const gold: Record<string, number> = {};
+    this.addGold(answerer.id, r.answers, deltas, gold);
 
     const res: RoundResult = {
       success,
@@ -867,6 +881,7 @@ export class Room {
       listSize: r.topic.odpowiedzi.length,
       missed: [],
       deltas,
+      gold,
       steal: null,
     };
 
@@ -974,6 +989,7 @@ export class Room {
     const p = this.player(st.playerId);
     if (p) p.score += delta;
     res.deltas[st.playerId] = delta;
+    this.addGold(st.playerId, st.answers, res.deltas, res.gold);
     res.secondId = st.playerId;
     res.steal = {
       playerId: st.playerId,
@@ -984,6 +1000,24 @@ export class Room {
       reason: forced ?? (success ? null : 'za mało trafionych'),
     };
     this.showResult(res);
+  }
+
+  /** Czy zaliczona odpowiedź jest złota (tylko przy włączonej opcji). */
+  private isGold(a: Answer): boolean {
+    return this.settings.golden && a.status === 'ok' && a.item !== null && !!this.round?.topic.gold.has(a.item);
+  }
+
+  /** +1 za każdą zaliczoną złotą odpowiedź, niezależnie od tego, czy runda się udała. */
+  private addGold(playerId: string, answers: Answer[], deltas: Record<string, number>, gold: Record<string, number>) {
+    const count = answers.filter((a) => this.isGold(a)).length;
+    if (!count) return;
+    const p = this.player(playerId);
+    if (p) p.score += count;
+    deltas[playerId] = (deltas[playerId] ?? 0) + count;
+    gold[playerId] = (gold[playerId] ?? 0) + count;
+    const total = (this.goldTotals[playerId] ?? 0) + count;
+    this.goldTotals[playerId] = total;
+    if (!this.stats.mostGold || total > this.stats.mostGold.count) this.stats.mostGold = { playerId, count: total };
   }
 
   private recordStats(playerId: string, target: number, ok: number, success: boolean, topic: string) {
@@ -1053,7 +1087,8 @@ export class Room {
         turnId: r.turnId,
         answererId: r.answererId,
         target: r.target,
-        answers: r.answers.map(({ key: _key, ...a }) => a),
+        // „gold” tylko przy zaliczonych: wcześniej nie wiadomo, które pozycje są złote.
+        answers: r.answers.map((a) => ({ ...a, key: undefined, gold: this.isGold(a) })),
         awayCount: r.awayCount,
         votes: r.votes,
         votingDone: r.votingDone,
@@ -1063,7 +1098,7 @@ export class Room {
           needed: r.steal.needed,
           stage: r.steal.stage,
           awayCount: r.steal.awayCount,
-          answers: r.steal.answers.map(({ key: _key, ...a }) => a),
+          answers: r.steal.answers.map((a) => ({ ...a, key: undefined, gold: this.isGold(a) })),
         },
       },
     };

@@ -40,6 +40,10 @@ The server is authoritative. All game state and all timers live in the server pr
     - In an open topic every answer is `pending` (repeats rejected), so the vote decides; there is no "missed" sample and no steal.
     - `pickTopic()` follows `settings.topicSource` (`mixed`: every custom topic once first, then the base; `custom`; `base`), and `settings.openTopics` can drop the base's open topics. Custom topics ignore the category filter.
     - The daily challenge never picks an open topic.
+  - **Golden answers (`settings.golden`, on by default):** a topic's optional `zlote` lists first spellings of non-obvious items; `topics.ts` turns them into `topic.gold` (item numbers), which never leaves the server.
+    - `addGold()` gives +1 per golden answer that is `ok` after voting, whether or not the round succeeded, both in `finishRound` (answerer) and `endSteal` (stealer). `res.deltas` holds the total and `res.gold` the golden part, so the client shows them separately.
+    - `publicState()` marks an answer `gold: true` only while it is `ok`, so clients learn it is golden only once it counts.
+    - `stats.mostGold` is the player with the most golden answers over the whole game.
   - **Tie at game end:** one tiebreak round with only the tied players (`round.tiebreak`).
   - **Game stats:** `recordStats()` in `finishRound` keeps `stats` for the end screen: the highest winning bid, the best round (most accepted answers) and the biggest fail (largest bid minus accepted answers). They reset in `start()`.
   - **What clients get:** `publicState()` is the only thing sent to them. It deliberately leaves out the topic's answer list (anti-cheating), apart from the "missed" sample shown after a round.
@@ -51,7 +55,7 @@ The server is authoritative. All game state and all timers live in the server pr
 
   After every action or timer firing, the server broadcasts the full room state (`state` event) to the room.
 - **`server/daily.ts`, daily challenge ("Wyzwanie dnia")**: a one-player mode, separate from rooms.
-  - `DailyRun` has its own `act()` and `DailyAction` union (`start`, `answer`, `finish`), a 60 s server timer (scaled by `TIME_SCALE`) and automatic matching only (off-list, "podobne do" and repeats are rejected).
+  - `DailyRun` has its own `act()` and `DailyAction` union (`start`, `answer`, `finish`), a 60 s server timer (scaled by `TIME_SCALE`) and automatic matching only (off-list, "podobne do" and repeats are rejected). Golden answers are always on there: answers carry `gold`, and the state has a `gold` count, which the share text includes when non-zero.
   - The topic of the day: `dailyTopicId(date)` hashes the Europe/Warsaw date (`warsawDate()`, FNV-1a) onto the sorted topic ids, computed day by day from `DAILY_START` (= #1) so a topic never repeats the previous day's. Adding or removing topics can change the day's topic.
   - Runs live in memory in `index.ts`, keyed by token and date; a refresh rejoins the running run. `publicState()` hides the topic until `start` and never sends the answer list, apart from the "missed" sample at the end. Old runs are cleaned up with the empty rooms.
 - **`server/match.ts`** matches answers to the topic list in this order:
@@ -69,7 +73,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - `.outlined` gives text the logo's black outline.
 - **Sound and player settings (`public/sound.js`, loaded before `app.js`):** exposes `window.Sfx`.
   - Sounds are synthesized with Web Audio, with no audio files. The audio context unlocks on the first tap.
-  - `app.js` plays them from state diffs in `sounds(prev, next)`. The 3 s countdown tick comes from `tick()`.
+  - `app.js` plays them from state diffs in `sounds(prev, next)`. An answer turning golden plays `gold` and flashes once (`shine()` remembers which answers already flashed, since lists are re-rendered). The 3 s countdown tick comes from `tick()`.
   - The gear button (`data-act="prefs"`) opens a per-device panel: sound on/off, volume and vibration. It is stored in `localStorage` under `lic.prefs`.
   - These are personal settings, separate from the host's game settings.
 - **Desktop:** the layout is mobile-first, a single column at most 560 px wide.
@@ -88,6 +92,6 @@ The server is authoritative. All game state and all timers live in the server pr
 
 ## Topics data
 
-Format, as in the spec: `{ id, nazwa, kategoria, trudnosc (1–3), odpowiedzi: string[][] }`. An open topic has `"otwarty": true` and empty `odpowiedzi`. Each inner array is one item. Its first spelling is shown to players, and the rest are aliases. Topics ask for nominative forms, so common inflected or gendered variants go in as aliases. Run `npm run check` after editing topics.
+Format, as in the spec: `{ id, nazwa, kategoria, trudnosc (1–3), odpowiedzi: string[][] }`. An open topic has `"otwarty": true` and empty `odpowiedzi`. Optional `zlote: string[]` names 3–5 golden items by their first spelling; the validator checks each name exists. Each inner array is one item. Its first spelling is shown to players, and the rest are aliases. Topics ask for nominative forms, so common inflected or gendered variants go in as aliases. Run `npm run check` after editing topics.
 
 There are 82 topics, in one file per category (`<kategoria>.json`) plus a second batch (`<kategoria>-2.json`). At first the user said about 30 topics were enough for launch. Later they asked for more, so adding topics is welcome. New topics should be spread across the spec's categories and should have many more valid answers than anyone could name.

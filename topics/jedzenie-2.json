@@ -4,6 +4,7 @@
     "nazwa": "Dania kuchni świata",
     "kategoria": "jedzenie",
     "trudnosc": 1,
+    "zlote": ["Ceviche", "Pljeskavica", "Poutine", "Chinkali", "Langosz"],
     "odpowiedzi": [
       ["Pizza"], ["Spaghetti", "Spaghetti bolognese"], ["Lasagne", "Lazania"], ["Risotto"], ["Carbonara"],
       ["Sushi"], ["Ramen"], ["Pad thai"], ["Curry"], ["Kebab", "Döner", "Doner kebab"], ["Falafel"], ["Hummus"],
@@ -23,6 +24,7 @@
     "nazwa": "Słodycze i desery",
     "kategoria": "jedzenie",
     "trudnosc": 1,
+    "zlote": ["Bajaderka", "Kogel-mogel", "Zefirki", "Napoleonka", "Cannoli"],
     "odpowiedzi": [
       ["Lody"], ["Tiramisu"], ["Sernik", "Cheesecake"], ["Szarlotka"], ["Brownie"], ["Muffinka", "Muffin"],
       ["Pączek"], ["Eklerka", "Ekler"], ["Makaroniki", "Makaronik"], ["Beza"], ["Panna cotta"],
@@ -41,6 +43,7 @@
     "nazwa": "Napoje alkoholowe i drinki",
     "kategoria": "jedzenie",
     "trudnosc": 2,
+    "zlote": ["Wściekły pies", "Pisco", "Mezcal", "Wermut", "Grappa"],
     "odpowiedzi": [
       ["Piwo"], ["Wino"], ["Wódka"], ["Whisky", "Whiskey"], ["Rum"], ["Gin"], ["Tequila"], ["Koniak"],
       ["Brandy"], ["Likier"], ["Szampan"], ["Prosecco"], ["Cydr"], ["Miód pitny"], ["Nalewka"], ["Absynt"],
@@ -58,6 +61,7 @@
     "nazwa": "Rodzaje pieczywa",
     "kategoria": "jedzenie",
     "trudnosc": 2,
+    "zlote": ["Lawasz", "Pumpernikiel", "Podpłomyk", "Cebularz", "Maca"],
     "odpowiedzi": [
       ["Chleb"], ["Bułka"], ["Bagietka"], ["Rogal", "Rogalik"], ["Croissant"], ["Chałka"], ["Ciabatta"],
       ["Focaccia"], ["Bajgiel", "Bajgel"], ["Obwarzanek"], ["Precel"], ["Tortilla"], ["Pita"], ["Naan"],

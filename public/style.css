@@ -304,6 +304,20 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 .answer .note { font-size: 12px; color: var(--muted); }
 .answer .votes { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .answer.fresh { animation: pop 0.25s ease-out; }
+/* Złota odpowiedź: złote tło na stałe, błysk przy pierwszym pokazaniu. */
+.answer.gold { background: linear-gradient(135deg, #fff6b8, #ffd84a 60%, #fff3a0); }
+.answer.gold .mark { background: #ffb800; color: var(--ink); }
+.answer.gold .note { color: var(--ink); font-weight: 700; }
+.answer.shine { animation: gold-flash 0.9s ease-out; }
+@keyframes gold-flash {
+  0% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.9), var(--shadow-sm); filter: brightness(1.6); }
+  35% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(255, 200, 0, 0.35), var(--shadow-sm); filter: brightness(1.25); }
+  100% { transform: none; box-shadow: 0 0 0 0 rgba(255, 200, 0, 0), var(--shadow-sm); filter: none; }
+}
+.delta.goldd { color: #8a5a00; background: #ffd84a; border: 2px solid var(--ink); border-radius: 999px; padding: 0 6px; font-size: 0.85em; }
+.gold-res { margin-top: 6px; font-weight: 700; }
+.gold-count { color: #8a5a00; }
+@media (prefers-reduced-motion: reduce) { .answer.shine { animation: none; } }
 @keyframes pop { from { transform: scale(0.94); opacity: 0.3; } to { transform: none; opacity: 1; } }
 
 .answer-form { display: flex; gap: 8px; }

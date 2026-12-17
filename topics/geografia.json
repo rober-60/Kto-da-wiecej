@@ -4,6 +4,7 @@
     "nazwa": "Państwa Europy",
     "kategoria": "geografia",
     "trudnosc": 1,
+    "zlote": ["Liechtenstein", "Andora", "San Marino", "Mołdawia"],
     "odpowiedzi": [
       ["Polska"], ["Niemcy", "RFN"], ["Francja"], ["Hiszpania"], ["Portugalia"], ["Włochy"],
       ["Wielka Brytania", "UK", "Zjednoczone Królestwo"], ["Irlandia"], ["Islandia"], ["Norwegia"],
@@ -21,6 +22,7 @@
     "nazwa": "Stolice państw Europy",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Vaduz", "Podgorica", "Kiszyniów", "Prisztina", "Valletta"],
     "odpowiedzi": [
       ["Warszawa"], ["Berlin"], ["Paryż"], ["Madryt"], ["Lizbona"], ["Rzym"], ["Londyn"], ["Dublin"],
       ["Reykjavik"], ["Oslo"], ["Sztokholm"], ["Helsinki"], ["Kopenhaga"], ["Tallinn", "Tallin"],
@@ -37,6 +39,7 @@
     "nazwa": "Państwa Afryki",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Dżibuti", "Eswatini", "Komory", "Wyspy Świętego Tomasza i Książęca", "Burundi"],
     "odpowiedzi": [
       ["Egipt"], ["Libia"], ["Tunezja"], ["Algieria"], ["Maroko"], ["Mauretania"], ["Mali"], ["Niger"],
       ["Czad"], ["Sudan"], ["Sudan Południowy"], ["Etiopia"], ["Erytrea"], ["Dżibuti"], ["Somalia"],
@@ -57,6 +60,7 @@
     "nazwa": "Państwa Azji",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Bhutan", "Brunei", "Timor Wschodni", "Turkmenistan", "Bahrajn"],
     "odpowiedzi": [
       ["Chiny"], ["Japonia"], ["Korea Południowa"], ["Korea Północna"], ["Mongolia"], ["Indie"],
       ["Pakistan"], ["Bangladesz"], ["Nepal"], ["Bhutan"], ["Sri Lanka"], ["Malediwy"], ["Afganistan"],
@@ -73,6 +77,7 @@
     "nazwa": "Państwa Ameryki Północnej i Południowej",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Saint Kitts i Nevis", "Surinam", "Belize", "Saint Vincent i Grenadyny", "Gujana"],
     "odpowiedzi": [
       ["Stany Zjednoczone", "USA", "Stany", "Ameryka"], ["Kanada"], ["Meksyk"], ["Gwatemala"],
       ["Belize"], ["Honduras"], ["Salwador"], ["Nikaragua"], ["Kostaryka"], ["Panama"], ["Kuba"],
@@ -88,6 +93,7 @@
     "nazwa": "Stany USA",
     "kategoria": "geografia",
     "trudnosc": 2,
+    "zlote": ["Delaware", "Wyoming", "Vermont", "Rhode Island", "Idaho"],
     "odpowiedzi": [
       ["Alabama"], ["Alaska"], ["Arizona"], ["Arkansas"], ["Kalifornia", "California"],
       ["Kolorado", "Colorado"], ["Connecticut"], ["Delaware"], ["Floryda", "Florida"], ["Georgia"],

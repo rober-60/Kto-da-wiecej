@@ -4,6 +4,7 @@
     "nazwa": "Dyscypliny sportu",
     "kategoria": "sport",
     "trudnosc": 1,
+    "zlote": ["Pięciobój nowoczesny", "Lacrosse", "Unihokej", "Polo", "Curling"],
     "odpowiedzi": [
       ["Piłka nożna", "Futbol"], ["Koszykówka"], ["Siatkówka"], ["Piłka ręczna", "Szczypiorniak"], ["Tenis"],
       ["Tenis stołowy", "Ping-pong"], ["Badminton"], ["Squash"], ["Golf"], ["Hokej na lodzie", "Hokej"],
@@ -24,6 +25,7 @@
     "nazwa": "Kluby piłkarskie z Europy",
     "kategoria": "sport",
     "trudnosc": 2,
+    "zlote": ["Slavia Praga", "Club Brugge", "Crvena Zvezda", "Panathinaikos", "Red Bull Salzburg"],
     "odpowiedzi": [
       ["Real Madryt", "Real", "Real Madrid"], ["FC Barcelona", "Barcelona", "Barca"],
       ["Atletico Madryt", "Atletico"], ["Sevilla"], ["Valencia"], ["Villarreal"], ["Athletic Bilbao"],
@@ -49,6 +51,7 @@
     "nazwa": "Polscy sportowcy",
     "kategoria": "sport",
     "trudnosc": 2,
+    "zlote": ["Kamila Lićwinko", "Szymon Kołecki", "Leszek Blanik", "Ryszard Szurkowski", "Natalia Partyka"],
     "odpowiedzi": [
       ["Robert Lewandowski", "Lewandowski", "Lewy"], ["Iga Świątek", "Świątek"], ["Adam Małysz", "Małysz"],
       ["Kamil Stoch", "Stoch"], ["Justyna Kowalczyk", "Kowalczyk"], ["Otylia Jędrzejczak"],

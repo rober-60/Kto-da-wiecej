@@ -4,6 +4,7 @@
     "nazwa": "Miasta w Polsce",
     "kategoria": "polska",
     "trudnosc": 1,
+    "zlote": ["Szczytno", "Starachowice", "Żyrardów", "Tczew", "Łomża"],
     "odpowiedzi": [
       ["Warszawa"], ["Kraków"], ["Łódź"], ["Wrocław"], ["Poznań"], ["Gdańsk"], ["Szczecin"], ["Bydgoszcz"],
       ["Lublin"], ["Białystok"], ["Katowice"], ["Gdynia"], ["Częstochowa"], ["Radom"], ["Toruń"],
@@ -26,6 +27,7 @@
     "nazwa": "Rzeki w Polsce",
     "kategoria": "polska",
     "trudnosc": 2,
+    "zlote": ["Jeziorka", "Mroga", "Rospuda", "Kwisa", "Barycz"],
     "odpowiedzi": [
       ["Wisła"], ["Odra"], ["Warta"], ["Bug"], ["Narew"], ["San"], ["Pilica"], ["Wieprz"], ["Noteć"],
       ["Bzura"], ["Dunajec"], ["Nysa Łużycka"], ["Nysa Kłodzka"], ["Bóbr"], ["Kwisa"], ["Prosna"], ["Brda"],
@@ -42,6 +44,7 @@
     "nazwa": "Władcy Polski (książęta i królowie)",
     "kategoria": "polska",
     "trudnosc": 3,
+    "zlote": ["Wacław III", "Leszek Czarny", "Henryk Probus", "Mieszko Stary", "Anna Jagiellonka"],
     "odpowiedzi": [
       ["Mieszko I", "Mieszko", "Mieszko 1"], ["Bolesław Chrobry", "Chrobry"], ["Mieszko II", "Mieszko 2", "Mieszko II Lambert"],
       ["Kazimierz Odnowiciel", "Odnowiciel"], ["Bolesław Śmiały", "Bolesław Szczodry", "Śmiały"],
@@ -66,6 +69,7 @@
     "nazwa": "Polscy pisarze i poeci",
     "kategoria": "polska",
     "trudnosc": 2,
+    "zlote": ["Halina Poświatowska", "Antoni Słonimski", "Ignacy Karpowicz", "Jan Lechoń", "Edward Stachura"],
     "odpowiedzi": [
       ["Adam Mickiewicz", "Mickiewicz"], ["Juliusz Słowacki", "Słowacki"], ["Henryk Sienkiewicz", "Sienkiewicz"],
       ["Bolesław Prus", "Prus"], ["Stefan Żeromski", "Żeromski"], ["Władysław Reymont", "Reymont"],
@@ -95,6 +99,7 @@
     "nazwa": "Polskie marki i firmy",
     "kategoria": "polska",
     "trudnosc": 2,
+    "zlote": ["Fakro", "Lisner", "Piątnica", "Krakowski Kredens", "Mokate"],
     "odpowiedzi": [
       ["Orlen", "PKN Orlen"], ["Allegro"], ["Biedronka"], ["Żabka"], ["Lotos"], ["PKO BP", "PKO"], ["mBank"],
       ["Inglot"], ["Wedel", "E. Wedel"], ["Wawel"], ["Tymbark"], ["Hortex"], ["Kubuś"], ["Łaciate"],
