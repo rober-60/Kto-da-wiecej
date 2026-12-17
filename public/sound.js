@@ -91,6 +91,13 @@
       tone(150, final ? 0.35 : 0.2, { vol: final ? 1 : 0.8, slide: 60 });
       if (final) tone(95, 0.4, { type: 'triangle', vol: 0.5, slide: 50 });
     },
+    // zapowiedź przejęcia: szybki „zryw” w górę i akcent
+    steal: () => {
+      noise(0.12, { vol: 0.35, freq: 1800, filter: 'bandpass' });
+      tone(330, 0.16, { type: 'square', vol: 0.18, slide: 660 });
+      tone(660, 0.12, { type: 'triangle', vol: 0.35, at: 0.16 });
+      tone(880, 0.26, { type: 'triangle', vol: 0.4, at: 0.26 });
+    },
     sold: () => {
       tone(784, 0.14, { type: 'triangle', vol: 0.35 });
       tone(1046, 0.3, { type: 'triangle', vol: 0.35, at: 0.1 });

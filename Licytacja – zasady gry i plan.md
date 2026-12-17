@@ -67,12 +67,31 @@ Za udaną licytację dostaje się tyle punktów, ile wynosiła stawka. Nieudana 
 | Wynik | Licytujący | Pozostali gracze |
 | --- | --- | --- |
 | Wymienił co najmniej tyle, ile zadeklarował | + stawka | 0 |
-| Nie zdążył | − połowa stawki (w górę) | +1 dla gracza, który dał drugą najwyższą stawkę |
+| Nie zdążył | − połowa stawki (w górę) | +1 dla gracza, który dał drugą najwyższą stawkę (przy włączonym przejęciu: wynik przejęcia) |
 
 - Odpowiedzi „do sprawdzenia” liczą się w liczniku warunkowo. Po rundzie odbywa się głosowanie i dopiero wtedy jest wynik.
 - Wynik może zejść poniżej zera.
 - **Koniec gry:** domyślnie po tym, jak każdy gracz dwa razy zaczynał licytację. Opcjonalnie gra kończy się, gdy ktoś dobije do 30 punktów.
 - Przy remisie decyduje jedna dogrywka z jednym tematem dla remisujących.
+
+### Przejęcie po wtopie
+
+Opcja gospodarza w lobby, domyślnie włączona. Gdy licytujący nie wymieni tylu pozycji, ile zadeklarował (po głosowaniu albo przez wyjście z karty przy opcji „wyjście z karty – porażka”), dostaje karę jak zwykle: − połowa stawki w górę. Potem gracz z drugą najwyższą stawką próbuje dokończyć.
+
+- Przejęcia nie ma, gdy nikt inny nie dał stawki albo gracz z drugą stawką jest rozłączony. Wtedy dostaje on +1 jak bez przejęcia.
+- Przed przejęciem wszyscy widzą krótką zapowiedź („Przejęcie! <nick> ma szansę”), która nie zjada czasu.
+- Przejmujący widzi odpowiedzi już zaliczone i dopisuje brakujące do stawki. Zaliczone odpowiedzi licytującego się liczą, ich powtórzenia nie.
+- Czas: 5 s + czas na odpowiedź × liczba brakujących pozycji, najwyżej 40 s. Po dojściu do stawki przejęcie kończy się od razu.
+- Tylko automatyczne dopasowanie, bez głosowania i kwestionowania: odpowiedzi spoza listy są odrzucane.
+- Wyjście z karty w trakcie przejęcia przy opcji „wyjście z karty – porażka” kończy przejęcie jako nieudane.
+- Pozostali widzą przejęcie na żywo, jak zwykłe wymienianie.
+
+| Wynik przejęcia | Przejmujący |
+| --- | --- |
+| Udane | + połowa stawki (w górę) |
+| Nieudane | +1 |
+
+Przejmujący nigdy nie traci punktów. Przy wyłączonej opcji gracz z drugą stawką dostaje +1 jak dotąd. Statystyki na ekranie końca gry liczą tylko rundy licytującego.
 
 ## Tryb wykładowy i uczciwość
 
@@ -159,5 +178,5 @@ Pierwsza wersja ma obejmować jedną pełną grę w trybie wpisywania dla znajom
 **Otwarte pytania**
 
 - [ ] Nazwa gry i domena
-- [ ] Czy po nieudanej licytacji gracz z drugą stawką może spróbować swojej deklaracji?
+- [x] Czy po nieudanej licytacji gracz z drugą stawką może spróbować? Tak: przejęcie po wtopie, o stawkę licytującego (sekcja Punktacja).
 - [ ] Czy limit 4 s na pozycję nie jest za krótki dla wolniej piszących na telefonie? Do sprawdzenia w testach.

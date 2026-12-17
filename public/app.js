@@ -126,6 +126,10 @@
           }, 1834),
         );
       }
+      if (s.phase === 'steal') {
+        play('steal');
+        if (r.steal?.playerId === me) vibrate([80, 50, 80]);
+      }
       if (s.phase === 'result' && r?.result) play(r.result.success ? 'win' : 'lose');
       if (s.phase === 'gameover') {
         // Fanfara razem z wyskoczeniem 1. miejsca (1,2 s).
@@ -145,10 +149,12 @@
       vibrate([60, 40, 60]);
     }
 
-    if (sameRound && r.answers.length && s.phase !== 'result') {
-      const before = new Map(pr.answers.map((a) => [a.id, a.status]));
+    // Przy przejęciu dźwięki dają odpowiedzi przejmującego.
+    const list = (x) => (s.phase === 'steal' ? x?.steal?.answers ?? [] : x?.answers ?? []);
+    if (sameRound && list(r).length && s.phase !== 'result') {
+      const before = new Map(list(pr).map((a) => [a.id, a.status]));
       let sound = null;
-      for (const a of r.answers) {
+      for (const a of list(r)) {
         const was = before.get(a.id);
         if (was === a.status) continue;
         // Najważniejszy dźwięk wygrywa: odrzucenie > zaliczenie > do sprawdzenia.
@@ -287,6 +293,8 @@
           ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
           <div class="muted small">Kategorie (kliknij, żeby wyłączyć)</div>
           <div class="cats">${cats}</div>
+          <label class="opt"><input type="checkbox" id="steal" ${st.steal ? 'checked' : ''}>
+            Przejęcie po wtopie <span class="muted small">(gracz z drugą stawką próbuje dokończyć)</span></label>
           <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
             Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
@@ -301,7 +309,12 @@
         <li>Po kolei licytujecie, ile rzeczy z tego tematu wymienicie. Kto spasuje, odpada z licytacji. Na decyzję jest ${times().turn} s.</li>
         <li>Zwycięzca licytacji wpisuje odpowiedzi: ma ${baseSecs()} s + ${times().answerPerItem} s za każdą zadeklarowaną pozycję. Pozostali patrzą na żywo i mogą zakwestionować odpowiedź.</li>
         <li>Odpowiedzi spoza listy rozstrzyga głosowanie (remis na korzyść odpowiadającego).</li>
-        <li>Udało się: + stawka. Nie udało się: − połowa stawki, a gracz z drugą najwyższą stawką dostaje +1.</li>
+        ${
+          S?.settings?.steal === false
+            ? '<li>Udało się: + stawka. Nie udało się: − połowa stawki, a gracz z drugą najwyższą stawką dostaje +1.</li>'
+            : `<li>Udało się: + stawka. Nie udało się: − połowa stawki.</li>
+               <li>Po wtopie gracz z drugą najwyższą stawką ma szansę na przejęcie: dopisuje brakujące pozycje. Udane przejęcie daje mu + połowę stawki, nieudane +1.</li>`
+        }
       </ol>
       <p class="small muted">Gra dla 2 – 10 osób.</p>
     </details>`;
@@ -679,6 +692,49 @@
       <div class="sub">${pending ? `+${pending} do sprawdzenia` : ''}</div>`;
   }
 
+  /** Pole odpowiedzi: bez wklejania, wysyłka Enterem, fokus zostaje w polu. */
+  function wireAnswerInput(onSubmit) {
+    const input = document.getElementById('ainput');
+    if (!input) return;
+    const block = (e) => {
+      e.preventDefault();
+      toast('Wklejanie jest wyłączone.');
+    };
+    input.addEventListener('paste', block);
+    input.addEventListener('drop', block);
+    input.addEventListener('beforeinput', (e) => {
+      if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') block(e);
+    });
+    document.getElementById('aform').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (v) onSubmit(v);
+      input.value = '';
+      input.focus();
+    });
+    input.focus();
+  }
+
+  /** Odświeżenie samego paska górnego (pauza) na ekranach budowanych raz na rundę. */
+  function refreshTopbar() {
+    const bar = app.querySelector('.topbar');
+    if (!bar) return;
+    app.querySelectorAll('.paused-banner').forEach((el) => el.remove());
+    bar.insertAdjacentHTML('afterend', banners());
+    const pause = bar.querySelector('[data-act="pause"]');
+    if (pause) {
+      pause.textContent = S.paused ? '▶' : '❚❚';
+      pause.ariaLabel = pause.title = S.paused ? 'Wznów' : 'Pauza';
+    }
+  }
+
+  const answerForm = () => `<form class="answer-form" id="aform" autocomplete="off">
+      <input id="ainput" class="input" maxlength="50" placeholder="Wpisz odpowiedź i Enter" autocomplete="off"
+        autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send">
+      <button class="btn primary">OK</button>
+    </form>
+    <div class="spacer"></div>`;
+
   function renderAnswering(rebuild) {
     const r = S.round;
     const mine = r.answererId === me;
@@ -690,51 +746,11 @@
         <div class="counter" id="cnt"></div>
         ${timer()}
         <p class="center muted small" id="who"></p>
-        ${
-          mine
-            ? `<form class="answer-form" id="aform" autocomplete="off">
-                 <input id="ainput" class="input" maxlength="50" placeholder="Wpisz odpowiedź i Enter" autocomplete="off"
-                   autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send">
-                 <button class="btn primary">OK</button>
-               </form>
-               <div class="spacer"></div>`
-            : ''
-        }
+        ${mine ? answerForm() : ''}
         <ul class="answers" id="alist"></ul>
         ${mine ? '<div class="dock"><button class="btn ghost" style="width:100%" data-act="finish">Kończę wymienianie</button></div>' : ''}`;
-      const input = document.getElementById('ainput');
-      if (input) {
-        const block = (e) => {
-          e.preventDefault();
-          toast('Wklejanie jest wyłączone.');
-        };
-        input.addEventListener('paste', block);
-        input.addEventListener('drop', block);
-        input.addEventListener('beforeinput', (e) => {
-          if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') block(e);
-        });
-        document.getElementById('aform').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const v = input.value.trim();
-          if (v) send('answer', { text: v });
-          input.value = '';
-          input.focus();
-        });
-        input.focus();
-      }
-    } else {
-      // Odśwież tylko pasek górny (pauza), reszta niżej.
-      const bar = app.querySelector('.topbar');
-      if (bar) {
-        app.querySelectorAll('.paused-banner').forEach((el) => el.remove());
-        bar.insertAdjacentHTML('afterend', banners());
-        const pause = bar.querySelector('[data-act="pause"]');
-        if (pause) {
-          pause.textContent = S.paused ? '▶' : '❚❚';
-          pause.ariaLabel = pause.title = S.paused ? 'Wznów' : 'Pauza';
-        }
-      }
-    }
+      wireAnswerInput((text) => send('answer', { text }));
+    } else refreshTopbar();
     const input = document.getElementById('ainput');
     if (input) input.disabled = S.paused;
 
@@ -750,6 +766,70 @@
       .map((a) => answerItem(a, { canChallenge: !mine, voting: false }))
       .join('');
     lastAnswerId = r.answers.length - 1;
+  }
+
+  // ---------- przejęcie po wtopie ----------
+
+  function stealSecs(needed) {
+    const t = S.stealTimes;
+    return Math.min(t.maxSecs, t.baseSecs + S.settings.times.answerPerItem * needed);
+  }
+
+  function renderStealIntro() {
+    const r = S.round;
+    const st = r.steal;
+    const mine = st.playerId === me;
+    app.innerHTML = `
+      ${topbar()}
+      ${topicLine()}
+      <div class="sold steal-intro">
+        <div class="steal-title outlined">Przejęcie!</div>
+        <div class="steal-who">${mine ? '<b>Masz szansę!</b>' : `<b>${nick(st.playerId)}</b> ma szansę`}</div>
+        <div class="muted">brakuje ${st.needed} do stawki ${r.target} · ${stealSecs(st.needed)} s</div>
+      </div>`;
+  }
+
+  function renderSteal(rebuild) {
+    const r = S.round;
+    const st = r.steal;
+    const mine = st.playerId === me;
+    if (rebuild) {
+      lastAnswerId = -1;
+      app.innerHTML = `
+        ${topbar()}
+        ${topicLine()}
+        <div class="counter" id="cnt"></div>
+        ${timer()}
+        <p class="center muted small" id="who"></p>
+        ${mine ? answerForm() : ''}
+        <ul class="answers" id="alist"></ul>
+        <div class="spacer"></div>
+        <details class="card"><summary>Wcześniej zaliczone · ${esc(nick(r.answererId))} (${r.answers.filter((a) => a.status === 'ok').length})</summary>
+          <div class="spacer"></div><ul class="answers" id="prevlist"></ul></details>
+        ${mine ? '<div class="dock"><button class="btn ghost" style="width:100%" data-act="finish">Kończę</button></div>' : ''}`;
+      document.getElementById('prevlist').innerHTML = r.answers
+        .filter((a) => a.status === 'ok')
+        .map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false }))
+        .join('');
+      wireAnswerInput((text) => send('answer', { text }));
+    } else refreshTopbar();
+    const input = document.getElementById('ainput');
+    if (input) input.disabled = S.paused;
+
+    const got = st.answers.filter((a) => a.status === 'ok').length;
+    document.getElementById('cnt').innerHTML = `<div class="num outlined">${got}<span class="target">/${st.needed}</span></div>
+      <div class="sub">Przejęcie · brakujące do stawki ${r.target}</div>`;
+    const p = player(st.playerId);
+    document.getElementById('who').innerHTML = mine
+      ? 'Dopisz brakujące pozycje. Liczą się tylko odpowiedzi z listy.'
+      : `Przejmuje <b>${nick(st.playerId)}</b>${p?.away ? ' <span class="tag away">⇱ poza kartą</span>' : ''}${
+          st.awayCount ? ` <span class="tag away">wychodził(a) z karty ×${st.awayCount}</span>` : ''
+        }`;
+    document.getElementById('alist').innerHTML = [...st.answers]
+      .reverse()
+      .map((a) => answerItem(a, { canChallenge: false, voting: false }))
+      .join('');
+    lastAnswerId = st.answers.length - 1;
   }
 
   function renderVoting() {
@@ -796,7 +876,14 @@
       ? `<div class="big">Udało się!</div><div>${who} wymienia ${res.ok}/${res.target} i zdobywa <span class="delta pos">+${res.delta}</span></div>`
       : `<div class="big">Nie udało się</div><div>${who}: ${res.ok}/${res.target}, <span class="delta neg">−${Math.abs(res.delta)}</span></div>
          <div class="muted small">${esc(res.reason || '')}</div>
-         ${res.secondId ? `<div class="small">+1 dla ${nick(res.secondId)} za drugą najwyższą stawkę</div>` : ''}`;
+         ${
+           res.steal
+             ? `<div class="steal-res ${res.steal.success ? 'win' : ''}">Przejęcie: ${nick(res.steal.playerId)} ${res.steal.ok}/${res.steal.needed} ·
+                  <span class="delta pos">+${res.steal.delta}</span> ${res.steal.success ? 'udane!' : 'nieudane'}</div>`
+             : res.secondId
+               ? `<div class="small">+1 dla ${nick(res.secondId)} za drugą najwyższą stawkę</div>`
+               : ''
+         }`;
     app.innerHTML = `
       ${topbar()}
       ${topicLine()}
@@ -812,6 +899,13 @@
       <details class="card"><summary>Odpowiedzi w tej rundzie (${r.answers.length})</summary><div class="spacer"></div>
         <ul class="answers">${r.answers.map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false })).join('')}</ul>
       </details>
+      ${
+        r.steal?.answers.length
+          ? `<div class="spacer"></div><details class="card"><summary>Odpowiedzi przy przejęciu (${r.steal.answers.length})</summary><div class="spacer"></div>
+               <ul class="answers">${r.steal.answers.map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false })).join('')}</ul>
+             </details>`
+          : ''
+      }
       <div class="spacer"></div>
       ${scoreboard(res.deltas)}
       <div class="dock">
@@ -822,7 +916,7 @@
 
   function render() {
     if (!S || !me) return renderHome();
-    const key = `${S.phase}|${S.round?.no ?? ''}|${S.round?.tiebreak ? 't' : ''}|${S.round?.answererId ?? ''}`;
+    const key = `${S.phase}|${S.round?.no ?? ''}|${S.round?.tiebreak ? 't' : ''}|${S.round?.answererId ?? ''}|${S.round?.steal?.stage ?? ''}`;
     const rebuild = key !== view;
     view = key;
     switch (S.phase) {
@@ -848,6 +942,11 @@
       case 'voting':
         renderVoting();
         break;
+      case 'steal':
+        if (S.round.steal.stage === 'intro') {
+          if (rebuild) renderStealIntro(); // nie restartuj animacji
+        } else renderSteal(rebuild);
+        break;
       case 'result':
         renderResult();
         break;
@@ -870,7 +969,8 @@
     el.classList.toggle('low', clamped <= 3000 && S.phase !== 'result');
     // Tykanie w ostatnich 3 s: przy wymienianiu i przy twojej decyzji w licytacji.
     const sec = Math.ceil(clamped / 1000);
-    const ticking = S.phase === 'answering' || (S.phase === 'bidding' && S.round?.turnId === me);
+    const ticking =
+      S.phase === 'answering' || (S.phase === 'steal' && S.round?.steal?.stage === 'answering') || (S.phase === 'bidding' && S.round?.turnId === me);
     const key = `${S.deadline}|${sec}`;
     if (ticking && !S.paused && sec >= 1 && sec <= 3 && key !== tick.last) window.Sfx?.play('tick');
     tick.last = key;
@@ -953,6 +1053,13 @@
         send('pass');
         break;
       case 'finish': {
+        if (S.phase === 'steal') {
+          const st = S.round.steal;
+          const got = st.answers.filter((a) => a.status === 'ok').length;
+          if (got < st.needed && !confirm('Brakuje ci jeszcze odpowiedzi. Na pewno kończysz?')) break;
+          send('finish');
+          break;
+        }
         const { ok, pending } = counts();
         if (ok + pending < S.round.target && !confirm('Masz mniej odpowiedzi niż stawka. Na pewno kończysz?')) break;
         send('finish');
@@ -978,6 +1085,7 @@
 
   app.addEventListener('change', (e) => {
     if (e.target.id === 'awayLoses') send('settings', { settings: { awayLoses: e.target.checked } });
+    if (e.target.id === 'steal') send('settings', { settings: { steal: e.target.checked } });
     if (e.target.dataset.time) {
       dragging = false;
       send('settings', { settings: { times: { [e.target.dataset.time]: Number(e.target.value) } } });

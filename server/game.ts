@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { matchAnswer, matchKey } from './match.ts';
 import { CATEGORIES, TOPICS, type Topic } from './topics.ts';
 
-export type Phase = 'lobby' | 'topic' | 'bidding' | 'sold' | 'answering' | 'voting' | 'result' | 'gameover';
+export type Phase = 'lobby' | 'topic' | 'bidding' | 'sold' | 'answering' | 'voting' | 'steal' | 'result' | 'gameover';
 
 export interface Player {
   id: string;
@@ -27,6 +27,16 @@ export interface Answer {
   challengedBy: string | null;
 }
 
+/** Wynik przejęcia po wtopie (gracz z drugą stawką próbował dokończyć). */
+interface StealResult {
+  playerId: string;
+  needed: number;
+  ok: number;
+  success: boolean;
+  delta: number;
+  reason: string | null;
+}
+
 interface RoundResult {
   success: boolean;
   answererId: string;
@@ -38,6 +48,17 @@ interface RoundResult {
   listSize: number;
   missed: string[];
   deltas: Record<string, number>;
+  steal: StealResult | null;
+}
+
+/** Przejęcie: najpierw zapowiedź (`intro`), potem czas na dopisanie brakujących pozycji. */
+interface Steal {
+  playerId: string;
+  /** Ile pozycji brakowało licytującemu do stawki. */
+  needed: number;
+  stage: 'intro' | 'answering';
+  answers: Answer[];
+  awayCount: number;
 }
 
 interface Round {
@@ -58,6 +79,9 @@ interface Round {
   votes: Record<number, Record<string, boolean>>;
   votingDone: string[];
   result: RoundResult | null;
+  steal: Steal | null;
+  /** Wynik licytującego czekający na koniec przejęcia (nie idzie do przeglądarek). */
+  draft: RoundResult | null;
 }
 
 /** Czasy (s), które gospodarz ustawia suwakami w lobby. Reszta czasów jest stała (T). */
@@ -70,6 +94,8 @@ export interface Settings {
   endMode: 'rounds' | 'points';
   categories: string[];
   awayLoses: boolean;
+  /** Przejęcie po wtopie przez gracza z drugą stawką. */
+  steal: boolean;
   times: Times;
 }
 
@@ -107,6 +133,9 @@ const T = {
   result: 9000,
   lobbyGrace: 15000,
   alone: 30000, // tyle czekamy na powrót innych, zanim zostały gracz wygra walkowerem
+  stealIntro: 2500, // zapowiedź „Przejęcie! … ma szansę”
+  stealBase: 5000, // przejęcie: podstawa + czas na odpowiedź × brakujące pozycje
+  stealMax: 40000,
 };
 const ms = (n: number) => Math.round(n * SCALE);
 
@@ -135,6 +164,7 @@ export class Room {
     endMode: 'rounds',
     categories: CATEGORIES.map((c) => c.id),
     awayLoses: false,
+    steal: true,
     times: defaultTimes(),
   };
   roundNo = 0;
@@ -374,8 +404,12 @@ export class Room {
       case 'pass':
         return blocked() ?? this.pass(p.id);
       case 'answer':
+        if (this.phase === 'steal') return blocked() ?? this.stealAnswer(p.id, String(a.text ?? ''));
         return blocked() ?? this.answer(p.id, String(a.text ?? ''));
       case 'finish':
+        if (this.phase === 'steal' && this.round?.steal?.stage === 'answering' && this.round.steal.playerId === p.id) {
+          return blocked() ?? (this.endSteal(null), null);
+        }
         if (this.phase !== 'answering' || this.round?.answererId !== p.id) return null;
         return blocked() ?? (this.endAnswering(null), null);
       case 'challenge':
@@ -396,6 +430,7 @@ export class Room {
     if (this.phase !== 'lobby' && this.phase !== 'gameover') return 'Ustawienia można zmienić tylko przed grą.';
     if (s.endMode === 'rounds' || s.endMode === 'points') this.settings.endMode = s.endMode;
     if (typeof s.awayLoses === 'boolean') this.settings.awayLoses = s.awayLoses;
+    if (typeof s.steal === 'boolean') this.settings.steal = s.steal;
     if (Array.isArray(s.categories)) {
       const valid = s.categories.filter((c) => CATEGORIES.some((x) => x.id === c));
       if (valid.length === 0) return 'Zostaw włączoną co najmniej jedną kategorię.';
@@ -474,6 +509,8 @@ export class Room {
       votes: {},
       votingDone: [],
       result: null,
+      steal: null,
+      draft: null,
     };
     this.phase = 'topic';
     this.schedule(ms(T.topic), () => this.startBidding());
@@ -599,10 +636,14 @@ export class Room {
     };
   }
 
+  private static cleanText(raw: string) {
+    return raw.replace(/\s+/g, ' ').trim().slice(0, 50);
+  }
+
   private answer(pid: string, raw: string): string | null {
     const r = this.round;
     if (this.phase !== 'answering' || !r || r.answererId !== pid) return 'Teraz nie odpowiadasz.';
-    const text = raw.replace(/\s+/g, ' ').trim().slice(0, 50);
+    const text = Room.cleanText(raw);
     const key = matchKey(text);
     if (!key) return null;
     if (r.answers.length >= 150) return 'Za dużo odpowiedzi.';
@@ -664,6 +705,10 @@ export class Room {
     if (hidden && r && this.phase === 'answering' && r.answererId === p.id && !this.paused) {
       r.awayCount++;
       if (this.settings.awayLoses) this.endAnswering('wyjście z karty w trakcie wymieniania');
+    }
+    if (hidden && r?.steal && this.phase === 'steal' && r.steal.stage === 'answering' && r.steal.playerId === p.id && !this.paused) {
+      r.steal.awayCount++;
+      if (this.settings.awayLoses) this.endSteal('wyjście z karty w trakcie przejęcia');
     }
     return null;
   }
@@ -745,46 +790,134 @@ export class Room {
     const delta = success ? r.target : -Math.ceil(r.target / 2);
     answerer.score += delta;
     deltas[answerer.id] = delta;
+    this.recordStats(answerer.id, r.target, ok, success, r.topic.nazwa);
 
-    let secondId: string | null = null;
+    const res: RoundResult = {
+      success,
+      answererId: answerer.id,
+      ok,
+      target: r.target,
+      delta,
+      secondId: null,
+      reason: forced ?? (success ? null : 'za mało zaliczonych odpowiedzi'),
+      listSize: r.topic.odpowiedzi.length,
+      missed: [],
+      deltas,
+      steal: null,
+    };
+
     if (!success) {
       let best = 0;
+      let secondId: string | null = null;
       for (const [id, amount] of Object.entries(r.bids)) {
         if (id !== answerer.id && amount > best && this.player(id)) {
           best = amount;
           secondId = id;
         }
       }
+      if (secondId && this.settings.steal && this.player(secondId)!.connected) {
+        r.draft = res;
+        return this.startSteal(secondId, Math.max(1, r.target - ok));
+      }
       if (secondId) {
         this.player(secondId)!.score += 1;
         deltas[secondId] = 1;
+        res.secondId = secondId;
       }
     }
+    this.showResult(res);
+  }
 
-    const named = new Set(r.answers.filter((a) => a.status === 'ok' && a.item !== null).map((a) => a.item));
-    const missed = r.topic.odpowiedzi
+  /** Wynik rundy na ekranie: „nie padło” pomija też pozycje z przejęcia. */
+  private showResult(res: RoundResult) {
+    const r = this.round!;
+    const all = [...r.answers, ...(r.steal?.answers ?? [])];
+    const named = new Set(all.filter((a) => a.status === 'ok' && a.item !== null).map((a) => a.item));
+    res.missed = r.topic.odpowiedzi
       .map((spellings, i) => ({ name: spellings[0], i }))
       .filter((x) => !named.has(x.i))
       .sort(() => Math.random() - 0.5)
       .slice(0, 12)
       .map((x) => x.name);
-
-    this.recordStats(answerer.id, r.target, ok, success, r.topic.nazwa);
-
-    r.result = {
-      success,
-      answererId: answerer.id,
-      ok,
-      target: r.target,
-      delta,
-      secondId,
-      reason: forced ?? (success ? null : 'za mało zaliczonych odpowiedzi'),
-      listSize: r.topic.odpowiedzi.length,
-      missed,
-      deltas,
-    };
+    r.result = res;
+    r.draft = null;
     this.phase = 'result';
     this.schedule(ms(T.result), () => this.nextRound());
+  }
+
+  // ---------- przejęcie po wtopie ----------
+
+  private startSteal(playerId: string, needed: number) {
+    const r = this.round!;
+    r.steal = { playerId, needed, stage: 'intro', answers: [], awayCount: 0 };
+    this.phase = 'steal';
+    this.schedule(ms(T.stealIntro), () => this.beginStealAnswering());
+  }
+
+  private beginStealAnswering() {
+    const st = this.round!.steal!;
+    st.stage = 'answering';
+    if (this.player(st.playerId)?.away) st.awayCount++;
+    this.schedule(ms(this.stealTime(st.needed)), () => this.endSteal(null));
+  }
+
+  /** Czas na przejęcie (ms): podstawa + czas na odpowiedź × brakujące pozycje, z górnym limitem. */
+  private stealTime(needed: number) {
+    return Math.min(T.stealMax, T.stealBase + this.settings.times.answerPerItem * 1000 * needed);
+  }
+
+  /** Tylko automatyczne dopasowanie: odpowiedzi spoza listy i powtórzenia są od razu odrzucane. */
+  private stealAnswer(pid: string, raw: string): string | null {
+    const r = this.round;
+    const st = r?.steal;
+    if (!r || !st || st.playerId !== pid || st.stage !== 'answering') return 'Teraz nie odpowiadasz.';
+    const text = Room.cleanText(raw);
+    const key = matchKey(text);
+    if (!key) return null;
+    if (st.answers.length >= 150) return 'Za dużo odpowiedzi.';
+
+    const a: Answer = { id: st.answers.length, text, key, status: 'rejected', item: null, display: null, note: null, challengedBy: null };
+    const counted = [...r.answers.filter((x) => x.status === 'ok'), ...st.answers.filter((x) => x.status === 'ok')];
+    const items = r.topic.odpowiedzi;
+    if (counted.some((x) => x.key === key) || st.answers.some((x) => x.key === key)) {
+      a.note = 'powtórzenie';
+    } else {
+      const m = matchAnswer(r.topic.index, text);
+      if (!m) a.note = 'spoza listy';
+      else if (counted.some((x) => x.item === m.item)) a.note = `już było: ${items[m.item][0]}`;
+      else {
+        a.status = 'ok';
+        a.item = m.item;
+        a.display = items[m.item][0];
+      }
+    }
+    st.answers.push(a);
+    if (st.answers.filter((x) => x.status === 'ok').length >= st.needed) this.endSteal(null);
+    return null;
+  }
+
+  private endSteal(forced: string | null) {
+    const r = this.round!;
+    const st = r.steal!;
+    const res = r.draft!;
+    this.clearTimer();
+    const ok = st.answers.filter((x) => x.status === 'ok').length;
+    const success = !forced && ok >= st.needed;
+    // Przejmujący nigdy nie traci: udane = połowa stawki w górę, nieudane = +1.
+    const delta = success ? Math.ceil(r.target / 2) : 1;
+    const p = this.player(st.playerId);
+    if (p) p.score += delta;
+    res.deltas[st.playerId] = delta;
+    res.secondId = st.playerId;
+    res.steal = {
+      playerId: st.playerId,
+      needed: st.needed,
+      ok,
+      success,
+      delta,
+      reason: forced ?? (success ? null : 'za mało trafionych'),
+    };
+    this.showResult(res);
   }
 
   private recordStats(playerId: string, target: number, ok: number, success: boolean, topic: string) {
@@ -825,6 +958,7 @@ export class Room {
       pointsToWin: POINTS_TO_WIN,
       timeRanges: TIME_RANGES,
       answerBaseSecs: T.answerBase / 1000,
+      stealTimes: { baseSecs: T.stealBase / 1000, maxSecs: T.stealMax / 1000 },
       roundNo: this.roundNo,
       totalRounds: this.totalRounds,
       winners: this.winners,
@@ -857,6 +991,13 @@ export class Room {
         votes: r.votes,
         votingDone: r.votingDone,
         result: r.result,
+        steal: r.steal && {
+          playerId: r.steal.playerId,
+          needed: r.steal.needed,
+          stage: r.steal.stage,
+          awayCount: r.steal.awayCount,
+          answers: r.steal.answers.map(({ key: _key, ...a }) => a),
+        },
       },
     };
   }

@@ -632,6 +632,18 @@ kbd {
   100% { opacity: 0; transform: scale(1.7); }
 }
 
+.steal-title { font-family: var(--font-display); font-size: 56px; line-height: 1.15; color: var(--yellow); animation: steal-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.steal-who { font-size: 20px; font-weight: 700; animation: call-in 0.3s ease-out 0.35s both; }
+.steal-intro .muted { color: var(--ink); animation: call-in 0.3s ease-out 0.6s both; }
+@keyframes steal-pop {
+  from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+.steal-res { margin-top: 8px; font-size: 15px; }
+.steal-res.win { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .steal-title, .steal-who, .steal-intro .muted { animation: none; }
+}
 .sold-calls { min-height: 104px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .call { opacity: 0; font-weight: 800; font-size: 18px; color: var(--ink); animation: call-in 0.25s ease-out both; }
 .call.c1 { animation-delay: 0.43s; }

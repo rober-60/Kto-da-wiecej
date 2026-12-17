@@ -47,6 +47,7 @@ function until(bot: Bot, pred: (s: State) => boolean, timeout = 15000): Promise<
 const emit = (bot: Bot, ev: string, payload: unknown): Promise<any> =>
   new Promise((resolve) => bot.socket.emit(ev, payload, resolve));
 const act = (bot: Bot, type: string, data: object = {}) => emit(bot, 'act', { type, ...data });
+const sc2 = (s: State, id: string) => s.players.find((p: any) => p.id === id).score;
 
 try {
   const A = makeBot('Ania');
@@ -125,7 +126,7 @@ try {
   check(s.round.answers[4].status === 'rejected', 'większość na nie = odrzucone');
   check(s.round.result.success && s.players.find((p: any) => p.id === A.id).score === 3, 'Ania +3');
 
-  // --- Runda 2: Bartek 2, Celina 5, Ania pas, Bartek pas → Celina nie daje rady ---
+  // --- Runda 2: Bartek 2, Celina 5, Ania pas, Bartek pas → Celina nie daje rady, Bartek przejmuje ---
   await act(A, 'next');
   s = await until(A, (s) => s.phase === 'bidding' && s.round.no === 2);
   check(s.round.starterId === B.id, 'rundę 2 zaczyna następny gracz (Bartek)');
@@ -135,6 +136,9 @@ try {
   await act(B, 'pass');
   s = await until(A, (s) => s.phase === 'answering');
   check(s.round.answererId === C.id && s.round.target === 5, 'Celina wymienia 5');
+  const topic2 = TOPICS.find((t) => t.nazwa === s.round.topic.nazwa)!;
+  await act(C, 'answer', { text: topic2.odpowiedzi[0][0] });
+  await until(A, (s) => s.round.answers.length === 1);
 
   // Rozłączenie i powrót Celiny z tym samym tokenem.
   C.socket.disconnect();
@@ -147,10 +151,23 @@ try {
   check(s.players.find((p: any) => p.id === C.id).away, 'wyjście z karty widoczne dla wszystkich');
   await act(C2, 'visibility', { hidden: false });
   await act(C2, 'finish');
-  s = await until(A, (s) => s.phase === 'result');
+  s = await until(A, (s) => s.phase === 'steal');
   const score = (id: string) => s.players.find((p: any) => p.id === id).score;
-  check(!s.round.result.success && score(C.id) === -3, 'Celina −3 (połowa z 5 w górę)');
-  check(s.round.result.secondId === B.id && score(B.id) === 1, 'Bartek +1 za drugą stawkę');
+  check(s.round.steal.playerId === B.id && s.round.steal.needed === 4 && s.round.steal.stage === 'intro', 'przejęcie: Bartek, brakuje 4');
+  check(score(C.id) === -3 && !s.round.result, 'Celina −3, wynik czeka na koniec przejęcia');
+  check(!('odpowiedzi' in s.round.topic) && !('draft' in s.round), 'przy przejęciu lista odpowiedzi nie trafia do przeglądarki');
+  check((await act(B, 'answer', { text: topic2.odpowiedzi[1][0] })).error, 'w trakcie zapowiedzi nie da się jeszcze odpowiadać');
+  check((await act(A, 'answer', { text: topic2.odpowiedzi[1][0] })).error, 'odpowiada tylko przejmujący');
+  s = await until(A, (s) => s.round.steal?.stage === 'answering');
+  check(s.timerTotal === Math.round((5000 + 4000 * 4) * 0.2), 'czas przejęcia: 5 s + 4 s × 4 brakujące');
+  await act(B, 'answer', { text: topic2.odpowiedzi[0][0] });
+  await act(B, 'answer', { text: 'Xyzzyland' });
+  for (let i = 1; i <= 4; i++) await act(B, 'answer', { text: topic2.odpowiedzi[i][0] });
+  s = await until(A, (s) => s.phase === 'result');
+  const sa = s.round.steal.answers.map((a: any) => a.status).join(',');
+  check(sa === 'rejected,rejected,ok,ok,ok,ok', `przejęcie: powtórka i spoza listy odrzucone, 4 trafione → ${sa}`);
+  check(s.round.result.steal.success && score(B.id) === 3, 'udane przejęcie: Bartek + połowa stawki (3)');
+  check(score(C.id) === -3 && score(A.id) === 3, 'pozostali bez zmian');
 
   // --- Pauza ---
   await act(A, 'next');
@@ -169,6 +186,45 @@ try {
   check(s.stats?.biggestFail && s.stats.biggestFail.target - s.stats.biggestFail.ok >= 1, 'ciekawostka: największa wtopa zapisana');
 
   for (const b of [A, B, C2]) b.socket.disconnect();
+
+  // --- Przejęcie nieudane, limit 40 s i wyłączona opcja ---
+  {
+    const D = makeBot('Dorota', 'Dorota-token-st1');
+    const E = makeBot('Emil', 'Emil-token-st1');
+    const room = await emit(D, 'create', { token: D.token, nick: 'Dorota' });
+    D.id = room.playerId;
+    E.id = (await emit(E, 'join', { code: room.code, token: E.token, nick: 'Emil' })).playerId;
+    await act(D, 'start');
+    await until(D, (s) => s.phase === 'bidding');
+    await act(D, 'bid', { amount: 19 });
+    await act(E, 'bid', { amount: 20 });
+    await act(D, 'pass');
+    await until(D, (s) => s.phase === 'answering');
+    await act(E, 'finish');
+    let w = await until(D, (s) => s.phase === 'steal' && s.round.steal.stage === 'answering');
+    check(w.round.steal.playerId === D.id && w.timerTotal === 40000 * 0.2, 'przejęcie 20 pozycji: czas obcięty do 40 s');
+    await act(D, 'answer', { text: 'Xyzzyland' });
+    await act(D, 'finish');
+    w = await until(D, (s) => s.phase === 'result');
+    const sc = (id: string) => w.players.find((p: any) => p.id === id).score;
+    check(!w.round.result.steal.success && sc(D.id) === 1 && sc(E.id) === -10, 'nieudane przejęcie: +1, licytujący −10');
+
+    await act(D, 'lobby');
+    await until(D, (s) => s.phase === 'lobby');
+    await act(D, 'settings', { settings: { steal: false } });
+    await until(D, (s) => s.settings.steal === false);
+    await act(D, 'start');
+    await until(D, (s) => s.phase === 'bidding');
+    await act(D, 'bid', { amount: 2 });
+    await act(E, 'bid', { amount: 3 });
+    await act(D, 'pass');
+    await until(D, (s) => s.phase === 'answering');
+    await act(E, 'finish');
+    w = await until(D, (s) => s.phase === 'result' || s.phase === 'steal');
+    check(w.phase === 'result' && w.round.result.secondId === D.id && !w.round.result.steal && sc2(w, D.id) === 1, 'bez przejęcia: +1 dla drugiej stawki jak dotąd');
+    D.socket.disconnect();
+    E.socket.disconnect();
+  }
 
   // --- Walkower: zostaje jeden gracz ---
   {
