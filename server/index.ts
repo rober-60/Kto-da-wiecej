@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Server } from 'socket.io';
+import { DailyRun, warsawDate, type DailyAction } from './daily.ts';
 import { Room, type Action } from './game.ts';
 import { TOPICS } from './topics.ts';
 
@@ -45,7 +46,23 @@ function broadcast(room: Room) {
   io.to(room.code).emit('state', room.publicState());
 }
 
-type Ack = (res: { ok?: boolean; error?: string; code?: string; playerId?: string }) => void;
+// Wyzwanie dnia: jedna próba na gracza (token) i dzień. Kanał socketu „daily:<token>”
+// łączy wszystkie karty gracza, więc odświeżenie wraca do trwającej próby.
+const dailyRuns = new Map<string, DailyRun>();
+const dailyChannel = (token: string) => `daily:${token}`;
+
+function dailyRun(token: string): DailyRun {
+  const date = warsawDate();
+  const key = `${token}|${date}`;
+  let run = dailyRuns.get(key);
+  if (!run) {
+    run = new DailyRun(date, (r) => io.to(dailyChannel(token)).emit('daily:state', r.publicState()));
+    dailyRuns.set(key, run);
+  }
+  return run;
+}
+
+type Ack = (res: { ok?: boolean; error?: string; code?: string; playerId?: string; state?: unknown }) => void;
 
 io.on('connection', (socket) => {
   let room: Room | null = null;
@@ -97,6 +114,28 @@ io.on('connection', (socket) => {
     room.changed();
   });
 
+  // ---------- wyzwanie dnia ----------
+  let dailyToken: string | null = null;
+
+  socket.on('daily:join', (msg: { token?: string }, ack: Ack) => {
+    if (typeof ack !== 'function') return;
+    const token = msg?.token;
+    if (typeof token !== 'string' || token.length < 8 || token.length > 64) return ack({ error: 'Błędny identyfikator gracza.' });
+    if (dailyToken) socket.leave(dailyChannel(dailyToken));
+    dailyToken = token;
+    socket.join(dailyChannel(token));
+    ack({ ok: true, state: dailyRun(token).publicState() });
+  });
+
+  socket.on('daily:act', (action: DailyAction, ack?: Ack) => {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    if (!dailyToken) return reply({ error: 'Najpierw otwórz wyzwanie dnia.' });
+    const run = dailyRun(dailyToken);
+    const error = run.act(action);
+    reply(error ? { error } : { ok: true });
+    io.to(dailyChannel(dailyToken)).emit('daily:state', run.publicState());
+  });
+
   socket.on('leave', () => {
     if (room && playerId) {
       room.leave(playerId);
@@ -114,9 +153,16 @@ io.on('connection', (socket) => {
   });
 });
 
-// Sprzątanie pustych pokoi.
+// Sprzątanie pustych pokoi i prób wyzwania z poprzednich dni.
 setInterval(() => {
   const now = Date.now();
+  const today = warsawDate(now);
+  for (const [key, run] of dailyRuns) {
+    if (run.date !== today && run.stage !== 'playing') {
+      run.dispose();
+      dailyRuns.delete(key);
+    }
+  }
   for (const [code, room] of rooms) {
     const empty = room.players.every((p) => !p.connected);
     if (empty && now - room.lastActive > 10 * 60 * 1000) {

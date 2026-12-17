@@ -23,6 +23,12 @@
 
   const urlCode = (new URLSearchParams(location.search).get('pokoj') || '').toUpperCase().slice(0, 4);
 
+  // Wyzwanie dnia: osobny token w localStorage, żeby każda karta była tym samym graczem.
+  const dailyToken = localStorage.getItem('lic.dailyToken') || randomId();
+  localStorage.setItem('lic.dailyToken', dailyToken);
+  let D = null; // stan wyzwania dnia z serwera
+  let dailyOpen = sessionStorage.getItem('lic.daily') === '1';
+
   const esc = (s) =>
     String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const player = (id) => S?.players.find((p) => p.id === id);
@@ -86,6 +92,7 @@
 
   socket.on('connect', () => {
     setConn(true);
+    if (dailyOpen) return openDaily();
     const room = sessionStorage.getItem('lic.room');
     if (room) joinRoom(room, localStorage.getItem('lic.nick') || '', true);
   });
@@ -346,6 +353,12 @@
           }
           <div id="homeError" class="small" style="color:var(--bad)"></div>
         </div>
+        <button class="card daily-btn" data-act="daily">
+          <span class="daily-btn-title">Wyzwanie dnia</span>
+          <span class="muted small">${
+            loadDaily()?.date === todayWarsaw() ? `Dziś: ${loadDaily().ok} ${hits(loadDaily().ok)} · zobacz wynik` : 'Jeden temat dla wszystkich · 60 s'
+          }</span>
+        </button>
         ${rules()}
       </div>`;
   }
@@ -915,6 +928,11 @@
   }
 
   function render() {
+    if (dailyOpen) {
+      if (D) renderDaily();
+      tick();
+      return;
+    }
     if (!S || !me) return renderHome();
     const key = `${S.phase}|${S.round?.no ?? ''}|${S.round?.tiebreak ? 't' : ''}|${S.round?.answererId ?? ''}|${S.round?.steal?.stage ?? ''}`;
     const rebuild = key !== view;
@@ -954,25 +972,218 @@
     tick();
   }
 
+  // ---------- wyzwanie dnia ----------
+
+  const todayWarsaw = () =>
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+  /** 1 trafienie, 2–4 trafienia, 5+ trafień (12–14 też „trafień”). */
+  function hits(n) {
+    if (n === 1) return 'trafienie';
+    const d = n % 10;
+    const dd = n % 100;
+    return d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? 'trafienia' : 'trafień';
+  }
+
+  function untilNext(ms) {
+    if (ms <= 0) return 'Nowe wyzwanie już czeka – odśwież stronę.';
+    const min = Math.ceil(ms / 60000);
+    const h = Math.floor(min / 60);
+    return `Następne wyzwanie za ${h ? `${h} h ` : ''}${min % 60} min`;
+  }
+
+  function loadDaily() {
+    try {
+      return JSON.parse(localStorage.getItem('lic.dailyResult') || 'null');
+    } catch {
+      return null;
+    }
+  }
+
+  function openDaily() {
+    dailyOpen = true;
+    sessionStorage.setItem('lic.daily', '1');
+    socket.emit('daily:join', { token: dailyToken }, (res) => {
+      if (res?.error) {
+        toast(res.error);
+        return closeDaily();
+      }
+      applyDaily(res.state);
+    });
+  }
+
+  function closeDaily() {
+    dailyOpen = false;
+    D = null;
+    sessionStorage.removeItem('lic.daily');
+    view = '';
+    render();
+  }
+
+  function applyDaily(state) {
+    const prev = D;
+    D = state;
+    offset = state.now - Date.now();
+    if (state.stage === 'done') {
+      localStorage.setItem(
+        'lic.dailyResult',
+        JSON.stringify({ date: state.date, number: state.number, topic: state.topic.nazwa, ok: state.ok, listSize: state.listSize, missed: state.missed }),
+      );
+    }
+    if (prev && window.Sfx) {
+      if (prev.stage === 'playing' && state.stage === 'done') window.Sfx.play(state.ok ? 'win' : 'lose');
+      const was = new Set(prev.answers.map((a) => a.id));
+      const fresh = state.answers.filter((a) => !was.has(a.id));
+      if (fresh.length) window.Sfx.play(fresh.some((a) => a.status === 'rejected') ? 'rejected' : 'ok');
+    }
+    render();
+  }
+
+  socket.on('daily:state', (state) => dailyOpen && applyDaily(state));
+
+  function dailyBar(back) {
+    return `<div class="topbar">
+        <span class="code">#${D.number}</span>
+        <span class="muted">Wyzwanie dnia</span>
+        <span class="grow"></span>
+        ${gearBtn()}
+        ${back ? '<button class="btn small ghost" data-act="dailyBack">Wróć</button>' : ''}
+      </div>`;
+  }
+
+  function renderDaily() {
+    const saved = loadDaily();
+    // Wynik z serwera albo (np. po restarcie serwera) zapamiętany w przeglądarce: druga próba się nie zaczyna.
+    const res = D.stage === 'done' ? loadDaily() : D.stage === 'ready' && saved?.date === D.date ? saved : null;
+    if (res) {
+      if (view !== 'daily-done') renderDailyResult(res);
+      return;
+    }
+    if (D.stage === 'ready') return renderDailyReady();
+    renderDailyPlaying();
+  }
+
+  function renderDailyReady() {
+    if (view === 'daily-ready') return;
+    view = 'daily-ready';
+    app.innerHTML = `
+      ${dailyBar(true)}
+      <div class="stack">
+        <div class="center"><div class="go-title outlined">Wyzwanie dnia</div></div>
+        <div class="card stack">
+          <ol class="daily-rules">
+            <li>Jeden temat dla wszystkich, codziennie nowy.</li>
+            <li>Masz 60 sekund, żeby wymienić jak najwięcej.</li>
+            <li>Temat poznasz dopiero po kliknięciu „Start”.</li>
+            <li>Liczą się tylko odpowiedzi z listy. Jedna próba dziennie.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="dock"><button class="btn primary big" style="width:100%" data-act="dailyStart">Start</button></div>`;
+  }
+
+  function renderDailyPlaying() {
+    if (view !== 'daily-play') {
+      view = 'daily-play';
+      lastAnswerId = -1;
+      app.innerHTML = `
+        ${dailyBar(false)}
+        <div class="topic-line"><span class="chip">${esc(D.topic.kategoria)}</span><span class="name">${esc(D.topic.nazwa)}</span></div>
+        <div class="counter" id="cnt"></div>
+        ${timer()}
+        <div class="spacer"></div>
+        ${answerForm()}
+        <ul class="answers" id="alist"></ul>`;
+      wireAnswerInput((text) => socket.emit('daily:act', { type: 'answer', text }, (r) => r?.error && toast(r.error)));
+    }
+    document.getElementById('cnt').innerHTML = `<div class="num outlined">${D.ok}</div><div class="sub">${hits(D.ok)}</div>`;
+    document.getElementById('alist').innerHTML = [...D.answers]
+      .reverse()
+      .map((a) => answerItem(a, { canChallenge: false, voting: false }))
+      .join('');
+    lastAnswerId = D.answers.length - 1;
+  }
+
+  function dailyShareText(res) {
+    return `Kto da więcej #${res.number} · ${res.topic} · ${res.ok} ${hits(res.ok)} 🔨 ${location.origin}`;
+  }
+
+  function renderDailyResult(res) {
+    view = 'daily-done';
+    app.innerHTML = `
+      ${dailyBar(true)}
+      <div class="stack center">
+        <div class="go-title outlined">Wyzwanie #${res.number}</div>
+        <div class="topic-line daily-topic"><span class="name">${esc(res.topic)}</span></div>
+        <div class="counter"><div class="num outlined">${res.ok}</div><div class="sub">${hits(res.ok)} · na liście: ${res.listSize}</div></div>
+        ${
+          res.missed?.length
+            ? `<div class="card stack" style="text-align:left"><div class="muted small">Nie padło m.in.:</div>
+                 <div class="missed">${res.missed.map((m) => `<span>${esc(m)}</span>`).join('')}</div></div>`
+            : ''
+        }
+        <p class="muted small" data-next></p>
+      </div>
+      <div class="dock">
+        <button class="btn primary big" style="width:100%" data-act="dailyShare">Udostępnij</button>
+        <div class="spacer"></div>
+        <button class="btn" style="width:100%" data-act="dailyBack">Wróć do menu</button>
+      </div>`;
+  }
+
+  async function shareDaily() {
+    const res = loadDaily();
+    if (!res) return;
+    const text = dailyShareText(res);
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (e) {
+        if (e?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Wynik skopiowany do schowka.');
+    } catch {
+      prompt('Skopiuj wynik:', text);
+    }
+  }
+
   // ---------- odliczanie ----------
 
   function tick() {
-    const alone = document.querySelector('[data-alone]');
-    if (alone && S?.aloneDeadline) alone.textContent = `${Math.max(0, Math.ceil((S.aloneDeadline - (Date.now() + offset)) / 1000))} s`;
+    const now = Date.now() + offset;
+    let src = S;
+    let ticking = false;
+    let paused = false;
+    if (dailyOpen) {
+      if (!D) return;
+      src = D;
+      const next = document.querySelector('[data-next]');
+      if (next) next.textContent = untilNext(D.nextAt - now);
+      ticking = D.stage === 'playing';
+    } else {
+      const alone = document.querySelector('[data-alone]');
+      if (alone && S?.aloneDeadline) alone.textContent = `${Math.max(0, Math.ceil((S.aloneDeadline - now) / 1000))} s`;
+      if (!S) return;
+      paused = S.paused;
+      // Tykanie w ostatnich 3 s: przy wymienianiu, przejęciu i przy twojej decyzji w licytacji.
+      ticking =
+        S.phase === 'answering' || (S.phase === 'steal' && S.round?.steal?.stage === 'answering') || (S.phase === 'bidding' && S.round?.turnId === me);
+    }
     const el = document.querySelector('[data-timer]');
-    if (!el || !S) return;
-    const total = S.timerTotal || 1;
-    const rem = S.paused ? S.remaining ?? 0 : S.deadline ? S.deadline - (Date.now() + offset) : 0;
+    if (!el) return;
+    const total = src.timerTotal || 1;
+    const rem = paused ? S.remaining ?? 0 : src.deadline ? src.deadline - now : 0;
     const clamped = Math.max(0, rem);
     el.querySelector('.fill').style.width = `${Math.min(100, (clamped / total) * 100)}%`;
     el.querySelector('.secs').textContent = `${Math.ceil(clamped / 1000)} s`;
-    el.classList.toggle('low', clamped <= 3000 && S.phase !== 'result');
-    // Tykanie w ostatnich 3 s: przy wymienianiu i przy twojej decyzji w licytacji.
+    el.classList.toggle('low', clamped <= 3000 && src.phase !== 'result');
     const sec = Math.ceil(clamped / 1000);
-    const ticking =
-      S.phase === 'answering' || (S.phase === 'steal' && S.round?.steal?.stage === 'answering') || (S.phase === 'bidding' && S.round?.turnId === me);
-    const key = `${S.deadline}|${sec}`;
-    if (ticking && !S.paused && sec >= 1 && sec <= 3 && key !== tick.last) window.Sfx?.play('tick');
+    const key = `${src.deadline}|${sec}`;
+    if (ticking && !paused && sec >= 1 && sec <= 3 && key !== tick.last) window.Sfx?.play('tick');
     tick.last = key;
   }
   setInterval(tick, 150);
@@ -1019,6 +1230,18 @@
         break;
       case 'prefs':
         window.Sfx?.openPrefs();
+        break;
+      case 'daily':
+        openDaily();
+        break;
+      case 'dailyBack':
+        closeDaily();
+        break;
+      case 'dailyStart':
+        socket.emit('daily:act', { type: 'start' }, (r) => r?.error && toast(r.error));
+        break;
+      case 'dailyShare':
+        shareDaily();
         break;
       case 'copy': {
         const input = document.getElementById('link');

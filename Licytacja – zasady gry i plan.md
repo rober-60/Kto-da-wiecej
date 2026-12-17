@@ -93,6 +93,17 @@ Opcja gospodarza w lobby, domyślnie włączona. Gdy licytujący nie wymieni tyl
 
 Przejmujący nigdy nie traci punktów. Przy wyłączonej opcji gracz z drugą stawką dostaje +1 jak dotąd. Statystyki na ekranie końca gry liczą tylko rundy licytującego.
 
+## Wyzwanie dnia
+
+Tryb dla jednej osoby, dostępny z ekranu głównego przyciskiem „Wyzwanie dnia”, bez pokoju i bez innych graczy.
+
+- **Temat:** jeden dziennie, taki sam dla wszystkich. Wybierany deterministycznie z daty w strefie Europe/Warsaw: hash daty wskazuje temat na posortowanej liście id tematów. Jeśli wypadnie temat z poprzedniego dnia, bierzemy następny na liście. Dodanie albo usunięcie tematu może zmienić temat dnia.
+- **Numer:** wyzwania są numerowane od dnia pierwszego wyzwania (17 grudnia 2026 = #1).
+- **Przebieg:** temat pojawia się dopiero po kliknięciu „Start”. Gracz ma 60 sekund na wymienienie jak najwięcej pozycji. Tylko automatyczne dopasowanie: odpowiedzi spoza listy i powtórzenia są odrzucane. Wklejanie jest zablokowane.
+- **Serwer:** timer i sprawdzanie są na serwerze. Próba jest przypisana do gracza i daty, więc odświeżenie strony wraca do trwającej próby zamiast zaczynać od nowa.
+- **Wynik:** liczba trafionych, część niewymienionych pozycji i przycisk „Udostępnij”. Udostępnia (albo kopiuje do schowka) tekst „Kto da więcej #<numer dnia> · <temat> · <wynik> 🔨 <adres strony>”, np. „Kto da więcej #1 · Stolice Europy · 12 trafień 🔨 …”.
+- **Jedna próba dziennie:** przeglądarka pamięta dzisiejszy wynik. Kolejne wejście tego samego dnia pokazuje tylko wynik i odliczanie do następnego wyzwania (północ czasu polskiego).
+
 ## Tryb wykładowy i uczciwość
 
 Na wykładzie gra musi być cicha, działać jedną ręką na telefonie i przetrwać zrywające się Wi-Fi. Największe ryzyko to sprawdzanie odpowiedzi w Google.

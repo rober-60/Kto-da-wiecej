@@ -2,6 +2,7 @@
 // Uruchamia serwer na wolnym porcie z TIME_SCALE=0.05 i sprawdza kluczowe zasady.
 import { spawn } from 'node:child_process';
 import { io, type Socket } from 'socket.io-client';
+import { DAILY_START, dailyTopicId, dayNumber, nextDailyAt, warsawDate } from '../server/daily.ts';
 import { TOPICS } from '../server/topics.ts';
 
 const PORT = 3999;
@@ -267,6 +268,61 @@ try {
     w = await until(Y, (s) => s.phase === 'gameover', 2000);
     check(w.walkover && w.winners[0] === Y.id && w.hostId === Y.id, 'po „Wyjdź” gospodarza Yga wygrywa od razu i zostaje gospodarzem');
     Y.socket.disconnect();
+  }
+
+  // --- Wyzwanie dnia: wybór tematu ---
+  {
+    check(warsawDate(Date.UTC(2026, 11, 17, 23, 30)) === '2026-12-18', 'data wyzwania w strefie Warszawy (zima: 23:30 UTC = następny dzień)');
+    check(warsawDate(Date.UTC(2027, 6, 1, 22, 30)) === '2027-07-02', 'data wyzwania w strefie Warszawy (lato: 22:30 UTC = następny dzień)');
+    check(warsawDate(Date.UTC(2026, 11, 17, 22, 30)) === '2026-12-17', '22:30 UTC zimą to jeszcze ten sam dzień');
+    check(dayNumber(DAILY_START) === 1 && dayNumber('2027-01-16') === 31, 'numer wyzwania: #1 w dniu startu, #31 po 30 dniach');
+    check(nextDailyAt(Date.UTC(2026, 11, 17, 12)) === Date.UTC(2026, 11, 17, 23), 'następne wyzwanie o północy czasu polskiego (zima 23:00 UTC)');
+    check(nextDailyAt(Date.UTC(2027, 6, 1, 12)) === Date.UTC(2027, 6, 1, 22), 'następne wyzwanie o północy czasu polskiego (lato 22:00 UTC)');
+    check(dailyTopicId('2027-03-05') === dailyTopicId('2027-03-05'), 'temat dnia jest stały dla daty');
+    let prev = dailyTopicId(DAILY_START);
+    let repeats = 0;
+    const seen = new Set([prev]);
+    for (let i = 1; i <= 120; i++) {
+      const d = new Date(Date.parse(`${DAILY_START}T00:00:00Z`) + i * 86400000).toISOString().slice(0, 10);
+      const id = dailyTopicId(d);
+      if (id === prev) repeats++;
+      seen.add(id);
+      prev = id;
+    }
+    check(repeats === 0, 'temat nigdy nie powtarza się dzień po dniu (120 dni)');
+    check(seen.size > 30, `tematy się zmieniają (${seen.size} różnych w 121 dni)`);
+    check(dailyTopicId('2027-01-01', ['a', 'b', 'c']) === dailyTopicId('2027-01-01', ['a', 'b', 'c']), 'wybór zależy tylko od daty i listy id');
+  }
+
+  // --- Wyzwanie dnia: jedna próba ---
+  {
+    const G = makeBot('Gosia', 'Gosia-token-daily');
+    const dstate = (bot: Bot) => new Promise<any>((res) => bot.socket.once('daily:state', res));
+    check((await emit(G, 'daily:act', { type: 'start' })).error, 'bez otwarcia wyzwania nie da się zacząć');
+    let j = await emit(G, 'daily:join', { token: G.token });
+    check(j.state.stage === 'ready' && j.state.topic === null && j.state.number === dayNumber(warsawDate()), 'przed startem temat jest ukryty');
+    const started = dstate(G);
+    await emit(G, 'daily:act', { type: 'start' });
+    let d = await started;
+    const dt = TOPICS.find((t) => t.nazwa === d.topic.nazwa)!;
+    check(dt.id === dailyTopicId(warsawDate()) && d.stage === 'playing', `start: temat dnia „${dt.nazwa}”`);
+    check(d.timerTotal === 60000 * 0.2 && !('odpowiedzi' in d.topic), '60 s (×0,2), lista odpowiedzi nie trafia do przeglądarki');
+    check((await emit(G, 'daily:act', { type: 'start' })).error, 'drugi start w trakcie odrzucony');
+    for (const text of [dt.odpowiedzi[0][0], dt.odpowiedzi[0][0], 'Xyzzyland', dt.odpowiedzi[1][0], dt.odpowiedzi[2][0]]) {
+      await emit(G, 'daily:act', { type: 'answer', text });
+    }
+    // Odświeżenie: nowe połączenie z tym samym tokenem wraca do trwającej próby.
+    const G2 = makeBot('Gosia', G.token);
+    j = await emit(G2, 'daily:join', { token: G.token });
+    const ds = j.state.answers.map((a: any) => a.status).join(',');
+    check(j.state.stage === 'playing' && ds === 'ok,rejected,rejected,ok,ok' && j.state.ok === 3, `po odświeżeniu ta sama próba: ${ds}`);
+    d = await new Promise<any>((res) => G2.socket.on('daily:state', (s) => s.stage === 'done' && res(s)));
+    check(d.ok === 3 && d.listSize === dt.odpowiedzi.length && d.missed.length > 0, 'po 60 s koniec: 3 trafione i „nie padło”');
+    check(d.nextAt === nextDailyAt(), 'wynik podaje czas następnego wyzwania');
+    j = await emit(G2, 'daily:join', { token: G.token });
+    check(j.state.stage === 'done' && (await emit(G2, 'daily:act', { type: 'start' })).error, 'drugi raz tego samego dnia: tylko wynik');
+    G.socket.disconnect();
+    G2.socket.disconnect();
   }
 } catch (e) {
   console.error(e);

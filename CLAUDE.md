@@ -43,8 +43,13 @@ The server is authoritative. All game state and all timers live in the server pr
   - `create` and `join` (with an ack) put a player in a room.
   - `act` carries every in-game action.
   - `leave` removes the player from the room.
+  - `daily:join` (with an ack returning the run's state) and `daily:act` drive the daily challenge; updates go out as `daily:state` to the socket.io channel `daily:<token>`, so every tab of that player sees the same run.
 
   After every action or timer firing, the server broadcasts the full room state (`state` event) to the room.
+- **`server/daily.ts`, daily challenge ("Wyzwanie dnia")**: a one-player mode, separate from rooms.
+  - `DailyRun` has its own `act()` and `DailyAction` union (`start`, `answer`, `finish`), a 60 s server timer (scaled by `TIME_SCALE`) and automatic matching only (off-list, "podobne do" and repeats are rejected).
+  - The topic of the day: `dailyTopicId(date)` hashes the Europe/Warsaw date (`warsawDate()`, FNV-1a) onto the sorted topic ids, computed day by day from `DAILY_START` (= #1) so a topic never repeats the previous day's. Adding or removing topics can change the day's topic.
+  - Runs live in memory in `index.ts`, keyed by token and date; a refresh rejoins the running run. `publicState()` hides the topic until `start` and never sends the answer list, apart from the "missed" sample at the end. Old runs are cleaned up with the empty rooms.
 - **`server/match.ts`** matches answers to the topic list in this order:
   1. `normalize`: lowercase, `ł→l`, diacritics stripped, `+→plus`, `#→sharp`, punctuation removed, leading "the " dropped.
   2. `matchKey`: the normalized text with spaces removed.
@@ -74,6 +79,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - Sounds are timed to it in `sounds()`.
   - A walkover shows only the winner on the podium.
   - The host chooses "Zagraj jeszcze raz" (`start`) or "Wróć do pokoju" (`lobby`).
+- **Daily challenge client:** `dailyOpen` (sessionStorage `lic.daily`) switches `render()` to `renderDaily()`: ready → playing (built once, updated in place) → result with "Udostępnij" (`navigator.share`, otherwise the clipboard) and a countdown to the next Warsaw midnight (`[data-next]`, updated in `tick()`). The daily token is in localStorage (`lic.dailyToken`), and the day's result in `lic.dailyResult`: if it matches the server's date, only the result is shown, even when the server lost the run.
 - **Player identity:** a random token in `sessionStorage`. Refreshing the tab rejoins as the same player, and a new tab becomes a new player. The room code is also in `sessionStorage` and in the `?pokoj=CODE` URL.
 
 ## Topics data
