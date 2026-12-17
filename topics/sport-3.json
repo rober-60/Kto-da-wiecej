@@ -1,0 +1,66 @@
+[
+  {
+    "id": "skoczkowie-narciarscy",
+    "nazwa": "Polscy skoczkowie narciarscy",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "zlote": ["Wojciech Fortuna", "Stanisław Marusarz", "Piotr Fijas", "Rafał Śliż", "Kinga Rajda"],
+    "odpowiedzi": [
+      ["Adam Małysz", "Małysz"], ["Kamil Stoch", "Stoch"], ["Piotr Żyła", "Żyła"],
+      ["Dawid Kubacki", "Kubacki"], ["Maciej Kot", "Kot"], ["Stefan Hula", "Hula"], ["Jakub Wolny", "Wolny"],
+      ["Klemens Murańka", "Murańka"], ["Aleksander Zniszczoł", "Zniszczoł"], ["Paweł Wąsek", "Wąsek"],
+      ["Jan Habdas", "Habdas"], ["Krzysztof Biegun", "Biegun"], ["Jan Ziobro", "Ziobro"],
+      ["Wojciech Fortuna", "Fortuna"], ["Stanisław Marusarz", "Marusarz"], ["Piotr Fijas", "Fijas"],
+      ["Stanisław Bobak", "Bobak"], ["Wojciech Skupień", "Skupień"], ["Robert Mateja", "Mateja"],
+      ["Marcin Bachleda", "Bachleda"], ["Tomasz Pochwała", "Pochwała"],
+      ["Krystian Długopolski", "Długopolski"], ["Rafał Śliż", "Śliż"], ["Łukasz Rutkowski"],
+      ["Mateusz Rutkowski"], ["Bartłomiej Kłusek", "Kłusek"], ["Andrzej Stękała", "Stękała"],
+      ["Tomasz Byrt", "Byrt"], ["Kacper Juroszek", "Juroszek"], ["Wojciech Tajner"], ["Kinga Rajda", "Rajda"],
+      ["Nicole Konderla", "Konderla"], ["Anna Twardosz", "Twardosz"], ["Kacper Tomasiak", "Tomasiak"],
+      ["Tadeusz Pawlusiak", "Pawlusiak"]
+    ]
+  },
+  {
+    "id": "kluby-ekstraklasy",
+    "nazwa": "Kluby Ekstraklasy (obecne i dawne)",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "zlote": ["Szombierki Bytom", "Garbarnia Kraków", "Siarka Tarnobrzeg", "Gwardia Warszawa", "Odra Wodzisław"],
+    "odpowiedzi": [
+      ["Legia Warszawa", "Legia"], ["Lech Poznań", "Lech"], ["Wisła Kraków", "Wisła"],
+      ["Górnik Zabrze", "Górnik"], ["Raków Częstochowa", "Raków"], ["Cracovia"],
+      ["Jagiellonia Białystok", "Jagiellonia", "Jaga"], ["Pogoń Szczecin", "Pogoń"],
+      ["Śląsk Wrocław", "Śląsk"], ["Zagłębie Lubin"], ["Piast Gliwice", "Piast"], ["Korona Kielce", "Korona"],
+      ["Widzew Łódź", "Widzew"], ["ŁKS Łódź", "ŁKS"], ["Ruch Chorzów", "Ruch"], ["Lechia Gdańsk", "Lechia"],
+      ["Arka Gdynia", "Arka"], ["Stal Mielec"], ["Puszcza Niepołomice", "Puszcza"],
+      ["Radomiak Radom", "Radomiak"], ["Warta Poznań", "Warta"], ["Motor Lublin", "Motor"], ["GKS Katowice"],
+      ["Bruk-Bet Termalica Nieciecza", "Termalica"], ["Zagłębie Sosnowiec"], ["Odra Opole"],
+      ["Polonia Warszawa", "Polonia"], ["Wisła Płock"], ["Miedź Legnica", "Miedź"],
+      ["Podbeskidzie Bielsko-Biała", "Podbeskidzie"], ["GKS Bełchatów"], ["Amica Wronki", "Amica"],
+      ["Dyskobolia Grodzisk Wielkopolski", "Dyskobolia", "Groclin"], ["Górnik Łęczna"], ["Odra Wodzisław"],
+      ["Stomil Olsztyn", "Stomil"], ["Hutnik Kraków", "Hutnik"], ["Sandecja Nowy Sącz", "Sandecja"],
+      ["Polonia Bytom"], ["Szombierki Bytom", "Szombierki"], ["Stal Rzeszów"],
+      ["Zawisza Bydgoszcz", "Zawisza"], ["Olimpia Poznań"], ["Garbarnia Kraków", "Garbarnia"],
+      ["Gwardia Warszawa"], ["Siarka Tarnobrzeg"]
+    ]
+  },
+  {
+    "id": "zimowe-olimpijskie",
+    "nazwa": "Sporty i konkurencje olimpijskie zimowe",
+    "kategoria": "sport",
+    "trudnosc": 2,
+    "zlote": ["Skeleton", "Narciarstwo wysokogórskie", "Jazda drużynowa na dochodzenie", "Kombinacja norweska", "Akrobatyka narciarska"],
+    "odpowiedzi": [
+      ["Narciarstwo alpejskie"], ["Zjazd"], ["Slalom"], ["Slalom gigant", "Gigant"],
+      ["Supergigant", "Super-G"], ["Kombinacja alpejska"], ["Biegi narciarskie", "Narciarstwo biegowe"],
+      ["Sprint narciarski"], ["Skoki narciarskie"], ["Kombinacja norweska"], ["Biathlon"],
+      ["Narciarstwo dowolne", "Freestyle"], ["Jazda po muldach", "Muldy"], ["Skicross"], ["Halfpipe"],
+      ["Slopestyle"], ["Big air"], ["Akrobatyka narciarska"], ["Snowboard"], ["Snowboardcross"],
+      ["Slalom gigant równoległy"], ["Łyżwiarstwo figurowe"], ["Jazda solowa"], ["Pary sportowe"],
+      ["Taniec na lodzie"], ["Łyżwiarstwo szybkie"], ["Short track"], ["Hokej na lodzie", "Hokej"],
+      ["Curling"], ["Bobsleje", "Bobslej"], ["Saneczkarstwo", "Sanki"], ["Skeleton"],
+      ["Narciarstwo wysokogórskie", "Skialpinizm"], ["Bieg masowy"], ["Bieg pościgowy"], ["Sztafeta"],
+      ["Bieg drużynowy"], ["Jazda drużynowa na dochodzenie"], ["Konkurs drużynowy"]
+    ]
+  }
+]

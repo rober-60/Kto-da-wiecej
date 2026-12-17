@@ -1,0 +1,45 @@
+[
+  {
+    "id": "tance",
+    "nazwa": "Tańce",
+    "kategoria": "różne",
+    "trudnosc": 1,
+    "zlote": ["Gawot", "Sztajerek", "Trojak", "Kadryl", "Krump"],
+    "odpowiedzi": [
+      ["Walc"], ["Tango"], ["Fokstrot"], ["Quickstep"], ["Walc wiedeński"], ["Samba"], ["Cha-cha", "Cza-cza"],
+      ["Rumba"], ["Paso doble"], ["Jive"], ["Salsa"], ["Bachata"], ["Merengue"], ["Kizomba"], ["Polka"],
+      ["Mazurek"], ["Krakowiak"], ["Polonez"], ["Kujawiak"], ["Oberek"], ["Zbójnicki"], ["Trojak"], ["Twist"],
+      ["Rock and roll"], ["Boogie-woogie"], ["Swing"], ["Lindy hop"], ["Charleston"], ["Disco"], ["Hip-hop"],
+      ["Breakdance", "Breaking"], ["Taniec brzucha"], ["Flamenco"], ["Balet"], ["Taniec współczesny"],
+      ["Stepowanie", "Step"], ["Taniec irlandzki"], ["Lambada"], ["Macarena"], ["Kankan"], ["Bolero"],
+      ["Fandango"], ["Tarantela"], ["Czardasz"], ["Sirtaki"], ["Hula"], ["Haka"], ["Vogue"], ["Krump"],
+      ["Twerk"], ["Shuffle"], ["Zumba"], ["Pole dance", "Taniec na rurze"], ["Kazaczok"], ["Menuet"],
+      ["Gawot"], ["Kadryl"], ["Sztajerek"], ["Jig"], ["Mambo"], ["Zouk"], ["Capoeira"], ["Pogo"],
+      ["Kaczuszki", "Taniec kaczuszek"]
+    ]
+  },
+  {
+    "id": "programy-i-gry-z-dziecinstwa",
+    "nazwa": "Programy i gry komputerowe z dzieciństwa",
+    "kategoria": "różne",
+    "trudnosc": 2,
+    "zlote": ["Frozen Bubble", "Tux Racer", "Microsoft Encarta", "Kurnik", "Tlen"],
+    "odpowiedzi": [
+      ["Saper"], ["Pasjans"], ["Pająk"], ["FreeCell"], ["Kierki"], ["Pinball", "3D Pinball"], ["Paint"],
+      ["Notatnik"], ["WordPad"], ["Gadu-Gadu", "GG"], ["Winamp"], ["Windows Media Player"],
+      ["Internet Explorer"], ["Netscape"], ["Kazaa"], ["eMule"], ["Napster"], ["Tlen"], ["Skype"],
+      ["MSN Messenger", "MSN"], ["Nasza Klasa", "NK"], ["Tibia"], ["Metin2"],
+      ["Heroes of Might and Magic III", "Heroes 3", "Heroes"], ["Gothic"], ["Diablo II", "Diablo 2", "Diablo"],
+      ["StarCraft"], ["Counter-Strike 1.6", "Counter-Strike", "CS"], ["Age of Empires II", "Age of Empires"],
+      ["The Sims"], ["GTA Vice City", "Vice City"], ["GTA San Andreas", "San Andreas"],
+      ["Need for Speed Underground", "NFS Underground"], ["Moorhuhn", "Kurka"], ["Worms"],
+      ["Lemingi", "Lemmings"], ["Prince of Persia"], ["Doom"], ["Quake"], ["Half-Life"], ["Wolfenstein"],
+      ["Pac-Man"], ["Tetris"], ["Snake", "Wąż"], ["Super Mario"], ["Contra"], ["Duck Hunt"],
+      ["Tank", "Battle City"], ["Bomberman"], ["Pokémon", "Pokemon"], ["Club Penguin"], ["Habbo"], ["Kurnik"],
+      ["Miniclip"], ["Mortal Kombat"], ["Rayman"], ["Crash Bandicoot"], ["Spyro"], ["Max Payne"], ["Mafia"],
+      ["Warcraft III", "Warcraft"], ["Commandos"], ["Stronghold"], ["Settlers"], ["Roller Coaster Tycoon"],
+      ["Zoo Tycoon"], ["Microsoft Encarta", "Encarta"], ["Tux Racer"], ["Frozen Bubble"], ["Mario Kart"],
+      ["Sonic"]
+    ]
+  }
+]

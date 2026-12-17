@@ -1,0 +1,115 @@
+[
+  {
+    "id": "gwiazdozbiory",
+    "nazwa": "Gwiazdozbiory",
+    "kategoria": "kosmos i przyroda",
+    "trudnosc": 3,
+    "zlote": ["Warkocz Bereniki", "Rylec", "Węgielnica", "Góra Stołowa", "Psy Gończe"],
+    "odpowiedzi": [
+      ["Andromeda"], ["Pompa"], ["Rajski Ptak"], ["Wodnik"], ["Orzeł"], ["Ołtarz"], ["Baran"], ["Woźnica"],
+      ["Wolarz"], ["Rylec"], ["Żyrafa"], ["Rak"], ["Psy Gończe"], ["Wielki Pies"], ["Mały Pies"],
+      ["Koziorożec"], ["Kil"], ["Kasjopeja"], ["Centaur"], ["Cefeusz"], ["Wieloryb"], ["Kameleon"],
+      ["Cyrkiel"], ["Gołąb"], ["Warkocz Bereniki"], ["Korona Południowa"], ["Korona Północna"], ["Kruk"],
+      ["Puchar"], ["Krzyż Południa"], ["Łabędź"], ["Delfin"], ["Złota Ryba"], ["Smok"], ["Źrebię"], ["Erydan"],
+      ["Piec"], ["Bliźnięta"], ["Żuraw"], ["Herkules"], ["Zegar"], ["Hydra"], ["Wąż Wodny"], ["Indianin"],
+      ["Jaszczurka"], ["Lew"], ["Mały Lew"], ["Zając"], ["Waga"], ["Wilk"], ["Ryś"], ["Lutnia"],
+      ["Góra Stołowa"], ["Mikroskop"], ["Jednorożec"], ["Mucha"], ["Węgielnica"], ["Oktant"], ["Wężownik"],
+      ["Orion"], ["Paw"], ["Pegaz"], ["Perseusz"], ["Feniks"], ["Malarz"], ["Ryby"], ["Ryba Południowa"],
+      ["Rufa"], ["Kompas"], ["Sieć"], ["Strzała"], ["Strzelec"], ["Skorpion"], ["Rzeźbiarz"], ["Tarcza"],
+      ["Wąż"], ["Sekstant"], ["Byk"], ["Luneta"], ["Trójkąt"], ["Trójkąt Południowy"], ["Tukan"],
+      ["Wielka Niedźwiedzica"], ["Mała Niedźwiedzica"], ["Żagiel"], ["Panna"], ["Ryba Latająca"], ["Lisek"]
+    ]
+  },
+  {
+    "id": "dinozaury",
+    "nazwa": "Dinozaury",
+    "kategoria": "kosmos i przyroda",
+    "trudnosc": 2,
+    "zlote": ["Teryzinozaur", "Amargazaur", "Kryolofozaur", "Mamenchizaur", "Celofyz"],
+    "odpowiedzi": [
+      ["Tyranozaur", "Tyrannosaurus", "Tyrannosaurus rex", "T-rex"], ["Triceratops"],
+      ["Stegozaur", "Stegosaurus"], ["Brachiozaur", "Brachiosaurus"], ["Diplodok", "Diplodocus"],
+      ["Welociraptor", "Velociraptor", "Raptor"], ["Allozaur", "Allosaurus"], ["Spinozaur", "Spinosaurus"],
+      ["Ankylozaur", "Ankylosaurus"], ["Parazaurolof", "Parasaurolophus"], ["Iguanodon"],
+      ["Pachycefalozaur", "Pachycephalosaurus"], ["Apatozaur", "Apatosaurus"], ["Brontozaur", "Brontosaurus"],
+      ["Gigantozaur", "Giganotosaurus"], ["Karnotaur", "Carnotaurus"], ["Dilofozaur", "Dilophosaurus"],
+      ["Kompsognat", "Compsognathus"], ["Archeopteryks", "Archaeopteryx"], ["Protoceratops"],
+      ["Owiraptor", "Oviraptor"], ["Gallimim", "Gallimimus"], ["Strutiomim", "Struthiomimus"],
+      ["Deinonych", "Deinonychus"], ["Utahraptor"], ["Argentynozaur", "Argentinosaurus"],
+      ["Kentrozaur", "Kentrosaurus"], ["Majazaura", "Maiasaura"], ["Edmontozaur", "Edmontosaurus"],
+      ["Koryzaur", "Corythosaurus"], ["Styrakozaur", "Styracosaurus"], ["Ceratozaur", "Ceratosaurus"],
+      ["Barionyks", "Baryonyx"], ["Teryzinozaur", "Therizinosaurus"], ["Megalozaur", "Megalosaurus"],
+      ["Plateozaur", "Plateosaurus"], ["Celofyz", "Coelophysis"], ["Herrerazaur", "Herrerasaurus"],
+      ["Eoraptor"], ["Amargazaur", "Amargasaurus"], ["Mikroraptor", "Microraptor"], ["Troodon"],
+      ["Albertozaur", "Albertosaurus"], ["Tarbozaur", "Tarbosaurus"], ["Kamarazaur", "Camarasaurus"],
+      ["Psitakozaur", "Psittacosaurus"], ["Lambeozaur", "Lambeosaurus"], ["Zaurolof", "Saurolophus"],
+      ["Nodozaur", "Nodosaurus"], ["Mamenchizaur", "Mamenchisaurus"], ["Dreadnoughtus"],
+      ["Kryolofozaur", "Cryolophosaurus"]
+    ]
+  },
+  {
+    "id": "grzyby",
+    "nazwa": "Grzyby (jadalne i trujące)",
+    "kategoria": "kosmos i przyroda",
+    "trudnosc": 2,
+    "zlote": ["Szmaciak gałęzisty", "Ozorek dębowy", "Płachetka zwyczajna", "Uszak bzowy", "Smardz"],
+    "odpowiedzi": [
+      ["Borowik szlachetny", "Prawdziwek", "Borowik"], ["Podgrzybek brunatny", "Podgrzybek"],
+      ["Koźlarz babka", "Koźlarz", "Kozak"], ["Koźlarz czerwony", "Czerwony kozak", "Osak"],
+      ["Maślak zwyczajny", "Maślak"], ["Kurka", "Pieprznik jadalny", "Kurki"], ["Rydz", "Rydze"],
+      ["Czubajka kania", "Kania", "Sowa"], ["Pieczarka", "Pieczarki"], ["Boczniak", "Boczniaki"],
+      ["Opieńka miodowa", "Opieńka", "Opieńki"], ["Gąska zielonka", "Zielonka"], ["Muchomor czerwony"],
+      ["Muchomor sromotnikowy", "Sromotnik"], ["Muchomor jadowity"], ["Muchomor plamisty"],
+      ["Muchomor czerwieniejący", "Czubajka czerwieniejąca"], ["Borowik szatański", "Szatan"],
+      ["Goryczak żółciowy", "Goryczak"], ["Piestrzenica kasztanowata", "Piestrzenica"], ["Smardz", "Smardze"],
+      ["Trufla", "Trufle"], ["Purchawka"], ["Czernidłak kołpakowaty", "Czernidłak"], ["Mleczaj"], ["Gołąbek"],
+      ["Lisówka pomarańczowa", "Lisówka"], ["Żółciak siarkowy", "Siarkowiec"], ["Ozorek dębowy"],
+      ["Szmaciak gałęzisty"], ["Twardnik japoński", "Shiitake"], ["Uszak bzowy", "Mun"], ["Zasłonak rudy"],
+      ["Strzępiak"], ["Krowiak podwinięty", "Krowiak"], ["Płachetka zwyczajna", "Płachetka"],
+      ["Gąska niekształtna"], ["Lejkówka"], ["Gołąbek zielonawy"], ["Hubiak pospolity", "Huba"],
+      ["Maślak sitarz", "Sitarz"], ["Borowik ceglastopory"], ["Podgrzybek złotawy"], ["Mleczaj rydz"]
+    ]
+  },
+  {
+    "id": "zwierzeta-morskie",
+    "nazwa": "Zwierzęta morskie",
+    "kategoria": "kosmos i przyroda",
+    "trudnosc": 1,
+    "zlote": ["Łodzik", "Strzykwa", "Diugoń", "Iglicznia", "Skrzydlica"],
+    "odpowiedzi": [
+      ["Rekin"], ["Wieloryb", "Wal"], ["Delfin"], ["Orka"], ["Foka"], ["Mors"], ["Lew morski"], ["Ośmiornica"],
+      ["Kałamarnica"], ["Mątwa"], ["Meduza"], ["Rozgwiazda"], ["Jeżowiec"], ["Krab"], ["Homar"], ["Langusta"],
+      ["Krewetka"], ["Ostryga"], ["Małż"], ["Omułek", "Mule"], ["Przegrzebek"], ["Ukwiał"], ["Koral"],
+      ["Gąbka"], ["Żółw morski"], ["Konik morski"], ["Płaszczka"], ["Manta"], ["Murena"],
+      ["Błazenek", "Ryba błazen"], ["Narwal"], ["Białucha", "Bieługa", "Beluga"], ["Diugoń"], ["Manat"],
+      ["Wydra morska"], ["Kaszalot"], ["Płetwal błękitny"], ["Humbak"], ["Tuńczyk"], ["Miecznik"],
+      ["Barakuda"], ["Strzykwa", "Ogórek morski"], ["Rozdymka"], ["Skrzydlica"], ["Żabnica"], ["Dorsz"],
+      ["Śledź"], ["Makrela"], ["Łosoś"], ["Flądra"], ["Sardynka"], ["Rekin wielorybi"], ["Żarłacz biały"],
+      ["Młot", "Rekin młot"], ["Ślimak morski"], ["Łodzik"], ["Pingwin"], ["Uchatka"], ["Słoń morski"],
+      ["Morświn"], ["Wąż morski"], ["Iglicznia"]
+    ]
+  },
+  {
+    "id": "rosliny-doniczkowe",
+    "nazwa": "Rośliny doniczkowe",
+    "kategoria": "kosmos i przyroda",
+    "trudnosc": 2,
+    "zlote": ["Ceropegia", "Fittonia", "Strelicja", "Sagowiec", "Hoja"],
+    "odpowiedzi": [
+      ["Fikus", "Figowiec benjamina"], ["Monstera"], ["Storczyk", "Orchidea", "Falenopsis"], ["Kaktus"],
+      ["Aloes", "Aloe vera"], ["Zamiokulkas"], ["Sansewieria", "Wężownica", "Język teściowej"],
+      ["Skrzydłokwiat", "Spatifyllum"], ["Paprotka", "Paproć", "Nefrolepis"], ["Dracena"], ["Juka"],
+      ["Zielistka", "Chlorofitum"], ["Bluszcz"], ["Epipremnum", "Scindapsus", "Potos"], ["Filodendron"],
+      ["Difenbachia"], ["Kalatea"], ["Maranta"], ["Pilea", "Pieniążek"],
+      ["Grubosz", "Drzewko szczęścia", "Drzewko pieniężne"], ["Begonia"], ["Fiołek afrykański", "Saintpaulia"],
+      ["Pelargonia", "Pelargonie"], ["Anturium", "Anthurium"], ["Grudnik", "Kaktus bożonarodzeniowy"],
+      ["Gwiazda betlejemska", "Poinsecja"], ["Hibiskus", "Ketmia"], ["Zwartnica", "Klivia", "Kliwia"],
+      ["Hoja", "Woskownik"], ["Peperomia"], ["Kroton"], ["Aglaonema"], ["Kalanchoe", "Żyworódka"],
+      ["Asparagus", "Szparag"], ["Cyklamen", "Fiołek alpejski"], ["Azalia"], ["Kawowiec"], ["Strelicja"],
+      ["Alokazja"], ["Areka", "Palma areka"], ["Sagowiec"], ["Trzykrotka", "Tradescancja"],
+      ["Eszeweria", "Echeveria"], ["Kalia", "Zantedeschia"], ["Hortensja"], ["Amarylis", "Hippeastrum"],
+      ["Fittonia"], ["Ceropegia"], ["Rapis", "Palma rapis"], ["Chamedorea"], ["Bananowiec"], ["Oliwka"],
+      ["Drzewko cytrynowe", "Cytryna"]
+    ]
+  }
+]

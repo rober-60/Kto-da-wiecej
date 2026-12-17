@@ -65,7 +65,8 @@ try {
   const notHost = await act(B, 'start');
   check(notHost.error, 'tylko gospodarz może zacząć');
 
-  await act(A, 'settings', { settings: { categories: ['geografia'] } });
+  // Złote mają własny scenariusz; tu sprawdzamy samą punktację za stawkę.
+  await act(A, 'settings', { settings: { categories: ['geografia'], golden: false } });
   await act(A, 'settings', { settings: { times: { answerPerItem: 6, turn: 99 } } });
   {
     const st = await until(A, (s) => s.settings.times.answerPerItem === 6);
@@ -195,6 +196,9 @@ try {
     const room = await emit(D, 'create', { token: D.token, nick: 'Dorota' });
     D.id = room.playerId;
     E.id = (await emit(E, 'join', { code: room.code, token: E.token, nick: 'Emil' })).playerId;
+    // Przejęcie istnieje tylko przy temacie z listą.
+    await act(D, 'settings', { settings: { openTopics: false } });
+    await until(D, (s) => s.settings.openTopics === false);
     await act(D, 'start');
     await until(D, (s) => s.phase === 'bidding');
     await act(D, 'bid', { amount: 19 });
@@ -281,6 +285,13 @@ try {
     await act(H, 'start');
     w = await until(H, (s) => s.phase === 'topic');
     check(!w.round.topic.otwarty && w.round.topic.nazwa !== 'Rzeczy w plecaku', 'tylko baza bez tematów otwartych: temat z listą');
+    await act(H, 'lobby');
+    await until(H, (s) => s.phase === 'lobby');
+    await act(H, 'settings', { settings: { openTopics: true, categories: ['imprezowe'] } });
+    await until(H, (s) => s.settings.openTopics && s.settings.categories.length === 1);
+    await act(H, 'start');
+    w = await until(H, (s) => s.phase === 'topic');
+    check(w.round.topic.otwarty && w.round.topic.kategoria === 'imprezowe', `temat otwarty z bazy: „${w.round.topic.nazwa}”`);
     H.socket.disconnect();
     I.socket.disconnect();
   }

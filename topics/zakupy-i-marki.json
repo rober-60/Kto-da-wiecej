@@ -1,0 +1,101 @@
+[
+  {
+    "id": "sieci-sklepow",
+    "nazwa": "Sieci sklepów w Polsce",
+    "kategoria": "zakupy i marki",
+    "trudnosc": 1,
+    "zlote": ["Duży Ben", "Freshmarket", "Homla", "Topaz", "Martes Sport"],
+    "odpowiedzi": [
+      ["Biedronka"], ["Lidl"], ["Żabka"], ["Kaufland"], ["Auchan"], ["Carrefour"], ["Netto"], ["Aldi"],
+      ["Dino"], ["Stokrotka"], ["Lewiatan"], ["Intermarché", "Intermarche"], ["Polomarket"], ["Społem"],
+      ["Delikatesy Centrum"], ["Freshmarket"], ["Rossmann"], ["Hebe"], ["Super-Pharm"], ["Douglas"],
+      ["Sephora"], ["Pepco"], ["Action"], ["KiK"], ["TEDi"], ["Media Markt"], ["RTV Euro AGD", "Euro RTV AGD"],
+      ["Media Expert"], ["Neonet"], ["x-kom"], ["Komputronik"], ["Empik"], ["Smyk"], ["Castorama"],
+      ["Leroy Merlin"], ["OBI"], ["Bricomarché"], ["Jysk"], ["IKEA"], ["Agata Meble", "Agata"],
+      ["Black Red White", "BRW"], ["Decathlon"], ["Intersport"], ["Martes Sport"], ["CCC"], ["Deichmann"],
+      ["Reserved"], ["H&M"], ["Zara"], ["Sinsay"], ["TK Maxx"], ["Makro"], ["Selgros"], ["Spar"], ["abc"],
+      ["Groszek"], ["Drogerie Natura", "Natura"], ["Mila"], ["Topaz"], ["Duży Ben"], ["Apart"], ["W.Kruk"],
+      ["Jula"], ["Primark"], ["Half Price"], ["Homla"], ["Komfort"], ["Dealz"]
+    ]
+  },
+  {
+    "id": "marki-odziezowe",
+    "nazwa": "Marki odzieżowe i obuwnicze",
+    "kategoria": "zakupy i marki",
+    "trudnosc": 1,
+    "zlote": ["Ryłko", "Napapijri", "Diverse", "Wojas", "Clarks"],
+    "odpowiedzi": [
+      ["Nike"], ["Adidas"], ["Puma"], ["Reebok"], ["New Balance"], ["Converse"], ["Vans"], ["Asics"], ["Fila"],
+      ["Under Armour"], ["The North Face", "North Face"], ["Columbia"], ["Levi's", "Levis"], ["Wrangler"],
+      ["Lee"], ["Diesel"], ["Tommy Hilfiger"], ["Calvin Klein"], ["Ralph Lauren"], ["Lacoste"],
+      ["Hugo Boss", "Boss"], ["Gucci"], ["Prada"], ["Louis Vuitton"], ["Chanel"], ["Versace"],
+      ["Armani", "Giorgio Armani"], ["Dolce & Gabbana", "Dolce Gabbana"], ["Balenciaga"], ["Burberry"],
+      ["Zara"], ["H&M"], ["Reserved"], ["Cropp"], ["House"], ["Mohito"], ["Sinsay"], ["Bershka"],
+      ["Pull&Bear", "Pull and Bear"], ["Stradivarius"], ["Mango"], ["Uniqlo"], ["Guess"], ["Timberland"],
+      ["Dr. Martens", "Martensy"], ["Clarks"], ["Crocs"], ["Ecco"], ["Geox"], ["Skechers"], ["Lasocki"],
+      ["Wojas"], ["Ryłko"], ["Gino Rossi"], ["Vistula"], ["Bytom"], ["Wólczanka"], ["4F"], ["Diverse"],
+      ["Big Star"], ["Superdry"], ["Carhartt"], ["Champion"], ["Ellesse"], ["Kappa"], ["Umbro"], ["Salomon"],
+      ["Patagonia"], ["Moncler"], ["Stone Island"], ["Off-White"], ["Supreme"], ["Jordan", "Air Jordan"],
+      ["Hollister"], ["Abercrombie & Fitch", "Abercrombie"], ["Napapijri"], ["Quiksilver"], ["Benetton"],
+      ["Mustang"]
+    ]
+  },
+  {
+    "id": "fast-foody",
+    "nazwa": "Sieci fast foodów i restauracji",
+    "kategoria": "zakupy i marki",
+    "trudnosc": 1,
+    "zlote": ["Manekin", "Pasibus", "Zapiecek", "Wingstop", "Coffeeheaven"],
+    "odpowiedzi": [
+      ["McDonald's", "McDonalds", "Mak"], ["KFC"], ["Burger King"], ["Subway"], ["Pizza Hut"],
+      ["Domino's", "Dominos"], ["Telepizza"], ["Da Grasso"], ["Max Premium Burgers", "Max"], ["Popeyes"],
+      ["Wendy's", "Wendys"], ["Taco Bell"], ["Starbucks"], ["Costa Coffee", "Costa"], ["Tim Hortons"],
+      ["Dunkin'", "Dunkin Donuts"], ["North Fish"], ["Sphinx"], ["Bobby Burger"], ["Pasibus"], ["Manekin"],
+      ["Five Guys"], ["Chipotle"], ["Papa John's", "Papa Johns"], ["Little Caesars"], ["Dairy Queen"],
+      ["Shake Shack"], ["In-N-Out"], ["Carl's Jr.", "Carls Jr"], ["Arby's"], ["Nando's"], ["Vapiano"],
+      ["Krispy Kreme"], ["Green Caffè Nero", "Green Caffe Nero"], ["Grycan"],
+      ["Pijalnia Czekolady Wedel", "Pijalnia Wedla"], ["Hard Rock Cafe"], ["TGI Friday's", "TGI Fridays"],
+      ["Amrit"], ["Salad Story"], ["Blikle"], ["Thai Wok"], ["Pizza Dominium"], ["Jollibee"], ["Wingstop"],
+      ["Coffeeheaven"], ["Columbus Coffee"], ["Zapiecek"], ["Olimp"], ["Wiejskie Jadło"]
+    ]
+  },
+  {
+    "id": "marki-piwa",
+    "nazwa": "Marki piwa",
+    "kategoria": "zakupy i marki",
+    "trudnosc": 2,
+    "zlote": ["Zwierzyniec", "Noteckie", "Primator", "Kingfisher", "Brok"],
+    "odpowiedzi": [
+      ["Tyskie"], ["Żywiec"], ["Lech"], ["Okocim"], ["Żubr"], ["Warka"], ["Perła"], ["Harnaś"], ["Kasztelan"],
+      ["Tatra"], ["Specjal"], ["Łomża"], ["Książęce"], ["Desperados"], ["Heineken"], ["Carlsberg"],
+      ["Budweiser"], ["Corona"], ["Guinness"], ["Pilsner Urquell"], ["Kozel"], ["Staropramen"],
+      ["Budweiser Budvar", "Budvar"], ["Stella Artois"], ["Leffe"], ["Hoegaarden"], ["Paulaner"], ["Erdinger"],
+      ["Warsteiner"], ["Beck's", "Becks"], ["Krombacher"], ["Bitburger"], ["Grolsch"], ["Amstel"], ["Tuborg"],
+      ["Kronenbourg"], ["Peroni"], ["Miller"], ["Coors"], ["Asahi"], ["Sapporo"], ["Tsingtao"], ["Kirin"],
+      ["Ciechan"], ["Fortuna"], ["Namysłów"], ["Brok"], ["Królewskie"], ["Wojak"], ["Piast"], ["Leżajsk"],
+      ["Kormoran"], ["Kuflowe Mocne"], ["Dębowe Mocne"], ["Redd's", "Redds"], ["Bosman"], ["Karmi"],
+      ["Złoty Bażant"], ["Raciborskie"], ["Zwierzyniec"], ["Noteckie"], ["Cornelius"], ["Primator"],
+      ["Kingfisher"], ["Efes"]
+    ]
+  },
+  {
+    "id": "slodycze-z-dziecinstwa",
+    "nazwa": "Słodycze z dzieciństwa",
+    "kategoria": "zakupy i marki",
+    "trudnosc": 1,
+    "zlote": ["Zozole", "Sezamki", "Tiki Taki", "Kukułki", "Wafle Andruty"],
+    "odpowiedzi": [
+      ["Ptasie Mleczko"], ["Prince Polo"], ["Grześki"], ["Kinder Niespodzianka", "Jajko niespodzianka"],
+      ["Kinder Bueno"], ["Mamba"], ["Chupa Chups"], ["Żelki Haribo", "Haribo"], ["Michałki"], ["Krówki"],
+      ["Kukułki"], ["Raczki"], ["Pawełek"], ["Delicje"], ["Jeżyki"], ["Kasztanki"], ["Torcik Wedlowski"],
+      ["Śliwka Nałęczowska"], ["Danusia"], ["Lion"], ["Snickers"], ["Mars"], ["Twix"], ["Bounty"],
+      ["Milky Way"], ["Kit Kat"], ["Toffifee"], ["Kinder Country"], ["Kinder Czekolada"], ["Pez"], ["Mentos"],
+      ["Tic Tac"], ["Oranżada w proszku"], ["Guma Donald", "Donald"], ["Guma Turbo", "Turbo"], ["Hubba Bubba"],
+      ["Princessa"], ["Knoppers"], ["Milka"], ["Kinder Joy"], ["Góralki"], ["Familijne"], ["Skittles"],
+      ["M&M's", "M&Ms"], ["Smarties"], ["Nutella"], ["Mieszanka Krakowska"], ["Irysy"], ["Zozole"],
+      ["Mieszanka Wedlowska"], ["Bajeczny"], ["3 Bit", "Trzy Bit"],
+      ["Kinder Mleczna Kanapka", "Mleczna kanapka"], ["Lizak Kojak", "Kojak"], ["Gumy kulki"], ["Tiki Taki"],
+      ["Kinder Delice"], ["Sezamki"], ["Chałwa"], ["Landrynki"], ["Wafle Andruty", "Andruty"]
+    ]
+  }
+]

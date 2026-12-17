@@ -1,0 +1,108 @@
+[
+  {
+    "id": "bogowie-i-boginie",
+    "nazwa": "Bogowie i boginie (greccy, rzymscy, nordyccy, egipscy)",
+    "kategoria": "historia i mitologia",
+    "trudnosc": 2,
+    "zlote": ["Tyche", "Idunn", "Chnum", "Heimdall", "Westa"],
+    "odpowiedzi": [
+      ["Zeus"], ["Hera"], ["Posejdon", "Posejdonie"], ["Hades"], ["Atena", "Pallas Atena", "Athena"],
+      ["Apollo", "Apollon"], ["Artemida"], ["Afrodyta"], ["Ares"], ["Hefajstos"], ["Hermes"], ["Dionizos"],
+      ["Demeter"], ["Hestia"], ["Persefona"], ["Eros"], ["Nike"], ["Gaja", "Gea"], ["Uranos"], ["Kronos"],
+      ["Rea"], ["Hekate"], ["Pan"], ["Helios"], ["Selene"], ["Eos"], ["Nemezis"], ["Tyche"], ["Hypnos"],
+      ["Tanatos"], ["Morfeusz"], ["Iris"], ["Prometeusz"], ["Atlas"], ["Jowisz"], ["Junona"], ["Neptun"],
+      ["Pluton"], ["Minerwa"], ["Wenus"], ["Mars"], ["Wulkan"], ["Merkury"], ["Bachus", "Bakchus"], ["Ceres"],
+      ["Westa"], ["Diana"], ["Kupidyn", "Amor"], ["Janus"], ["Saturn"], ["Fortuna"], ["Aurora"], ["Faun"],
+      ["Sol"], ["Odyn", "Odin", "Wotan"], ["Thor", "Tor"], ["Loki"], ["Frigg", "Frigga"], ["Freja", "Freya"],
+      ["Frey", "Freyr"], ["Baldur", "Balder"], ["Heimdall"], ["Tyr"], ["Hel"], ["Njord", "Njörðr"], ["Idunn"],
+      ["Bragi"], ["Sif"], ["Widar", "Vidar"], ["Ra", "Re"], ["Ozyrys", "Osiris"], ["Izyda", "Isis"], ["Horus"],
+      ["Set", "Seth"], ["Anubis"], ["Thot", "Toth"], ["Ptah"], ["Amon", "Amun", "Amon-Ra"], ["Bastet", "Bast"],
+      ["Sachmet", "Sekhmet"], ["Hathor"], ["Neftyda"], ["Sobek"], ["Atum"], ["Maat"], ["Chnum"], ["Aton"],
+      ["Geb"], ["Nut"], ["Szu"], ["Tefnut"]
+    ]
+  },
+  {
+    "id": "cesarze-rzymscy",
+    "nazwa": "Cesarze rzymscy",
+    "kategoria": "historia i mitologia",
+    "trudnosc": 3,
+    "zlote": ["Pertynaks", "Jowian", "Didiusz Julianus", "Filip Arab", "Romulus Augustulus"],
+    "odpowiedzi": [
+      ["Oktawian August", "August", "Oktawian", "Augustus"], ["Tyberiusz"], ["Kaligula", "Caligula"],
+      ["Klaudiusz"], ["Neron", "Nero"], ["Galba"], ["Otton", "Othon"], ["Witeliusz"], ["Wespazjan"], ["Tytus"],
+      ["Domicjan"], ["Nerwa"], ["Trajan"], ["Hadrian"], ["Antoninus Pius"],
+      ["Marek Aureliusz", "Marcus Aurelius"], ["Lucjusz Werus"], ["Kommodus", "Commodus"], ["Pertynaks"],
+      ["Didiusz Julianus"], ["Septymiusz Sewer"], ["Karakalla", "Caracalla"], ["Geta"], ["Makrynus"],
+      ["Heliogabal", "Elagabal"], ["Aleksander Sewer"], ["Maksymin Trak"], ["Gordian III"], ["Filip Arab"],
+      ["Decjusz"], ["Walerian"], ["Galien"], ["Klaudiusz II Gocki", "Klaudiusz Gocki"], ["Aurelian"],
+      ["Probus"], ["Dioklecjan"], ["Maksymian"], ["Konstancjusz Chlorus"], ["Galeriusz"],
+      ["Konstantyn Wielki", "Konstantyn I", "Konstantyn"], ["Konstancjusz II"], ["Julian Apostata", "Julian"],
+      ["Jowian"], ["Walentynian I", "Walentynian"], ["Walens"], ["Gracjan"],
+      ["Teodozjusz Wielki", "Teodozjusz I", "Teodozjusz"], ["Honoriusz"], ["Arkadiusz"],
+      ["Romulus Augustulus"], ["Justynian Wielki", "Justynian I", "Justynian"]
+    ]
+  },
+  {
+    "id": "bitwy-polski",
+    "nazwa": "Bitwy w historii Polski",
+    "kategoria": "historia i mitologia",
+    "trudnosc": 2,
+    "zlote": ["Hodów", "Obertyn", "Trzciana", "Kostiuchnówka", "Iganie"],
+    "odpowiedzi": [
+      ["Grunwald", "Bitwa pod Grunwaldem"], ["Cedynia"], ["Psie Pole"], ["Legnica", "Bitwa pod Legnicą"],
+      ["Płowce"], ["Warna"], ["Orsza"], ["Obertyn"], ["Byczyna"], ["Kircholm"], ["Kłuszyn"], ["Cecora"],
+      ["Chocim"], ["Beresteczko"], ["Batoh"], ["Wiedeń", "Odsiecz wiedeńska", "Bitwa pod Wiedniem"],
+      ["Parkany"], ["Oliwa"], ["Trzciana"], ["Gniew"], ["Hodów"], ["Zbaraż"],
+      ["Jasna Góra", "Obrona Jasnej Góry"], ["Racławice"], ["Maciejowice"], ["Szczekociny"], ["Somosierra"],
+      ["Raszyn"], ["Olszynka Grochowska", "Grochów"], ["Stoczek"], ["Ostrołęka"], ["Iganie"], ["Rokitna"],
+      ["Kostiuchnówka"], ["Bitwa Warszawska", "Cud nad Wisłą"], ["Komarów"], ["Bitwa nad Niemnem", "Niemen"],
+      ["Westerplatte"], ["Wizna"], ["Mokra"], ["Mława"], ["Bzura", "Bitwa nad Bzurą"], ["Kock"],
+      ["Tomaszów Lubelski"], ["Obrona Warszawy"], ["Narwik"], ["Bitwa o Anglię"], ["Tobruk"],
+      ["Monte Cassino"], ["Lenino"], ["Falaise"], ["Arnhem"], ["Wał Pomorski"], ["Kołobrzeg"], ["Budziszyn"],
+      ["Ankona"], ["Bolonia"]
+    ]
+  },
+  {
+    "id": "wynalazki",
+    "nazwa": "Wynalazki, które zmieniły świat",
+    "kategoria": "historia i mitologia",
+    "trudnosc": 1,
+    "zlote": ["Piorunochron", "Barometr", "Kamizelka kuloodporna", "Lampa naftowa", "Wycieraczki samochodowe"],
+    "odpowiedzi": [
+      ["Koło"], ["Pismo"], ["Druk", "Prasa drukarska"], ["Papier"], ["Proch", "Proch strzelniczy"], ["Kompas"],
+      ["Zegar"], ["Zegar mechaniczny"], ["Okulary"], ["Teleskop", "Luneta"], ["Mikroskop"], ["Maszyna parowa"],
+      ["Żarówka"], ["Telefon"], ["Telegraf"], ["Radio"], ["Telewizja", "Telewizor"], ["Komputer"],
+      ["Internet"], ["Samochód"], ["Samolot"], ["Rower"], ["Lokomotywa", "Kolej"], ["Silnik spalinowy"],
+      ["Bateria", "Ogniwo"], ["Prądnica"], ["Szczepionka"], ["Penicylina", "Antybiotyk"],
+      ["Aparat fotograficzny"], ["Kinematograf", "Kino"], ["Lodówka"], ["Pralka"], ["Tranzystor"], ["Laser"],
+      ["GPS"], ["Smartfon"], ["Telefon komórkowy"], ["Plastik", "Tworzywa sztuczne"], ["Beton"], ["Szkło"],
+      ["Pług"], ["Wiatrak"], ["Młyn wodny"], ["Pieniądz"], ["Dynamit"], ["Lampa naftowa"],
+      ["Rentgen", "Promienie rentgenowskie"], ["Satelita"], ["Rakieta"], ["Fonograf"], ["Gramofon"],
+      ["Maszyna do pisania"], ["Kamizelka kuloodporna"], ["Klimatyzacja"], ["Znieczulenie"], ["Insulina"],
+      ["Mikrofalówka"], ["Silnik elektryczny"], ["Akwedukt"], ["Nawigacja satelitarna", "Nawigacja"],
+      ["Elektrownia jądrowa"], ["Spadochron"], ["Termometr"], ["Barometr"], ["Gaśnica"], ["Piorunochron"],
+      ["Konserwy"], ["Pasteryzacja"], ["Rozrusznik serca"], ["Wycieraczki samochodowe"]
+    ]
+  },
+  {
+    "id": "starozytne-cywilizacje",
+    "nazwa": "Starożytne cywilizacje i ludy",
+    "kategoria": "historia i mitologia",
+    "trudnosc": 2,
+    "zlote": ["Elamici", "Nabatejczycy", "Urartyjczycy", "Hurryci", "Aksum"],
+    "odpowiedzi": [
+      ["Egipcjanie", "Starożytny Egipt", "Egipt"], ["Sumerowie", "Sumer"],
+      ["Babilończycy", "Babilonia", "Babilon"], ["Asyryjczycy", "Asyria"], ["Akadyjczycy", "Akad"], ["Hetyci"],
+      ["Fenicjanie"], ["Persowie", "Persja"], ["Grecy", "Starożytna Grecja", "Hellenowie"],
+      ["Rzymianie", "Starożytny Rzym", "Rzym"], ["Etruskowie"], ["Celtowie"], ["Germanie"], ["Galowie"],
+      ["Słowianie"], ["Scytowie"], ["Kartagińczycy", "Kartagina"], ["Minojczycy", "Kreta minojska"],
+      ["Mykeńczycy"], ["Izraelici", "Hebrajczycy"], ["Filistyni"], ["Medowie"], ["Chaldejczycy"],
+      ["Majowie", "Maja"], ["Aztekowie"], ["Inkowie", "Inka"], ["Olmekowie"], ["Toltekowie"], ["Nazca"],
+      ["Moche"], ["Starożytne Chiny", "Chińczycy"], ["Cywilizacja doliny Indusu", "Harappa"],
+      ["Nubijczycy", "Kusz"], ["Aksum"], ["Hunowie"], ["Wandalowie"], ["Goci"], ["Wizygoci"], ["Ostrogoci"],
+      ["Partowie"], ["Lidyjczycy"], ["Frygijczycy"], ["Trakowie"], ["Dakowie"], ["Ilirowie"], ["Sabinowie"],
+      ["Latynowie"], ["Samnici"], ["Amoryci"], ["Elamici"], ["Hurryci"], ["Urartyjczycy", "Urartu"],
+      ["Kananejczycy"], ["Aramejczycy"], ["Nabatejczycy"], ["Sarmaci"]
+    ]
+  }
+]

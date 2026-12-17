@@ -1,0 +1,58 @@
+[
+  {
+    "id": "rzeczy-zolte",
+    "nazwa": "Rzeczy żółte",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "rzeczy-w-kieszeni",
+    "nazwa": "Rzeczy, które mieszczą się w kieszeni",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "rzeczy-z-kolami",
+    "nazwa": "Rzeczy, które mają koła",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "wymowki-spoznienie",
+    "nazwa": "Wymówki na spóźnienie",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "co-mowi-mama",
+    "nazwa": "Rzeczy, które mówi mama",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "nudny-wyklad",
+    "nazwa": "Rzeczy, które robisz na nudnym wykładzie",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  },
+  {
+    "id": "smieszne-slowa",
+    "nazwa": "Słowa, które brzmią śmiesznie",
+    "kategoria": "imprezowe",
+    "trudnosc": 1,
+    "otwarty": true,
+    "odpowiedzi": []
+  }
+]

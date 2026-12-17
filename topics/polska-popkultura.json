@@ -1,0 +1,104 @@
+[
+  {
+    "id": "youtuberzy-i-streamerzy",
+    "nazwa": "Polscy youtuberzy i streamerzy",
+    "kategoria": "polska popkultura",
+    "trudnosc": 2,
+    "zlote": ["MrDzinold", "Nervarien", "Cyber Marian", "Abstrachuje", "Rafatus"],
+    "odpowiedzi": [
+      ["Friz", "Karol Wiśniewski"], ["Wersow", "Weronika Sowa"], ["ReZi", "Remigiusz Wierzgoń"], ["Blowek"],
+      ["Stuu", "Stuart Burton"], ["Sylwester Wardęga", "Wardęga"], ["Gimper"], ["Izak", "Piotr Skowyrski"],
+      ["Kuba Klawiter", "Klawiter"], ["Krzysztof Gonciarz", "Gonciarz"], ["Lekko Stronniczy"], ["Mandzio"],
+      ["Kubson"], ["Xayoo"], ["Lord Kruszwil", "Kruszwil"], ["Major Suchodolski", "Wojciech Suchodolski"],
+      ["Magical", "Daniel Magical"], ["Boxdel", "Michał Baron"], ["Książulo"], ["Budda", "Kamil Labudda"],
+      ["Rafatus"], ["Abstrachuje"], ["Marcin Dubiel", "Dubiel"], ["Natsu"], ["Lexy Chaplin"],
+      ["Maffashion", "Julia Kuczyńska"], ["Red Lipstick Monster"], ["Doniu"], ["Cyber Marian"],
+      ["Tiger Bonzo"], ["Wojtek Gola", "Gola"], ["Saszan"], ["MrDzinold"], ["Ekipa"], ["Sylwia Lipka"],
+      ["Mamiko"], ["Abus", "Dominik Abus"], ["Rojo"], ["Nervarien"]
+    ]
+  },
+  {
+    "id": "programy-tv",
+    "nazwa": "Programy telewizyjne w Polsce",
+    "kategoria": "polska popkultura",
+    "trudnosc": 1,
+    "zlote": ["Va banque", "Śpiewające fortepiany", "Załóż się", "Domowe przedszkole", "Gilotyna"],
+    "odpowiedzi": [
+      ["Familiada"], ["Jaka to melodia?", "Jaka to melodia"], ["Koło fortuny"], ["Milionerzy"],
+      ["Taniec z gwiazdami"], ["Mam talent!", "Mam talent"], ["Must Be the Music"],
+      ["The Voice of Poland", "The Voice"], ["X Factor"], ["Idol"], ["Top Model"], ["MasterChef"],
+      ["Hell's Kitchen"], ["Kuchenne rewolucje"], ["Big Brother"], ["Agent"], ["Rolnik szuka żony"],
+      ["Sanatorium miłości"], ["Ślub od pierwszego wejrzenia"], ["Love Island"], ["Hotel Paradise"],
+      ["Azja Express"], ["Nasz nowy dom"], ["Teleexpress"], ["Wiadomości"], ["Fakty"], ["Wydarzenia"],
+      ["Panorama"], ["Dzień dobry TVN"], ["Pytanie na śniadanie"], ["Kawa czy herbata?", "Kawa czy herbata"],
+      ["Teleranek"], ["Domowe przedszkole"], ["Ziarno"], ["Kuba Wojewódzki"], ["Szymon Majewski Show"],
+      ["Szansa na sukces"], ["Randka w ciemno"], ["Śpiewające fortepiany"], ["Postaw na milion"],
+      ["Jeden z dziesięciu", "1 z 10"], ["Va banque"], ["Wielka gra"], ["Awantura o kasę"],
+      ["Twoja twarz brzmi znajomo"], ["Dance Dance Dance"], ["Kocham cię, Polsko!", "Kocham cię Polsko"],
+      ["Sprawa dla reportera"], ["Uwaga!", "Uwaga"], ["Ugotowani"], ["Perfekcyjna pani domu"],
+      ["Projekt Lady"], ["Gogglebox"], ["Kropka nad i"], ["W11"], ["Detektywi"], ["Trudne sprawy"],
+      ["Ukryta prawda"], ["Sędzia Anna Maria Wesołowska"], ["Rozmowy w toku"], ["Dlaczego ja?", "Dlaczego ja"],
+      ["Dobranocka"], ["Wieczorynka"], ["Gra w ciemno"], ["Gilotyna"], ["Załóż się"], ["Fort Boyard"],
+      ["Ninja Warrior Polska", "Ninja Warrior"], ["Starcie cukierników"]
+    ]
+  },
+  {
+    "id": "disco-polo",
+    "nazwa": "Wykonawcy disco polo",
+    "kategoria": "polska popkultura",
+    "trudnosc": 2,
+    "zlote": ["Defis", "Jorrgus", "Toples", "Czadoman", "Mejk"],
+    "odpowiedzi": [
+      ["Zenek Martyniuk", "Zenon Martyniuk"], ["Akcent"], ["Boys"], ["Weekend"], ["Classic"], ["Bayer Full"],
+      ["Top One"], ["Milano"], ["Masters"], ["Skaner"], ["Shazza"], ["Mig"], ["Defis"], ["Piękni i Młodzi"],
+      ["Jorrgus"], ["Toples"], ["After Party"], ["Cliver"], ["Power Play"], ["Fanatic"], ["Playboys"],
+      ["Sławomir"], ["Ronnie Ferrari"], ["Tomasz Niecik"], ["Marcin Siegieńczuk"],
+      ["Long & Junior", "Long and Junior"], ["Discoboys"], ["Andre"], ["Mejk"], ["Kordian"], ["Łobuzy"],
+      ["Freaky Boys"], ["Czadoman"], ["Daj To Głośniej"]
+    ]
+  },
+  {
+    "id": "kabarety-i-komicy",
+    "nazwa": "Polskie kabarety i komicy",
+    "kategoria": "polska popkultura",
+    "trudnosc": 2,
+    "zlote": ["Kabaret Czesuaf", "Kabaret Kałamarz", "Kabaret Koń Polski", "Kabaret DNO", "Kabaret Tey"],
+    "odpowiedzi": [
+      ["Kabaret Moralnego Niepokoju", "Moralnego Niepokoju", "KMN"],
+      ["Kabaret Młodych Panów", "Młodych Panów", "KMP"], ["Kabaret Neo-Nówka", "Neo-Nówka"],
+      ["Kabaret Ani Mru-Mru", "Ani Mru-Mru"], ["Kabaret Smile", "Smile"],
+      ["Kabaret Skeczów Męczących", "Skeczów Męczących", "KSM"], ["Kabaret Hrabi", "Hrabi"],
+      ["Kabaret Paranienormalni", "Paranienormalni"], ["Kabaret Limo", "Limo"],
+      ["Formacja Chatelet", "Chatelet"], ["Kabaret pod Wyrwigroszem", "Pod Wyrwigroszem"],
+      ["Kabaret Starszych Panów", "Starszych Panów"], ["Kabaret Tey", "Tey"], ["Kabaret Dudek", "Dudek"],
+      ["Kabaret Otto", "Otto"], ["Grupa MoCarta", "MoCarta"], ["Kabaret Jurki", "Jurki"],
+      ["Łowcy.B", "Kabaret Łowcy.B"], ["Kabaret Mumio", "Mumio"], ["Kabaret Nowaki", "Nowaki"],
+      ["Kabaret Czesuaf", "Czesuaf"], ["Kabaret DNO", "DNO"], ["Piwnica pod Baranami"],
+      ["Kabaret Koń Polski", "Koń Polski"], ["Kabaret Kałamarz", "Kałamarz"], ["Abelard Giza", "Giza"],
+      ["Rafał Pacześ", "Pacześ"], ["Katarzyna Piasecka"], ["Antoni Syrek-Dąbrowski"],
+      ["Jerzy Kryszak", "Kryszak"], ["Jan Pietrzak", "Pietrzak"], ["Zenon Laskowik", "Laskowik"],
+      ["Bohdan Smoleń", "Smoleń"], ["Marcin Daniec", "Daniec"], ["Krzysztof Materna"], ["Wojciech Mann"],
+      ["Szymon Majewski"], ["Robert Górski"], ["Artur Andrus", "Andrus"], ["Mateusz Socha"],
+      ["Kacper Ruciński"], ["Karol Kopiec"], ["Bartosz Zalewski"], ["Michał Leja"],
+      ["Kabaret Słuchajcie", "Słuchajcie"], ["Kabaret Ciach", "Ciach"]
+    ]
+  },
+  {
+    "id": "skrotowce",
+    "nazwa": "Polskie skrótowce (PKP, ZUS…)",
+    "kategoria": "polska popkultura",
+    "trudnosc": 1,
+    "zlote": ["GDDKiA", "UDT", "KRRiT", "PTTK", "KRUS"],
+    "odpowiedzi": [
+      ["PKP"], ["ZUS"], ["PKS"], ["NFZ"], ["PZU"], ["PKO"], ["NBP"], ["GUS"], ["NIK"], ["IPN"], ["ABW"],
+      ["CBA"], ["CBŚ"], ["PSL"], ["PiS"], ["PO"], ["SLD"], ["PZPN"], ["PAN"], ["PAP"], ["PKN"], ["MPK"],
+      ["PWN"], ["PRL"], ["PZPR"], ["KRRiT"], ["TVP"], ["US"], ["UOKiK"], ["KNF"], ["GDDKiA"], ["KRUS"],
+      ["PIP"], ["PIT"], ["NIP"], ["PESEL"], ["REGON"], ["KRS"], ["RP"], ["MSZ"], ["MON"], ["MSWiA"], ["MEN"],
+      ["ONZ"], ["UE"], ["AGH"], ["UW"], ["UJ"], ["SGH"], ["KUL"], ["WAT"], ["AWF"], ["ASP"], ["SOR"], ["OIOM"],
+      ["BHP"], ["GOPR"], ["TOPR"], ["WOPR"], ["PSP"], ["OSP"], ["SKM"], ["WKD"], ["PGE"], ["PGNiG"], ["KGHM"],
+      ["PTTK"], ["ZHP"], ["ZHR"], ["WOŚP"], ["GIS"], ["BIK"], ["CBOS"], ["RODO"], ["PKD"], ["OC"], ["AC"],
+      ["NNW"], ["SN"], ["TK"], ["NSA"], ["WSA"], ["PZW"], ["ZOZ"], ["PKW"], ["UKE"], ["URE"], ["UDT"], ["ZTM"],
+      ["PIG"], ["MZD"], ["SANEPID", "Sanepid"], ["KPRM"], ["BOR"], ["SOP"], ["CBŚP"]
+    ]
+  }
+]

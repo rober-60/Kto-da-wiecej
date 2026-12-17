@@ -1,0 +1,102 @@
+[
+  {
+    "id": "choroby",
+    "nazwa": "Choroby",
+    "kategoria": "ciało i zdrowie",
+    "trudnosc": 1,
+    "zlote": ["Szkorbut", "Krzywica", "Owsica", "Trąd", "Krztusiec"],
+    "odpowiedzi": [
+      ["Grypa"], ["Przeziębienie"], ["Angina"], ["Zapalenie płuc"], ["Astma"], ["Cukrzyca"], ["Nadciśnienie"],
+      ["Zawał serca", "Zawał"], ["Udar mózgu", "Udar"], ["Nowotwór", "Rak"], ["Białaczka"], ["Gruźlica"],
+      ["Ospa wietrzna", "Ospa"], ["Odra"], ["Świnka"], ["Różyczka"], ["Krztusiec"], ["Szkarlatyna", "Płonica"],
+      ["Błonica"], ["Tężec"], ["Polio", "Choroba Heinego-Medina"], ["Wścieklizna"], ["Malaria"], ["Cholera"],
+      ["Dżuma"], ["Tyfus"], ["Dur brzuszny"], ["AIDS", "HIV"], ["Żółtaczka", "WZW", "Zapalenie wątroby"],
+      ["Borelioza"], ["Kleszczowe zapalenie mózgu"], ["COVID-19", "Covid", "Koronawirus"],
+      ["Choroba Alzheimera", "Alzheimer"], ["Choroba Parkinsona", "Parkinson"], ["Stwardnienie rozsiane"],
+      ["Padaczka", "Epilepsja"], ["Migrena"], ["Depresja"], ["Schizofrenia"], ["Anemia", "Niedokrwistość"],
+      ["Osteoporoza"], ["Reumatyzm", "Reumatoidalne zapalenie stawów"], ["Dna moczanowa", "Dna"],
+      ["Łuszczyca"], ["Atopowe zapalenie skóry", "AZS"], ["Trądzik"], ["Alergia"], ["Celiakia"],
+      ["Wrzody żołądka"], ["Zapalenie wyrostka robaczkowego", "Zapalenie wyrostka"], ["Kamica nerkowa"],
+      ["Jaskra"], ["Zaćma"], ["Zapalenie ucha"], ["Zapalenie zatok"], ["Mononukleoza"], ["Grzybica"],
+      ["Półpasiec"], ["Opryszczka"], ["Sepsa"], ["Trąd"], ["Ebola"], ["Hemofilia"],
+      ["Zapalenie opon mózgowych"], ["Szkorbut"], ["Krzywica"], ["Zapalenie oskrzeli"], ["Zapalenie spojówek"],
+      ["Owsica"], ["Świerzb"], ["Wszawica"], ["Niedoczynność tarczycy"], ["Nadczynność tarczycy"],
+      ["Miażdżyca"], ["Żylaki"], ["Bulimia"], ["Anoreksja"]
+    ]
+  },
+  {
+    "id": "kosci-i-miesnie",
+    "nazwa": "Kości i mięśnie",
+    "kategoria": "ciało i zdrowie",
+    "trudnosc": 3,
+    "zlote": ["Strzemiączko", "Kość gnykowa", "Mięsień krawiecki", "Kość sitowa", "Żwacz"],
+    "odpowiedzi": [
+      ["Czaszka"], ["Żuchwa"], ["Szczęka"], ["Kręgosłup"], ["Kręg", "Kręgi"], ["Żebro", "Żebra"], ["Mostek"],
+      ["Obojczyk"], ["Łopatka"], ["Kość ramienna", "Ramienna"], ["Kość promieniowa", "Promieniowa"],
+      ["Kość łokciowa", "Łokciowa"], ["Kości nadgarstka"], ["Paliczki", "Paliczek"], ["Miednica"],
+      ["Kość krzyżowa", "Krzyżowa"], ["Kość ogonowa", "Ogonowa"], ["Kość udowa", "Udowa"], ["Rzepka"],
+      ["Kość piszczelowa", "Piszczel"], ["Kość strzałkowa", "Strzałka"], ["Kość piętowa", "Piętowa"],
+      ["Kość skokowa", "Skokowa"], ["Kości śródstopia"], ["Kości śródręcza"], ["Kość gnykowa", "Gnykowa"],
+      ["Kowadełko"], ["Młoteczek"], ["Strzemiączko"], ["Kość łódeczkowata"], ["Kość klinowa"], ["Kość sitowa"],
+      ["Kość jarzmowa", "Jarzmowa"], ["Kość ciemieniowa"], ["Kość potyliczna"], ["Kość czołowa"],
+      ["Kość skroniowa"], ["Kość biodrowa"], ["Biceps", "Mięsień dwugłowy ramienia"],
+      ["Triceps", "Mięsień trójgłowy ramienia"], ["Mięsień czworogłowy uda", "Czworogłowy", "Quadriceps"],
+      ["Mięsień dwugłowy uda", "Dwugłowy uda"], ["Mięsień brzuchaty łydki", "Brzuchaty łydki"],
+      ["Mięsień płaszczkowaty"], ["Mięsień naramienny", "Naramienny", "Barki"],
+      ["Mięsień piersiowy większy", "Piersiowy", "Klatka"],
+      ["Mięsień najszerszy grzbietu", "Najszerszy grzbietu"],
+      ["Mięsień czworoboczny", "Czworoboczny", "Kaptur"], ["Mięsień prosty brzucha", "Prosty brzucha"],
+      ["Mięśnie skośne brzucha", "Skośne brzucha"], ["Mięsień pośladkowy wielki", "Pośladkowy"], ["Przepona"],
+      ["Mięsień sercowy"], ["Mięsień mostkowo-obojczykowo-sutkowy"], ["Mięsień krawiecki", "Krawiecki"],
+      ["Żwacz", "Mięsień żwacz"], ["Mięsień okrężny oka"], ["Mięsień okrężny ust"],
+      ["Mięsień przywodziciel", "Przywodziciel"], ["Mięsień zębaty przedni", "Zębaty"],
+      ["Mięsień piszczelowy przedni"]
+    ]
+  },
+  {
+    "id": "cwiczenia-silownia",
+    "nazwa": "Ćwiczenia na siłowni",
+    "kategoria": "ciało i zdrowie",
+    "trudnosc": 2,
+    "zlote": ["Allahy", "Modlitewnik", "Arnoldki", "Spacer farmera", "Pullover"],
+    "odpowiedzi": [
+      ["Przysiad", "Przysiady", "Squat"], ["Martwy ciąg", "Deadlift"],
+      ["Wyciskanie na ławce", "Wyciskanie sztangi leżąc", "Bench press"],
+      ["Podciąganie", "Podciąganie na drążku"], ["Pompki"], ["Dipy", "Pompki na poręczach"],
+      ["Wiosłowanie sztangą"], ["Wyciskanie żołnierskie", "Wyciskanie nad głowę", "Overhead press"],
+      ["Uginanie ramion ze sztangą", "Uginanie ramion"], ["Wyciskanie francuskie", "Francuskie wyciskanie"],
+      ["Wykroki", "Zakroki"], ["Hip thrust", "Unoszenie bioder"], ["Plank", "Deska"], ["Brzuszki"],
+      ["Spięcia brzucha"], ["Unoszenie nóg"], ["Rozpiętki"], ["Ściąganie drążka", "Ściąganie drążka wyciągu"],
+      ["Wiosłowanie hantlem"], ["Wznosy bokiem", "Unoszenie hantli bokiem"], ["Szrugsy", "Szrugi"],
+      ["Wspięcia na palce"], ["Prostowanie nóg na maszynie"], ["Uginanie nóg na maszynie"],
+      ["Wypychanie nóg", "Leg press", "Suwnica"], ["Burpees", "Burpee"], ["Pajacyki"], ["Skakanka"],
+      ["Bieżnia"], ["Rowerek", "Rower stacjonarny"], ["Orbitrek"], ["Wioślarz", "Ergometr wioślarski"],
+      ["Swing kettlebell", "Swing"], ["Przysiad goblet", "Goblet squat"], ["Przysiad bułgarski"],
+      ["Face pull"], ["Arnoldki"], ["Skłony good morning", "Good morning"], ["Rwanie"], ["Podrzut"],
+      ["Zarzut"], ["Wspinaczka", "Mountain climbers"], ["Russian twist", "Rosyjski skręt"], ["Superman"],
+      ["Allahy"], ["Pullover"], ["Modlitewnik"], ["Przysiad przedni", "Front squat"],
+      ["Martwy ciąg rumuński", "Rumuński martwy ciąg"], ["Spacer farmera", "Farmer walk"],
+      ["Wyciskanie hantli"]
+    ]
+  },
+  {
+    "id": "fobie",
+    "nazwa": "Fobie",
+    "kategoria": "ciało i zdrowie",
+    "trudnosc": 3,
+    "zlote": ["Hipopotomonstroseskwipedaliofobia", "Paraskewidekatriafobia", "Gefyrofobia", "Anuptafobia", "Nomofobia"],
+    "odpowiedzi": [
+      ["Arachnofobia"], ["Klaustrofobia"], ["Agorafobia"], ["Akrofobia"], ["Aerofobia", "Awiofobia"],
+      ["Hydrofobia"], ["Nyktofobia"], ["Glossofobia"], ["Trypofobia"], ["Koulrofobia"], ["Ofidiofobia"],
+      ["Kynofobia", "Cynofobia"], ["Ailurofobia"], ["Entomofobia"], ["Hemofobia"], ["Trypanofobia"],
+      ["Nekrofobia"], ["Tanatofobia"], ["Dentofobia"], ["Emetofobia"], ["Socjofobia", "Fobia społeczna"],
+      ["Ksenofobia"], ["Homofobia"], ["Mizofobia"], ["Astrafobia"], ["Talasofobia"], ["Batofobia"],
+      ["Gefyrofobia"], ["Triskaidekafobia"], ["Paraskewidekatriafobia"], ["Nomofobia"], ["Ornitofobia"],
+      ["Musofobia"], ["Apifobia"], ["Pirofobia"], ["Amaksofobia"], ["Hipopotomonstroseskwipedaliofobia"],
+      ["Gerontofobia"], ["Androfobia"], ["Gynofobia"], ["Fobofobia"], ["Atychifobia"],
+      ["Autofobia", "Monofobia"], ["Kancerofobia"], ["Achluofobia"], ["Somnifobia"], ["Chronofobia"],
+      ["Erytrofobia"], ["Herpetofobia"], ["Iatrofobia"], ["Pedofobia"], ["Anuptafobia"], ["Filofobia"],
+      ["Bakteriofobia"]
+    ]
+  }
+]

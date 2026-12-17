@@ -1,0 +1,25 @@
+[
+  {
+    "id": "jezyki-swiata",
+    "nazwa": "Języki świata",
+    "kategoria": "język i słowa",
+    "trudnosc": 1,
+    "zlote": ["Retoromański", "Farerski", "Keczua", "Łużycki", "Guarani"],
+    "odpowiedzi": [
+      ["Polski"], ["Angielski"], ["Niemiecki"], ["Francuski"], ["Hiszpański"], ["Włoski"], ["Portugalski"],
+      ["Rosyjski"], ["Ukraiński"], ["Białoruski"], ["Czeski"], ["Słowacki"], ["Słoweński"], ["Chorwacki"],
+      ["Serbski"], ["Bośniacki"], ["Bułgarski"], ["Macedoński"], ["Rumuński"], ["Węgierski"], ["Fiński"],
+      ["Estoński"], ["Łotewski"], ["Litewski"], ["Szwedzki"], ["Norweski"], ["Duński"], ["Islandzki"],
+      ["Niderlandzki", "Holenderski"], ["Grecki"], ["Albański"], ["Turecki"], ["Gruziński"], ["Ormiański"],
+      ["Arabski"], ["Hebrajski"], ["Perski", "Farsi"], ["Kurdyjski"], ["Hindi"], ["Urdu"], ["Bengalski"],
+      ["Pendżabski"], ["Tamilski"], ["Chiński", "Mandaryński"], ["Kantoński"], ["Japoński"], ["Koreański"],
+      ["Wietnamski"], ["Tajski"], ["Indonezyjski"], ["Malajski"], ["Filipiński", "Tagalski", "Tagalog"],
+      ["Suahili"], ["Amharski"], ["Joruba"], ["Zulu"], ["Afrikaans"], ["Łacina", "Łaciński"], ["Sanskryt"],
+      ["Esperanto"], ["Kaszubski"], ["Śląski"], ["Irlandzki"], ["Walijski"], ["Szkocki gaelicki"],
+      ["Baskijski"], ["Kataloński"], ["Galicyjski"], ["Maltański"], ["Luksemburski"], ["Jidysz"],
+      ["Mongolski"], ["Kazachski"], ["Uzbecki"], ["Tatarski"], ["Azerski"], ["Nepalski"], ["Khmerski"],
+      ["Birmański"], ["Hausa"], ["Somalijski"], ["Keczua"], ["Guarani"], ["Maori"], ["Hawajski"],
+      ["Grenlandzki"], ["Romani", "Romski"], ["Łużycki"], ["Retoromański"], ["Farerski"]
+    ]
+  }
+]

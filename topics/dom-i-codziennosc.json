@@ -1,0 +1,104 @@
+[
+  {
+    "id": "rzeczy-w-kuchni",
+    "nazwa": "Rzeczy w kuchni",
+    "kategoria": "dom i codzienność",
+    "trudnosc": 1,
+    "zlote": ["Tłuczek do mięsa", "Moździerz", "Lejek", "Chlebak", "Durszlak"],
+    "odpowiedzi": [
+      ["Garnek"], ["Patelnia"], ["Rondel"], ["Czajnik"], ["Kubek"], ["Szklanka"], ["Talerz"], ["Miska"],
+      ["Łyżka"], ["Widelec"], ["Nóż"], ["Łyżeczka"], ["Chochla"], ["Łopatka"], ["Trzepaczka"], ["Tarka"],
+      ["Deska do krojenia"], ["Wałek"], ["Sitko"], ["Durszlak"], ["Otwieracz"], ["Korkociąg"], ["Obieraczka"],
+      ["Lodówka"], ["Zamrażarka"], ["Piekarnik"], ["Kuchenka"], ["Mikrofalówka"], ["Zmywarka"], ["Zlew"],
+      ["Okap"], ["Blender"], ["Mikser"], ["Toster"], ["Ekspres do kawy"], ["Robot kuchenny"],
+      ["Waga kuchenna"], ["Minutnik"], ["Ścierka"], ["Gąbka"], ["Płyn do naczyń"], ["Fartuch"],
+      ["Rękawica kuchenna"], ["Szczypce"], ["Praska do czosnku"], ["Moździerz"], ["Solniczka"],
+      ["Pieprzniczka"], ["Cukiernica"], ["Dzbanek"], ["Termos"], ["Pojemnik"], ["Folia aluminiowa"],
+      ["Papier do pieczenia"], ["Blacha do pieczenia"], ["Forma do ciasta"], ["Kosz na śmieci"], ["Blat"],
+      ["Suszarka do naczyń"], ["Lejek"], ["Tłuczek do mięsa"], ["Ręcznik papierowy"], ["Podkładka"],
+      ["Serwetki"], ["Wazon"], ["Szafka"], ["Taca"], ["Chlebak"], ["Kieliszek"], ["Filiżanka"], ["Pokrywka"]
+    ]
+  },
+  {
+    "id": "sprzety-agd-rtv",
+    "nazwa": "Sprzęty AGD i RTV",
+    "kategoria": "dom i codzienność",
+    "trudnosc": 1,
+    "zlote": ["Wolnowar", "Parownica", "Spieniacz do mleka", "Termowentylator", "Magnetowid"],
+    "odpowiedzi": [
+      ["Lodówka"], ["Zamrażarka"], ["Pralka"], ["Suszarka do ubrań", "Suszarka bębnowa"], ["Zmywarka"],
+      ["Piekarnik"], ["Kuchenka"], ["Płyta indukcyjna", "Indukcja"], ["Mikrofalówka", "Kuchenka mikrofalowa"],
+      ["Okap"], ["Czajnik elektryczny", "Czajnik"], ["Ekspres do kawy"], ["Toster"], ["Blender"], ["Mikser"],
+      ["Robot kuchenny"], ["Sokowirówka"], ["Frytkownica"], ["Frytkownica beztłuszczowa", "Air fryer"],
+      ["Maszynka do mięsa"], ["Gofrownica"], ["Opiekacz"], ["Wolnowar"], ["Odkurzacz"],
+      ["Robot sprzątający", "Robot odkurzający"], ["Mop parowy"], ["Żelazko"], ["Suszarka do włosów"],
+      ["Prostownica"], ["Lokówka"], ["Golarka"], ["Szczoteczka elektryczna"], ["Depilator"], ["Telewizor"],
+      ["Radio"], ["Wieża", "Wieża stereo"], ["Głośnik"], ["Soundbar"], ["Kino domowe"], ["Odtwarzacz DVD"],
+      ["Magnetowid"], ["Dekoder"], ["Konsola"], ["Projektor"], ["Słuchawki"], ["Gramofon"], ["Magnetofon"],
+      ["Wentylator"], ["Klimatyzator"], ["Oczyszczacz powietrza"], ["Nawilżacz powietrza"],
+      ["Grzejnik elektryczny"], ["Termowentylator"], ["Kamera"], ["Aparat fotograficzny"], ["Radiobudzik"],
+      ["Waga łazienkowa"], ["Parownica"], ["Maszyna do szycia"], ["Ekspres przelewowy"],
+      ["Spieniacz do mleka"], ["Pralko-suszarka"]
+    ]
+  },
+  {
+    "id": "rzeczy-w-lazience",
+    "nazwa": "Rzeczy w łazience",
+    "kategoria": "dom i codzienność",
+    "trudnosc": 1,
+    "zlote": ["Pumeks", "Mydelniczka", "Bidet", "Pęseta", "Odpływ"],
+    "odpowiedzi": [
+      ["Wanna"], ["Prysznic"], ["Umywalka"], ["Sedes", "Toaleta", "Muszla klozetowa"], ["Bidet"], ["Lustro"],
+      ["Ręcznik"], ["Szczoteczka do zębów"], ["Pasta do zębów"], ["Nić dentystyczna"],
+      ["Płyn do płukania ust"], ["Mydło"], ["Żel pod prysznic"], ["Szampon"], ["Odżywka"], ["Gąbka"],
+      ["Myjka"], ["Grzebień"], ["Szczotka do włosów"], ["Suszarka do włosów"], ["Maszynka do golenia"],
+      ["Pianka do golenia"], ["Dezodorant"], ["Perfumy"], ["Krem"], ["Balsam"], ["Papier toaletowy"],
+      ["Szczotka do WC"], ["Kosz"], ["Dywanik"], ["Zasłona prysznicowa"], ["Kabina prysznicowa"], ["Pralka"],
+      ["Kran", "Bateria"], ["Odpływ"], ["Kafelki", "Płytki"], ["Wieszak"], ["Szafka"],
+      ["Waga łazienkowa", "Waga"], ["Waciki", "Wacik"], ["Patyczki do uszu"], ["Pumeks"], ["Pilnik"],
+      ["Cążki do paznokci"], ["Pęseta"], ["Kosmetyczka"], ["Odświeżacz powietrza"],
+      ["Grzejnik łazienkowy", "Kaloryfer"], ["Szlafrok"], ["Płyn do kąpieli"], ["Sól do kąpieli"],
+      ["Mydelniczka"], ["Kubek na szczoteczki"], ["Wentylator łazienkowy"], ["Kosz na pranie"],
+      ["Lakier do włosów"], ["Gumka do włosów"]
+    ]
+  },
+  {
+    "id": "ogrod",
+    "nazwa": "Rośliny i rzeczy w ogrodzie",
+    "kategoria": "dom i codzienność",
+    "trudnosc": 1,
+    "zlote": ["Kompostownik", "Budka lęgowa", "Agrest", "Rabarbar", "Lampa solarna"],
+    "odpowiedzi": [
+      ["Trawa", "Trawnik"], ["Róża"], ["Tulipan"], ["Kosiarka"], ["Grabie"], ["Łopata"], ["Konewka"],
+      ["Wąż ogrodowy"], ["Zraszacz"], ["Taczka"], ["Sekator"], ["Motyka"], ["Szpadel"], ["Widły"], ["Grill"],
+      ["Leżak"], ["Hamak"], ["Huśtawka"], ["Altana"], ["Szklarnia"], ["Kompostownik"], ["Płot"], ["Furtka"],
+      ["Ławka"], ["Fontanna"], ["Oczko wodne"], ["Krasnal ogrodowy", "Krasnal"], ["Rabata"], ["Grządka"],
+      ["Jabłoń"], ["Grusza"], ["Wiśnia"], ["Krzew"], ["Żywopłot"], ["Tuja"], ["Pomidor"], ["Ogórek"],
+      ["Marchew", "Marchewka"], ["Truskawki"], ["Malina"], ["Porzeczka"], ["Agrest"], ["Słonecznik"],
+      ["Lawenda"], ["Bratek"], ["Hortensja"], ["Piaskownica"], ["Basen"], ["Trampolina"], ["Parasol"],
+      ["Doniczka"], ["Nawóz"], ["Ziemia"], ["Szopa", "Szopka na narzędzia"], ["Karmnik"], ["Budka lęgowa"],
+      ["Ścieżka"], ["Kamienie"], ["Kora"], ["Rabarbar"], ["Rzodkiewka"], ["Sałata"], ["Koper"], ["Pietruszka"],
+      ["Mięta"], ["Szczypiorek"], ["Piwonia"], ["Dalia"], ["Bez"], ["Śliwa"], ["Czereśnia"], ["Orzech"],
+      ["Leszczyna"], ["Lampa solarna"]
+    ]
+  },
+  {
+    "id": "elementy-domu",
+    "nazwa": "Elementy domu i budynku",
+    "kategoria": "dom i codzienność",
+    "trudnosc": 1,
+    "zlote": ["Kalenica", "Lukarna", "Gzyms", "Wiatrołap", "Wizjer"],
+    "odpowiedzi": [
+      ["Dach"], ["Komin"], ["Ściana"], ["Okno"], ["Drzwi"], ["Podłoga"], ["Sufit"], ["Schody"], ["Piwnica"],
+      ["Strych"], ["Poddasze"], ["Balkon"], ["Taras"], ["Garaż"], ["Fundament"], ["Rynna"], ["Parapet"],
+      ["Próg"], ["Klamka"], ["Zamek"], ["Futryna", "Ościeżnica"], ["Okiennice"], ["Ganek"], ["Weranda"],
+      ["Korytarz"], ["Przedpokój"], ["Kuchnia"], ["Salon"], ["Sypialnia"], ["Łazienka"], ["Toaleta"],
+      ["Spiżarnia"], ["Pralnia"], ["Kotłownia"], ["Gabinet"], ["Pokój dziecięcy"], ["Jadalnia"], ["Garderoba"],
+      ["Kominek"], ["Kaloryfer"], ["Dzwonek"], ["Domofon"], ["Wycieraczka"], ["Ogrodzenie"], ["Brama"],
+      ["Elewacja"], ["Strop"], ["Belka"], ["Dachówka"], ["Antena"], ["Piorunochron"], ["Świetlik"],
+      ["Lukarna"], ["Kolumna"], ["Filar"], ["Winda"], ["Klatka schodowa"], ["Poręcz"], ["Sień"], ["Wiatrołap"],
+      ["Rolety"], ["Gzyms"], ["Kalenica"], ["Rura spustowa"], ["Podjazd"], ["Skrzynka na listy"], ["Wizjer"],
+      ["Gniazdko"], ["Włącznik światła", "Włącznik"]
+    ]
+  }
+]

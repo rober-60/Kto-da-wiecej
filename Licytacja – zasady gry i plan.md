@@ -157,7 +157,7 @@ W pełni się tego nie zablokuje, ale można to utrudnić i uczynić widocznym:
 Na start potrzeba około 150 tematów z listami odpowiedzi. Przy 10 rundach na grę to 15 gier bez powtórek, a tematy decydują o tym, czy gra bawi.
 
 - **Dobry temat** ma znacznie więcej poprawnych odpowiedzi, niż ktokolwiek wymieni: „Państwa Europy” (ok. 45), „Marki samochodów”, „Polscy raperzy”. Tematy typu „Planety” (8) są za małe.
-- **Kategorie:** geografia, jedzenie, sport, muzyka, filmy i seriale, internet, nauka, Polska, studia. Gospodarz może wyłączyć kategorie.
+- **Kategorie:** geografia, jedzenie, sport, muzyka, filmy i seriale, internet, nauka, Polska, studia, historia i mitologia, kosmos i przyroda, zakupy i marki, dom i codzienność, ciało i zdrowie, polska popkultura, język i słowa, różne oraz imprezowe (tylko tematy otwarte, np. „Wymówki na spóźnienie”). Gospodarz może wyłączyć kategorie.
 - **Trudność** 1–3, liczona później ze średniej wygrywającej stawki w prawdziwych grach.
 - **Format danych:** jeden plik JSON na temat albo jedna tabela, np.:
 

@@ -36,7 +36,15 @@ const CATEGORY_ORDER = [
   'nauka',
   'polska',
   'studia',
+  'historia i mitologia',
+  'kosmos i przyroda',
+  'zakupy i marki',
+  'dom i codzienność',
+  'ciało i zdrowie',
+  'polska popkultura',
+  'język i słowa',
   'różne',
+  'imprezowe',
 ];
 
 const dir = new URL('../topics/', import.meta.url);

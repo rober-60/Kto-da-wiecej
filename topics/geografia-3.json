@@ -1,0 +1,97 @@
+[
+  {
+    "id": "panstwa-bez-morza",
+    "nazwa": "Państwa bez dostępu do morza",
+    "kategoria": "geografia",
+    "trudnosc": 3,
+    "zlote": ["Eswatini", "Lesotho", "Kosowo", "Azerbejdżan", "Burundi"],
+    "odpowiedzi": [
+      ["Austria"], ["Czechy"], ["Słowacja"], ["Węgry"], ["Szwajcaria"], ["Liechtenstein"], ["Luksemburg"],
+      ["Andora"], ["San Marino"], ["Watykan"], ["Serbia"], ["Macedonia Północna", "Macedonia"], ["Kosowo"],
+      ["Białoruś"], ["Mołdawia"], ["Kazachstan"], ["Uzbekistan"], ["Turkmenistan"], ["Kirgistan"],
+      ["Tadżykistan"], ["Afganistan"], ["Mongolia"], ["Nepal"], ["Bhutan"], ["Laos"], ["Armenia"],
+      ["Azerbejdżan"], ["Mali"], ["Niger"], ["Czad"], ["Burkina Faso"], ["Republika Środkowoafrykańska"],
+      ["Sudan Południowy"], ["Etiopia"], ["Uganda"], ["Rwanda"], ["Burundi"], ["Malawi"], ["Zambia"],
+      ["Zimbabwe"], ["Botswana"], ["Lesotho"], ["Eswatini", "Suazi"], ["Boliwia"], ["Paragwaj"]
+    ]
+  },
+  {
+    "id": "ruch-lewostronny",
+    "nazwa": "Państwa z ruchem lewostronnym",
+    "kategoria": "geografia",
+    "trudnosc": 3,
+    "zlote": ["Surinam", "Samoa", "Timor Wschodni", "Mozambik", "Cypr"],
+    "odpowiedzi": [
+      ["Wielka Brytania", "UK", "Anglia"], ["Irlandia"], ["Malta"], ["Cypr"], ["Japonia"], ["Indie"],
+      ["Pakistan"], ["Bangladesz"], ["Nepal"], ["Bhutan"], ["Sri Lanka"], ["Malediwy"], ["Tajlandia"],
+      ["Malezja"], ["Singapur"], ["Indonezja"], ["Brunei"], ["Timor Wschodni"], ["Australia"],
+      ["Nowa Zelandia"], ["Papua-Nowa Gwinea"], ["Fidżi"], ["Samoa"], ["Tonga"], ["Wyspy Salomona"],
+      ["Kiribati"], ["Nauru"], ["Tuvalu"], ["RPA", "Republika Południowej Afryki"], ["Namibia"], ["Botswana"],
+      ["Zimbabwe"], ["Zambia"], ["Mozambik"], ["Malawi"], ["Tanzania"], ["Kenia"], ["Uganda"], ["Lesotho"],
+      ["Eswatini", "Suazi"], ["Mauritius"], ["Seszele"], ["Jamajka"], ["Bahamy"], ["Barbados"],
+      ["Trynidad i Tobago"], ["Gujana"], ["Surinam"], ["Antigua i Barbuda"], ["Dominika"], ["Grenada"],
+      ["Saint Lucia"], ["Saint Kitts i Nevis"], ["Saint Vincent i Grenadyny"]
+    ]
+  },
+  {
+    "id": "czerwony-na-fladze",
+    "nazwa": "Państwa z czerwonym na fladze",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "zlote": ["Tonga", "Bahrajn", "Kirgistan", "Benin", "Trynidad i Tobago"],
+    "odpowiedzi": [
+      ["Polska"], ["Austria"], ["Dania"], ["Szwajcaria"], ["Kanada"], ["Stany Zjednoczone", "USA"],
+      ["Japonia"], ["Chiny"], ["Turcja"], ["Hiszpania"], ["Portugalia"], ["Włochy"], ["Francja"],
+      ["Wielka Brytania", "UK"], ["Niemcy"], ["Belgia"], ["Holandia"], ["Luksemburg"], ["Norwegia"],
+      ["Islandia"], ["Łotwa"], ["Litwa"], ["Białoruś"], ["Rosja"], ["Serbia"], ["Czarnogóra"], ["Albania"],
+      ["Macedonia Północna", "Macedonia"], ["Chorwacja"], ["Słowenia"], ["Słowacja"], ["Czechy"], ["Węgry"],
+      ["Rumunia"], ["Bułgaria"], ["Mołdawia"], ["Monako"], ["Malta"], ["Liechtenstein"], ["Andora"],
+      ["Gruzja"], ["Armenia"], ["Azerbejdżan"], ["Kirgistan"], ["Egipt"], ["Syria"], ["Irak"], ["Jemen"],
+      ["Oman"], ["Zjednoczone Emiraty Arabskie", "ZEA"], ["Bahrajn"], ["Kuwejt"], ["Jordania"], ["Sudan"],
+      ["Tunezja"], ["Maroko"], ["Indonezja"], ["Singapur"], ["Malezja"], ["Tajlandia"], ["Wietnam"],
+      ["Korea Południowa"], ["Korea Północna"], ["Kambodża"], ["Laos"], ["Mjanma", "Birma"], ["Nepal"],
+      ["Meksyk"], ["Kuba"], ["Chile"], ["Peru"], ["Kolumbia"], ["Wenezuela"], ["Ekwador"], ["Boliwia"],
+      ["Paragwaj"], ["Kostaryka"], ["Panama"], ["Australia"], ["Nowa Zelandia"], ["Ghana"], ["Kenia"],
+      ["Kamerun"], ["Senegal"], ["Mali"], ["Gwinea"], ["Benin"], ["Togo"], ["Mozambik"], ["Angola"],
+      ["Zimbabwe"], ["Uganda"], ["Etiopia"], ["RPA"], ["Tajwan"], ["Mongolia"], ["Filipiny"],
+      ["Trynidad i Tobago"], ["Haiti"], ["Dominikana"], ["Tonga"], ["Samoa"]
+    ]
+  },
+  {
+    "id": "pustynie-i-gory",
+    "nazwa": "Pustynie i góry świata",
+    "kategoria": "geografia",
+    "trudnosc": 2,
+    "zlote": ["Danakil", "Kangczendzonga", "Dasht-e Kavir", "Pustynia Gibsona", "Kazbek"],
+    "odpowiedzi": [
+      ["Sahara"], ["Gobi"], ["Kalahari"], ["Namib"], ["Atakama"], ["Mojave"], ["Sonora"],
+      ["Wielka Pustynia Piaszczysta"], ["Rub al-Chali", "Pustynia Arabska"], ["Taklamakan"],
+      ["Kara-kum", "Karakum"], ["Kyzył-kum", "Kyzyłkum"], ["Thar"], ["Negew"], ["Synaj"],
+      ["Pustynia Libijska"], ["Pustynia Nubijska"], ["Danakil"], ["Wielka Pustynia Wiktorii"],
+      ["Pustynia Gibsona"], ["Pustynia Simpsona"], ["Pustynia Błędowska"], ["Dasht-e Kavir", "Dasht-e Kawir"],
+      ["Himalaje"], ["Alpy"], ["Andy"], ["Góry Skaliste"], ["Karpaty"], ["Tatry"], ["Sudety"], ["Pireneje"],
+      ["Kaukaz"], ["Ural"], ["Apeniny"], ["Bałkany"], ["Atlas"], ["Appalachy"], ["Karakorum"], ["Hindukusz"],
+      ["Tienszan"], ["Pamir"], ["Ałtaj"], ["Góry Dynarskie", "Dynarydy"], ["Góry Skandynawskie"],
+      ["Sierra Nevada"], ["Alpy Japońskie"], ["Mount Everest", "Everest"], ["K2"], ["Mont Blanc"], ["Elbrus"],
+      ["Aconcagua"], ["Denali", "McKinley"], ["Kilimandżaro"], ["Góra Kościuszki"], ["Fudżi", "Fudżijama"],
+      ["Matterhorn"], ["Etna"], ["Wezuwiusz"], ["Olimp"], ["Rysy"], ["Śnieżka"], ["Giewont"], ["Kazbek"],
+      ["Ararat"], ["Mount Kenya"], ["Annapurna"], ["Kangczendzonga"], ["Nanga Parbat"], ["Lhotse"], ["Makalu"]
+    ]
+  },
+  {
+    "id": "metro-warszawa",
+    "nazwa": "Stacje warszawskiego metra",
+    "kategoria": "geografia",
+    "trudnosc": 3,
+    "zlote": ["Stokłosy", "Wawrzyszew", "Ulrychów", "Trocka", "Imielin"],
+    "odpowiedzi": [
+      ["Kabaty"], ["Natolin"], ["Imielin"], ["Stokłosy"], ["Ursynów"], ["Służew"], ["Wilanowska"],
+      ["Wierzbno"], ["Racławicka"], ["Pole Mokotowskie"], ["Politechnika"], ["Centrum"], ["Świętokrzyska"],
+      ["Ratusz Arsenał", "Ratusz"], ["Dworzec Gdański"], ["Plac Wilsona"], ["Marymont"], ["Słodowiec"],
+      ["Stare Bielany"], ["Wawrzyszew"], ["Młociny"], ["Bemowo"], ["Ulrychów"], ["Księcia Janusza"],
+      ["Młynów"], ["Płocka"], ["Rondo Daszyńskiego"], ["Rondo ONZ"], ["Nowy Świat-Uniwersytet", "Nowy Świat"],
+      ["Centrum Nauki Kopernik"], ["Stadion Narodowy"], ["Dworzec Wileński"], ["Szwedzka"],
+      ["Targówek Mieszkaniowy", "Targówek"], ["Trocka"], ["Zacisze"], ["Kondratowicza"], ["Bródno"]
+    ]
+  }
+]

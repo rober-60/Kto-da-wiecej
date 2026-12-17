@@ -1,0 +1,44 @@
+[
+  {
+    "id": "simpsonowie-postacie",
+    "nazwa": "Postacie z Simpsonów",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "zlote": ["Hans Moleman", "Artie Ziff", "Herb Powell", "Uter", "Kearney"],
+    "odpowiedzi": [
+      ["Homer Simpson", "Homer"], ["Marge Simpson", "Marge"], ["Bart Simpson", "Bart"],
+      ["Lisa Simpson", "Lisa"], ["Maggie Simpson", "Maggie"], ["Abe Simpson", "Dziadek Simpson", "Dziadek"],
+      ["Ned Flanders", "Flanders"], ["Maude Flanders"], ["Rod Flanders"], ["Todd Flanders"],
+      ["Pan Burns", "Montgomery Burns", "Burns"], ["Smithers", "Waylon Smithers"], ["Milhouse"], ["Nelson"],
+      ["Ralph Wiggum", "Ralph"], ["Komisarz Wiggum", "Clancy Wiggum", "Wiggum"], ["Apu"], ["Moe"], ["Barney"],
+      ["Lenny"], ["Carl"], ["Klaun Krusty", "Krusty"], ["Sideshow Bob", "Bob"], ["Sideshow Mel"],
+      ["Dyrektor Skinner", "Skinner"], ["Edna Krabappel"], ["Woźny Willie", "Willie"], ["Otto"],
+      ["Doktor Hibbert", "Hibbert"], ["Doktor Nick"], ["Patty"], ["Selma"], ["Mona Simpson"],
+      ["Kent Brockman"], ["Lionel Hutz"], ["Troy McClure"], ["Komiksiarz", "Comic Book Guy"],
+      ["Martin Prince", "Martin"], ["Jimbo"], ["Kearney"], ["Dolph"], ["Profesor Frink", "Frink"],
+      ["Wielebny Lovejoy", "Lovejoy"], ["Helen Lovejoy"], ["Burmistrz Quimby", "Quimby"], ["Gruby Tony"],
+      ["Hans Moleman"], ["Cletus"], ["Mały Pomocnik Świętego Mikołaja", "Pomocnik Świętego Mikołaja"],
+      ["Śnieżka", "Kot Śnieżka"], ["Itchy"], ["Scratchy"], ["Szalona kociara"],
+      ["Inspektor Chalmers", "Chalmers"], ["Jasper"], ["Kang"], ["Kodos"], ["Duffman"], ["Bumblebee Man"],
+      ["Gil"], ["Luann Van Houten"], ["Kirk Van Houten"], ["Rainier Wolfcastle"], ["Sherri"], ["Terri"],
+      ["Uter"], ["Wendell"], ["Snake"], ["Herb Powell"], ["Artie Ziff"]
+    ]
+  },
+  {
+    "id": "bajki-prl",
+    "nazwa": "Bohaterowie bajek z czasów PRL",
+    "kategoria": "filmy i seriale",
+    "trudnosc": 2,
+    "zlote": ["Pampalini", "Gapiszon", "Don Pedro", "Cypisek", "Wróbelek Elemelek"],
+    "odpowiedzi": [
+      ["Bolek"], ["Lolek"], ["Tola"], ["Reksio"], ["Miś Uszatek", "Uszatek"], ["Koziołek Matołek"],
+      ["Pampalini"], ["Kot Filemon", "Filemon"], ["Bonifacy"], ["Plastuś"], ["Baltazar Gąbka"],
+      ["Smok Wawelski"], ["Bartolini", "Kuchmistrz Bartolini"], ["Don Pedro"],
+      ["Pomysłowy Dobromir", "Dobromir"], ["Pyza"], ["Colargol", "Miś Colargol"], ["Dudu", "Słoń Dudu"],
+      ["Piotrek"], ["Pan Kleks", "Ambroży Kleks"], ["Adaś Niezgódka"], ["Mateusz", "Szpak Mateusz"], ["Tytus"],
+      ["Romek"], ["A'Tomek", "Atomek"], ["Krecik"], ["Rumcajs"], ["Hanka"], ["Cypisek"], ["Pat"], ["Mat"],
+      ["Wilk"], ["Zając"], ["Gapiszon"], ["Jacek"], ["Placek"], ["Pszczółka Maja", "Maja"], ["Gucio"],
+      ["Wróbelek Elemelek", "Elemelek"], ["Muminek"], ["Mała Mi"], ["Włóczykij"]
+    ]
+  }
+]
