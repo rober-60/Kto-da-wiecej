@@ -67,10 +67,11 @@ try {
 
   // Złote mają własny scenariusz; tu sprawdzamy samą punktację za stawkę.
   await act(A, 'settings', { settings: { categories: ['geografia'], golden: false } });
-  await act(A, 'settings', { settings: { times: { answerPerItem: 6, turn: 99 } } });
+  await act(A, 'settings', { settings: { times: { answerPerItem: 6, turn: 99, vote: 3 } } });
   {
     const st = await until(A, (s) => s.settings.times.answerPerItem === 6);
     check(st.settings.times.turn === 30, 'czas spoza zakresu przycięty do maksimum (30 s)');
+    check(st.settings.times.vote === 10, 'czas głosowania przycięty do minimum (10 s)');
     check((await act(B, 'settings', { settings: { times: { turn: 5 } } })).error, 'czasy zmienia tylko gospodarz');
     await act(A, 'settings', { settings: { times: { answerPerItem: 4, turn: 10 } } });
     await until(A, (s) => s.settings.times.turn === 10);
@@ -253,6 +254,8 @@ try {
     check((await act(I, 'removeTopic', { name: 'Temat numer 1' })).error, 'tematy usuwa tylko gospodarz');
     for (let i = 1; i < 20; i++) await act(H, 'removeTopic', { name: `Temat numer ${i}` });
     w = await until(H, (s) => s.settings.customTopics.length === 1);
+    await act(H, 'settings', { settings: { times: { vote: 20 } } });
+    await until(H, (s) => s.settings.times.vote === 20);
 
     await act(H, 'start');
     w = await until(H, (s) => s.phase === 'topic');
@@ -269,7 +272,7 @@ try {
     check(st === 'pending,rejected,pending,pending', `temat otwarty: wszystko do sprawdzenia, powtórka raz (${st})`);
     await act(second, 'finish');
     w = await until(H, (s) => s.phase === 'voting');
-    check(w.timerTotal === (10000 + 2000 * 3) * 0.2, 'głosowanie: 10 s + 2 s za każdą odpowiedź do sprawdzenia');
+    check(w.timerTotal === (20000 + 2000 * 3) * 0.2, 'głosowanie: ustawione 20 s + 2 s za każdą odpowiedź do sprawdzenia');
     const xyzzy = w.round.answers.find((a: any) => a.text === 'Xyzzy');
     await act(first, 'vote', { answerId: xyzzy.id, accept: false });
     await act(first, 'votingDone');

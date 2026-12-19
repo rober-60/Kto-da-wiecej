@@ -51,7 +51,7 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 | Tylko głosowanie | Każdą odpowiedź oceniają pozostali gracze. Wystarczą tematy bez listy. | Tematy otwarte i własne tematy graczy | Wersja 2 |
 | Głosowy | Gracze mówią na callu. Strona prowadzi licytację i timer, a pozostali klikają „zalicz” lub „odrzuć”. | Discord, impreza | Wersja 2 |
 
-**Głosowanie:** decyduje większość pozostałych graczy, a remis jest na korzyść odpowiadającego. Na głos jest 10 sekund plus 2 sekundy za każdą odpowiedź do sprawdzenia, najwyżej 40 sekund. Głosowanie kończy się wcześniej, gdy wszyscy zagłosują.
+**Głosowanie:** decyduje większość pozostałych graczy, a remis jest na korzyść odpowiadającego. Na głos jest 10 sekund plus 2 sekundy za każdą odpowiedź do sprawdzenia (dodatek najwyżej 30 sekund). Gospodarz może wydłużyć podstawę do 60 sekund w „Więcej opcji”, żeby było więcej czasu na zastanowienie. Głosowanie kończy się wcześniej, gdy wszyscy zagłosują.
 
 **Dopasowanie polskich odpowiedzi** działa w tej kolejności:
 
@@ -77,7 +77,7 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 - **Źródło tematów:** „baza + własne” (domyślnie), „tylko własne”, „tylko baza”. Przy „baza + własne” najpierw losowo wypadają wszystkie własne tematy (każdy raz), potem tematy z bazy. „Tylko własne” wymaga co najmniej jednego tematu, inaczej start gry pokazuje błąd.
 - **Tematy otwarte z bazy** (domyślnie włączone): pozwala wyłączyć wbudowane tematy otwarte.
 
-**Układ ustawień w lobby:** domyślne wartości mają dawać dobrą grę bez zmieniania czegokolwiek. Na wierzchu są tylko najczęściej zmieniane: koniec gry, dwa czasy i kategorie. Reszta jest schowana pod rozwijanym „Więcej opcji”, w dwóch grupach: „Zasady” (przejęcie, złote odpowiedzi, „wyjście z karty = porażka”) i „Tematy” (źródło tematów, tematy otwarte, własne tematy). Każda opcja ma pogrubioną nazwę i jednolinijkowy opis pod spodem. Jego nagłówek wymienia opcje zmienione względem domyślnych. „Jak grać?” to krótkie punkty do przeczytania w ok. 30 sekund.
+**Układ ustawień w lobby:** domyślne wartości mają dawać dobrą grę bez zmieniania czegokolwiek. Na wierzchu są tylko najczęściej zmieniane: koniec gry, dwa czasy i kategorie. Reszta jest schowana pod rozwijanym „Więcej opcji”, w dwóch grupach: „Zasady” (przejęcie, złote odpowiedzi, „wyjście z karty = porażka”, czas na głosowanie) i „Tematy” (źródło tematów, tematy otwarte, własne tematy). Każda opcja ma pogrubioną nazwę i jednolinijkowy opis pod spodem. Jego nagłówek wymienia opcje zmienione względem domyślnych. „Jak grać?” to krótkie punkty do przeczytania w ok. 30 sekund.
 
 ## Punktacja i koniec gry
 

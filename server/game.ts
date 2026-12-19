@@ -94,6 +94,7 @@ interface Round {
 export interface Times {
   turn: number; // decyzja w licytacji
   answerPerItem: number; // wymienianie: sekundy za każdą zadeklarowaną pozycję
+  vote: number; // głosowanie: podstawa, do której dochodzi T.voteAnswer za każdą odpowiedź do sprawdzenia
 }
 
 export interface Settings {
@@ -120,8 +121,13 @@ export const CUSTOM_TOPIC_LEN = { min: 3, max: 60 };
 export const TIME_RANGES: Record<keyof Times, { min: number; max: number; step: number; def: number }> = {
   turn: { min: 5, max: 30, step: 5, def: 10 },
   answerPerItem: { min: 3, max: 10, step: 1, def: 4 },
+  vote: { min: 10, max: 60, step: 5, def: 10 },
 };
-const defaultTimes = (): Times => ({ turn: TIME_RANGES.turn.def, answerPerItem: TIME_RANGES.answerPerItem.def });
+const defaultTimes = (): Times => ({
+  turn: TIME_RANGES.turn.def,
+  answerPerItem: TIME_RANGES.answerPerItem.def,
+  vote: TIME_RANGES.vote.def,
+});
 
 export type Action =
   | { type: 'start' }
@@ -147,9 +153,9 @@ const T = {
   topic: 5000,
   sold: 2600, // animacja młotka: „po raz pierwszy, po raz drugi, sprzedane!”
   answerBase: 15000,
-  vote: 10000, // + voteAnswer za każdą odpowiedź do sprawdzenia, najwyżej voteMax
+  // Głosowanie: settings.times.vote + voteAnswer za każdą odpowiedź do sprawdzenia, najwyżej o voteExtraMax więcej.
   voteAnswer: 2000,
-  voteMax: 40000,
+  voteExtraMax: 30000,
   review: 6000,
   result: 9000,
   lobbyGrace: 15000,
@@ -806,7 +812,7 @@ export class Room {
     r.votes = {};
     r.votingDone = [];
     const pending = r.answers.filter((a) => a.status === 'pending').length;
-    const voteTime = Math.min(T.voteMax, T.vote + T.voteAnswer * pending);
+    const voteTime = this.settings.times.vote * 1000 + Math.min(T.voteExtraMax, T.voteAnswer * pending);
     this.schedule(ms(hasPending ? voteTime : T.review), () => this.endVoting());
     this.checkVotingDone();
   }

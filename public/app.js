@@ -261,7 +261,7 @@
       .join('')}</div>`;
   }
 
-  const DEFAULT_TIMES = { turn: 10, answerPerItem: 4 };
+  const DEFAULT_TIMES = { turn: 10, answerPerItem: 4, vote: 10 };
   const times = () => S?.settings?.times || DEFAULT_TIMES;
   const baseSecs = () => S?.answerBaseSecs ?? 15;
   const secsFor = (n, perItem = times().answerPerItem) => baseSecs() + perItem * n;
@@ -327,6 +327,7 @@
       !st.openTopics && 'bez otwartych',
       st.customTopics.length && `własne: ${st.customTopics.length}`,
       st.awayLoses && 'wyjście z karty = porażka',
+      st.times.vote !== S.timeRanges.vote.def && `głosowanie ${st.times.vote} s`,
     ].filter(Boolean);
     return `
       <details class="more" ${detailsAttrs('more')}>
@@ -336,11 +337,14 @@
           ${checkOpt('steal', 'Przejęcie po wtopie', 'Drugi w licytacji może dokończyć.')}
           ${checkOpt('golden', 'Złote odpowiedzi', 'Mało oczywiste pozycje dają +1.')}
           ${checkOpt('awayLoses', 'Wyjście z karty = porażka', 'Dotyczy tylko wymieniania.')}
+          ${slider('vote', 'Czas na głosowanie', `Plus ${VOTE_PER_ANSWER} s za każdą odpowiedź do sprawdzenia.`)}
           <div class="opt-group">Tematy</div>
           ${topicsSettings()}
         </div>
       </details>`;
   }
+
+  const VOTE_PER_ANSWER = 2;
 
   /** Pole wyboru z pogrubioną nazwą i krótkim opisem pod spodem; `id` to klucz w ustawieniach. */
   const checkOpt = (id, label, hint) => `
