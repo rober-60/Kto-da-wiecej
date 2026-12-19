@@ -202,7 +202,7 @@
           canVibrate
             ? `<label class="opt"><input type="checkbox" id="pVibrate" ${prefs.vibrate ? 'checked' : ''}> Wibracje
                  <span class="muted small">(np. gdy przychodzi twoja kolej)</span></label>`
-            : '<p class="muted small">Ta przeglądarka nie obsługuje wibracji (np. iPhone).</p>'
+            : '<p class="muted small">Ta przeglądarka nie obsługuje wibracji.</p>'
         }
         <div class="kbd-hint prefs-keys">
           <div class="muted small">Skróty klawiszowe w licytacji</div>
