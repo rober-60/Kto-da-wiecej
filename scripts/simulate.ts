@@ -187,6 +187,13 @@ try {
   check(s.stats?.highestBid && s.stats.highestBid.amount >= 5, `ciekawostka: najwyższa stawka ${s.stats?.highestBid?.amount}`);
   check(s.stats?.bestRound?.playerId === A.id && s.stats.bestRound.ok >= 3, 'ciekawostka: najlepsza runda Ani (3 trafione)');
   check(s.stats?.biggestFail && s.stats.biggestFail.target - s.stats.biggestFail.ok >= 1, 'ciekawostka: największa wtopa zapisana');
+  {
+    const h = s.history;
+    const regular = h.filter((r: any) => !r.tiebreak);
+    check(regular.length === s.roundNo && regular.every((r: any, i: number) => r.no === i + 1), `historia: ${h.length} rund w kolejności`);
+    check(h[1].steal?.player === 'Bartek' && h[1].steal.answers.length === 6 && h[1].answerer === 'Celina', 'historia: runda 2 z przejęciem Bartka i jego odpowiedziami');
+    check(h.every((r: any) => r.answers.every((x: any) => !('key' in x) && !('item' in x))), 'historia: bez kluczy i numerów pozycji');
+  }
 
   for (const b of [A, B, C2]) b.socket.disconnect();
 

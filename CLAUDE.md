@@ -46,6 +46,7 @@ The server is authoritative. All game state and all timers live in the server pr
     - `stats.mostGold` is the player with the most golden answers over the whole game.
   - **Tie at game end:** one tiebreak round with only the tied players (`round.tiebreak`).
   - **Game stats:** `recordStats()` in `finishRound` keeps `stats` for the end screen: the highest winning bid, the best round (most accepted answers) and the biggest fail (largest bid minus accepted answers). They reset in `start()`.
+  - **Round history:** `showResult()` also appends a `RoundRecord` to `history` via `record()`: topic, answerer and stealer nicks (kept because players can leave), bid, result and every answer (`PublicAnswer`: no `key`, no item number; `gold` only when `ok`). It resets in `start()` and `publicState()` sends it only in `gameover`. Answers left `pending` (voting skipped because it could not change the outcome) stay `pending` there.
   - **What clients get:** `publicState()` is the only thing sent to them. It deliberately leaves out the topic's answer list (anti-cheating), apart from the "missed" sample shown after a round.
 - **`server/index.ts`** sets up Express (static `public/`) and Socket.IO. It serves `/` itself: it replaces `%ORIGIN%` in `index.html` with the request's origin, so the link-preview tags (`og:image` → `public/og.png`) get an absolute URL on any domain (`trust proxy` makes it `https` behind Render). `/health` is the hosting health check. Deployment to Render is described in README. Socket events:
   - `create` and `join` (with an ack) put a player in a room.
@@ -84,7 +85,7 @@ The server is authoritative. All game state and all timers live in the server pr
 - **Round result screen (`renderResult`):** fits one phone screen: the big verdict, one line "X zalicza ok z target", one line for the steal or the +1, then the scoreboard with deltas right away, then "Nie padło m.in." (4 chips + "i jeszcze N"), then the collapsed answer lists. The default fail reason is not shown, since the numbers already say it.
 - **Game-over screen (`renderGameover`):** a separate screen, no longer part of the lobby.
   - The podium shows the top 3. Blocks pop in 3 → 2 → 1, the winner gets a crown and confetti falls.
-  - It is built once per `view` key. Later state updates re-render only `#goBottom` (results, stats and buttons), so the animation never restarts.
+  - It is built once per `view` key. Later state updates re-render only `#goBottom` (results, stats, the collapsed "Przebieg gry" history from `historyHtml()`, and buttons), so the animation never restarts.
   - Sounds are timed to it in `sounds()`.
   - A walkover shows only the winner on the podium.
   - The host chooses "Zagraj jeszcze raz" (`start`) or "Wróć do pokoju" (`lobby`).

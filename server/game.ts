@@ -37,6 +37,30 @@ interface StealResult {
   reason: string | null;
 }
 
+/** Odpowiedź w wersji dla przeglądarek: bez klucza dopasowania i numeru pozycji. */
+interface PublicAnswer {
+  text: string;
+  status: Answer['status'];
+  display: string | null;
+  note: string | null;
+  gold: boolean;
+}
+
+/** Zapis zakończonej rundy do historii na ekranie końca gry. Nicki zapisane, bo gracz mógł już wyjść. */
+interface RoundRecord {
+  no: number;
+  tiebreak: boolean;
+  topic: string;
+  answerer: string;
+  target: number;
+  ok: number;
+  success: boolean;
+  delta: number;
+  gold: number;
+  answers: PublicAnswer[];
+  steal: { player: string; needed: number; ok: number; success: boolean; delta: number; answers: PublicAnswer[] } | null;
+}
+
 interface RoundResult {
   success: boolean;
   answererId: string;
@@ -208,6 +232,8 @@ export class Room {
   stats: GameStats = emptyStats();
   /** Złote odpowiedzi graczy w bieżącej grze. */
   private goldTotals: Record<string, number> = {};
+  /** Zakończone rundy tej gry; przeglądarki dostają je dopiero na ekranie końca gry. */
+  private history: RoundRecord[] = [];
   paused = false;
   lastActive = Date.now();
 
@@ -527,6 +553,7 @@ export class Room {
     this.walkover = false;
     this.stats = emptyStats();
     this.goldTotals = {};
+    this.history = [];
     this.round = null;
     this.paused = false;
     this.nextRound();
@@ -932,6 +959,7 @@ export class Room {
       .map((x) => x.name);
     r.result = res;
     r.draft = null;
+    this.record(res);
     this.phase = 'result';
     this.schedule(ms(T.result), () => this.nextRound());
   }
@@ -1030,6 +1058,38 @@ export class Room {
     if (!this.stats.mostGold || total > this.stats.mostGold.count) this.stats.mostGold = { playerId, count: total };
   }
 
+  private publicAnswer(a: Answer): PublicAnswer {
+    return { text: a.text, status: a.status, display: a.display, note: a.note, gold: this.isGold(a) };
+  }
+
+  private record(res: RoundResult) {
+    const r = this.round!;
+    const name = (id: string) => this.player(id)?.nick ?? '?';
+    this.history.push({
+      no: r.no,
+      tiebreak: r.tiebreak,
+      topic: r.topic.nazwa,
+      answerer: name(res.answererId),
+      target: res.target,
+      ok: res.ok,
+      success: res.success,
+      delta: res.delta,
+      gold: res.gold[res.answererId] ?? 0,
+      answers: r.answers.map((a) => this.publicAnswer(a)),
+      steal:
+        res.steal && r.steal
+          ? {
+              player: name(res.steal.playerId),
+              needed: res.steal.needed,
+              ok: res.steal.ok,
+              success: res.steal.success,
+              delta: res.steal.delta,
+              answers: r.steal.answers.map((a) => this.publicAnswer(a)),
+            }
+          : null,
+    });
+  }
+
   private recordStats(playerId: string, target: number, ok: number, success: boolean, topic: string) {
     const st = this.stats;
     if (!st.highestBid || target > st.highestBid.amount) st.highestBid = { playerId, amount: target, topic };
@@ -1075,6 +1135,7 @@ export class Room {
       winners: this.winners,
       walkover: this.walkover,
       stats: this.stats,
+      history: this.phase === 'gameover' ? this.history : [],
       aloneDeadline: this.aloneDeadline,
       players: this.players.map((p) => ({
         id: p.id,

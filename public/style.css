@@ -345,6 +345,15 @@ h3 { font-size: 18px; }
 .verdict .delta { background: var(--panel); border: 2px solid var(--ink); border-radius: 8px; padding: 0 6px; }
 .missed { display: flex; flex-wrap: wrap; gap: 6px; }
 .missed span { background: var(--yellow-2); border: 2px solid var(--line); border-radius: 10px; padding: 2px 9px; font-size: 14px; font-weight: 700; }
+.history .h-round + .h-round { border-top: 2px dashed var(--line); padding-top: 10px; }
+.h-head { font-size: 16px; }
+.h-line { font-weight: 700; margin: 2px 0 6px; }
+.h-answers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.h-ans { border: 2px solid var(--ink); border-radius: 10px; padding: 1px 8px; font-size: 14px; font-weight: 700; background: var(--panel); }
+.h-ans.ok { background: #bff0cc; }
+.h-ans.rejected { background: #ffd0cb; text-decoration: line-through; }
+.h-ans.gold { background: #ffd84a; }
+.h-ans.pending { border-style: dashed; }
 .missed .more-count { background: none; border: 0; padding: 2px 2px; }
 
 /* ---------- lobby ---------- */

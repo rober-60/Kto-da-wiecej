@@ -93,6 +93,7 @@ Za udaną licytację dostaje się tyle punktów, ile wynosiła stawka. Nieudana 
 - **Koniec gry:** domyślnie po tym, jak każdy gracz dwa razy zaczynał licytację. Opcjonalnie gra kończy się, gdy ktoś dobije do 30 punktów.
 - Przy remisie decyduje jedna dogrywka z jednym tematem dla remisujących.
 - **Ekran wyniku rundy** mieści się na jednym ekranie telefonu: werdykt, jedna linijka „X zalicza 2 z 4”, linijka o przejęciu albo +1, od razu tabela z punktami, potem „Nie padło m.in.” (4 pozycje i „i jeszcze N”) i zwinięte listy odpowiedzi.
+- **Przebieg gry:** na ekranie końca gry rozwijana sekcja pokazuje każdą rundę: temat, kto wymieniał, ile z ilu, punkty i wszystkie odpowiedzi (zaliczone, odrzucone, złote, niesprawdzone), także z przejęcia.
 
 ### Przejęcie po wtopie
 

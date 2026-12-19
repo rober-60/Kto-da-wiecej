@@ -589,6 +589,39 @@
         .join('')}</div>`;
   }
 
+  /** Przebieg gry: każda runda z wynikiem i wszystkimi odpowiedziami (też z przejęcia). */
+  function historyHtml() {
+    const list = S.history || [];
+    if (!list.length) return '';
+    const chips = (answers) =>
+      answers.length
+        ? `<div class="h-answers">${answers
+            .map((a) => {
+              const shown = a.display && a.display.toLowerCase() !== a.text.toLowerCase() ? ` → ${a.display}` : '';
+              return `<span class="h-ans ${a.status} ${a.gold ? 'gold' : ''}" title="${esc(a.status === 'pending' ? 'niesprawdzona: nie zmieniała wyniku' : a.note || '')}">${a.gold ? '✦ ' : ''}${esc(a.text + shown)}</span>`;
+            })
+            .join('')}</div>`
+        : '<div class="muted small">Bez odpowiedzi.</div>';
+    const delta = (d) => `<span class="delta ${d >= 0 ? 'pos' : 'neg'}">${d >= 0 ? '+' : '−'}${Math.abs(d)}</span>`;
+    const rounds = list
+      .map((h) => {
+        const steal = h.steal
+          ? `<div class="h-line">Przejęcie: ${esc(h.steal.player)} ${h.steal.ok} z ${h.steal.needed} ${delta(h.steal.delta)}</div>${chips(h.steal.answers)}`
+          : '';
+        return `<div class="h-round">
+            <div class="h-head"><span class="muted">${h.tiebreak ? 'Dogrywka' : `${h.no}.`}</span> <b>${esc(h.topic)}</b></div>
+            <div class="h-line">${esc(h.answerer)}: ${h.ok} z ${h.target} ${delta(h.delta)}${h.gold ? ` <span class="delta goldd">✦+${h.gold}</span>` : ''}</div>
+            ${chips(h.answers)}
+            ${steal}
+          </div>`;
+      })
+      .join('');
+    return `<details class="card history" ${detailsAttrs('history')}>
+        <summary><b>Przebieg gry</b> <span class="muted small">(${list.length} ${list.length === 1 ? 'runda' : list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 12 || list.length % 100 > 14) ? 'rundy' : 'rund'})</span></summary>
+        <div class="stack" style="margin-top:10px">${rounds}</div>
+      </details>`;
+  }
+
   function gameoverBottom() {
     const host = isHost();
     const enough = S.players.filter((p) => p.connected).length >= 2;
@@ -597,6 +630,7 @@
         <h3>Wyniki</h3>
         ${scoreboard()}
         ${statsHtml()}
+        ${historyHtml()}
       </div>
       <div class="dock">
         ${
