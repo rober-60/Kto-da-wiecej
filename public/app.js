@@ -332,16 +332,20 @@
       <details class="more" ${detailsAttrs('more')}>
         <summary>Więcej opcji${changed.length ? ` <span class="muted small">· ${esc(changed.join(', '))}</span>` : ''}</summary>
         <div class="stack" style="margin-top:10px">
-          <label class="opt"><input type="checkbox" id="steal" ${st.steal ? 'checked' : ''}>
-            Przejęcie po wtopie <span class="muted small">(gracz z drugą stawką próbuje dokończyć)</span></label>
-          <label class="opt"><input type="checkbox" id="golden" ${st.golden ? 'checked' : ''}>
-            Złote odpowiedzi <span class="muted small">(mało oczywiste pozycje: +1 ekstra)</span></label>
+          <div class="opt-group">Zasady</div>
+          ${checkOpt('steal', 'Przejęcie po wtopie', 'Drugi w licytacji może dokończyć.')}
+          ${checkOpt('golden', 'Złote odpowiedzi', 'Mało oczywiste pozycje dają +1.')}
+          ${checkOpt('awayLoses', 'Wyjście z karty = porażka', 'Dotyczy tylko wymieniania.')}
+          <div class="opt-group">Tematy</div>
           ${topicsSettings()}
-          <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
-            Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
       </details>`;
   }
+
+  /** Pole wyboru z pogrubioną nazwą i krótkim opisem pod spodem; `id` to klucz w ustawieniach. */
+  const checkOpt = (id, label, hint) => `
+    <label class="opt"><input type="checkbox" id="${id}" ${S.settings[id] ? 'checked' : ''}>
+      <span class="opt-text"><b>${label}</b><span class="muted small">${hint}</span></span></label>`;
 
   const SOURCES = [
     ['mixed', 'Baza + własne'],
@@ -366,12 +370,10 @@
     const st = S.settings;
     const lim = S.customTopicLimits;
     return `
-      <div class="muted small">Źródło tematów</div>
       <div class="seg seg3">${SOURCES.map(
         ([v, label]) => `<button class="btn ${st.topicSource === v ? 'on' : ''}" data-act="topicSource" data-v="${v}">${label}</button>`,
       ).join('')}</div>
-      <label class="opt"><input type="checkbox" id="openTopics" ${st.openTopics ? 'checked' : ''}>
-        Tematy otwarte z bazy <span class="muted small">(bez listy, decyduje głosowanie)</span></label>
+      ${checkOpt('openTopics', 'Tematy otwarte z bazy', 'Bez listy, decyduje głosowanie.')}
       <div class="muted small">Własne tematy <b>${st.customTopics.length}/${lim.count}</b>
         <span class="muted">· działają jak tematy otwarte</span></div>
       ${customTopicList(true)}
@@ -997,46 +999,40 @@
     const r = S.round;
     const res = r.result;
     const who = nick(res.answererId);
-    const verdict = res.success
-      ? `<div class="big">Udało się!</div><div>${who} wymienia ${res.ok}/${res.target} i zdobywa <span class="delta pos">+${res.delta}</span></div>`
-      : `<div class="big">Nie udało się</div><div>${who}: ${res.ok}/${res.target}, <span class="delta neg">−${Math.abs(res.delta)}</span></div>
-         <div class="muted small">${esc(res.reason || '')}</div>
-         ${
-           res.steal
-             ? `<div class="steal-res ${res.steal.success ? 'win' : ''}">Przejęcie: ${nick(res.steal.playerId)} ${res.steal.ok}/${res.steal.needed} ·
-                  <span class="delta pos">+${res.steal.delta}</span> ${res.steal.success ? 'udane!' : 'nieudane'}</div>`
-             : res.secondId
-               ? `<div class="small">+1 dla ${nick(res.secondId)} za drugą najwyższą stawkę</div>`
-               : ''
-         }`;
-    const goldLine = Object.entries(res.gold || {})
-      .map(([id, n]) => `${nick(id)} <span class="delta goldd">✦+${n}</span>`)
-      .join(', ');
+    // Domyślny powód porażki („za mało zaliczonych”) wynika z liczb, więc pokazujemy tylko inne (np. wyjście z karty).
+    const reason = !res.success && res.reason && res.reason !== 'za mało zaliczonych odpowiedzi' ? res.reason : '';
+    const second = res.steal
+      ? `<div class="v-sub">Przejęcie: ${nick(res.steal.playerId)} ${res.steal.ok} z ${res.steal.needed}${res.steal.success ? ' – udane!' : ''}</div>`
+      : res.secondId
+        ? `<div class="v-sub">+1 dla ${nick(res.secondId)} za drugą stawkę</div>`
+        : '';
+    const answers = (list, title) =>
+      list.length
+        ? `<div class="spacer"></div><details class="card"><summary>${title} (${list.length})</summary><div class="spacer"></div>
+             <ul class="answers">${list.map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false })).join('')}</ul>
+           </details>`
+        : '';
+    const rest = (res.unnamed ?? res.missed.length) - res.missed.length;
     app.innerHTML = `
       ${topbar()}
       ${topicLine()}
-      <div class="verdict ${res.success ? 'win' : 'lose'}">${verdict}
-        ${goldLine ? `<div class="gold-res">Złote odpowiedzi: ${goldLine}</div>` : ''}</div>
-      <div class="spacer"></div>
+      <div class="verdict ${res.success ? 'win' : 'lose'}">
+        <div class="big">${res.success ? 'Udało się!' : 'Nie udało się'}</div>
+        <div class="v-sub">${who} zalicza ${res.ok} z ${res.target}</div>
+        ${reason ? `<div class="v-sub small">${esc(reason)}</div>` : ''}
+        ${second}
+      </div>
+      ${scoreboard(res.deltas, res.gold)}
       ${
         res.missed.length
-          ? `<div class="card stack"><div class="muted small">Nie padło m.in. (na liście: ${res.listSize}):</div>
-             <div class="missed">${res.missed.map((m) => `<span>${esc(m)}</span>`).join('')}</div></div>`
+          ? `<div class="spacer"></div><div class="card stack"><div class="muted small">Nie padło m.in.</div>
+             <div class="missed">${res.missed.map((m) => `<span>${esc(m)}</span>`).join('')}${
+               rest > 0 ? `<span class="more-count">i jeszcze ${rest}</span>` : ''
+             }</div></div>`
           : ''
       }
-      <div class="spacer"></div>
-      <details class="card"><summary>Odpowiedzi w tej rundzie (${r.answers.length})</summary><div class="spacer"></div>
-        <ul class="answers">${r.answers.map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false })).join('')}</ul>
-      </details>
-      ${
-        r.steal?.answers.length
-          ? `<div class="spacer"></div><details class="card"><summary>Odpowiedzi przy przejęciu (${r.steal.answers.length})</summary><div class="spacer"></div>
-               <ul class="answers">${r.steal.answers.map((a) => answerItem({ ...a, id: -2 }, { canChallenge: false, voting: false })).join('')}</ul>
-             </details>`
-          : ''
-      }
-      <div class="spacer"></div>
-      ${scoreboard(res.deltas, res.gold)}
+      ${answers(r.answers, 'Odpowiedzi w tej rundzie')}
+      ${answers(r.steal?.answers ?? [], 'Odpowiedzi przy przejęciu')}
       <div class="dock">
         ${timer()}
         ${isHost() ? '<div class="spacer"></div><button class="btn big primary" style="width:100%" data-act="next">Dalej</button>' : ''}

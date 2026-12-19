@@ -315,7 +315,6 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
   100% { transform: none; box-shadow: 0 0 0 0 rgba(255, 200, 0, 0), var(--shadow-sm); filter: none; }
 }
 .delta.goldd { color: #8a5a00; background: #ffd84a; border: 2px solid var(--ink); border-radius: 999px; padding: 0 6px; font-size: 0.85em; }
-.gold-res { margin-top: 6px; font-weight: 700; }
 .gold-count { color: #8a5a00; }
 @media (prefers-reduced-motion: reduce) { .answer.shine { animation: none; } }
 @keyframes pop { from { transform: scale(0.94); opacity: 0.3; } to { transform: none; opacity: 1; } }
@@ -338,12 +337,15 @@ h3 { font-size: 18px; }
     4px 5px 0 var(--ink);
 }
 .verdict .muted { color: var(--ink); }
+.verdict .v-sub { font-size: 17px; font-weight: 700; }
+.verdict .v-sub + .v-sub { font-size: 15px; margin-top: 2px; }
 .delta { font-weight: 800; }
 .delta.pos { color: var(--ok); }
 .delta.neg { color: var(--bad); }
 .verdict .delta { background: var(--panel); border: 2px solid var(--ink); border-radius: 8px; padding: 0 6px; }
 .missed { display: flex; flex-wrap: wrap; gap: 6px; }
 .missed span { background: var(--yellow-2); border: 2px solid var(--line); border-radius: 10px; padding: 2px 9px; font-size: 14px; font-weight: 700; }
+.missed .more-count { background: none; border: 0; padding: 2px 2px; }
 
 /* ---------- lobby ---------- */
 
@@ -366,7 +368,12 @@ h3 { font-size: 18px; }
 .cat.on { background: var(--yellow); }
 .cat.ro { cursor: default; }
 .opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
-.opt input { width: 20px; height: 20px; accent-color: var(--ink); }
+.opt input { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+.opt:has(.opt-text) { align-items: flex-start; }
+.opt:has(.opt-text) input { margin-top: 1px; }
+.opt-text { display: flex; flex-direction: column; gap: 1px; }
+.opt-text .muted { font-weight: 500; }
+.opt-group { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .seg3 { grid-template-columns: 1fr 1fr 1fr; }
 .seg3 .btn { padding-left: 4px; padding-right: 4px; font-size: 14px; }
@@ -676,8 +683,6 @@ kbd {
   from { opacity: 0; transform: scale(0.4) rotate(-8deg); }
   to { opacity: 1; transform: rotate(-3deg); }
 }
-.steal-res { margin-top: 8px; font-size: 15px; }
-.steal-res.win { font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   .steal-title, .steal-who, .steal-intro .muted { animation: none; }
 }

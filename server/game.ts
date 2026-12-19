@@ -46,7 +46,10 @@ interface RoundResult {
   secondId: string | null;
   reason: string | null;
   listSize: number;
+  /** Losowa próbka pozycji, które nie padły (do 4). */
   missed: string[];
+  /** Ile pozycji z listy w ogóle nie padło (razem z próbką). */
+  unnamed: number;
   /** Łączna zmiana punktów w rundzie (stawka + złote). */
   deltas: Record<string, number>;
   /** Złote bonusy w rundzie: gracz → liczba złotych (każda +1), osobno od punktów za stawkę. */
@@ -880,6 +883,7 @@ export class Room {
       reason: forced ?? (success ? null : 'za mało zaliczonych odpowiedzi'),
       listSize: r.topic.odpowiedzi.length,
       missed: [],
+      unnamed: 0,
       deltas,
       gold,
       steal: null,
@@ -914,11 +918,11 @@ export class Room {
     const all = [...r.answers, ...(r.steal?.answers ?? [])];
     const named = new Set(all.filter((a) => a.status === 'ok' && a.item !== null).map((a) => a.item));
     // Temat otwarty nie ma listy, więc nie ma też próbki „nie padło”.
-    res.missed = r.topic.odpowiedzi
-      .map((spellings, i) => ({ name: spellings[0], i }))
-      .filter((x) => !named.has(x.i))
+    const left = r.topic.odpowiedzi.map((spellings, i) => ({ name: spellings[0], i })).filter((x) => !named.has(x.i));
+    res.unnamed = left.length;
+    res.missed = left
       .sort(() => Math.random() - 0.5)
-      .slice(0, 12)
+      .slice(0, 4)
       .map((x) => x.name);
     r.result = res;
     r.draft = null;
