@@ -21,5 +21,91 @@
       ["Birmański"], ["Hausa"], ["Somalijski"], ["Keczua"], ["Guarani"], ["Maori"], ["Hawajski"],
       ["Grenlandzki"], ["Romani", "Romski"], ["Łużycki"], ["Retoromański"], ["Farerski"]
     ]
+  },
+  {
+    "id": "pojecia-gramatyczne",
+    "nazwa": "Pojęcia z gramatyki (części mowy, przypadki, czasy…)",
+    "kategoria": "język i słowa",
+    "trudnosc": 2,
+    "zlote": ["Partykuła", "Imiesłów", "Równoważnik zdania", "Strona zwrotna", "Dwuznak"],
+    "odpowiedzi": [
+      ["Rzeczownik"], ["Czasownik"], ["Przymiotnik"], ["Przysłówek"], ["Liczebnik"], ["Zaimek"],
+      ["Przyimek"], ["Spójnik"], ["Partykuła"], ["Wykrzyknik"],
+      ["Mianownik"], ["Dopełniacz"], ["Celownik"], ["Biernik"], ["Narzędnik"], ["Miejscownik"], ["Wołacz"],
+      ["Podmiot"], ["Orzeczenie"], ["Przydawka"], ["Dopełnienie"], ["Okolicznik"],
+      ["Imiesłów"], ["Bezokolicznik"],
+      ["Tryb oznajmujący"], ["Tryb rozkazujący"], ["Tryb przypuszczający"],
+      ["Strona czynna"], ["Strona bierna"], ["Strona zwrotna"],
+      ["Aspekt dokonany"], ["Aspekt niedokonany"],
+      ["Liczba pojedyncza"], ["Liczba mnoga"],
+      ["Rodzaj męski"], ["Rodzaj żeński"], ["Rodzaj nijaki"],
+      ["Czas przeszły"], ["Czas teraźniejszy"], ["Czas przyszły"],
+      ["Stopień równy"], ["Stopień wyższy"], ["Stopień najwyższy"],
+      ["Przypadek"], ["Deklinacja", "Odmiana przez przypadki"], ["Koniugacja", "Odmiana przez osoby"],
+      ["Sylaba"], ["Głoska"], ["Samogłoska"], ["Spółgłoska"], ["Dwuznak"], ["Akcent"],
+      ["Końcówka"], ["Rdzeń"], ["Przedrostek", "Prefiks"], ["Przyrostek", "Sufiks"],
+      ["Zdanie pojedyncze"], ["Zdanie złożone"], ["Równoważnik zdania"],
+      ["Synonim", "Wyraz bliskoznaczny"], ["Antonim", "Wyraz przeciwstawny"], ["Homonim"],
+      ["Związek frazeologiczny", "Frazeologizm"]
+    ]
+  },
+  {
+    "id": "srodki-stylistyczne",
+    "nazwa": "Środki stylistyczne (figury retoryczne)",
+    "kategoria": "język i słowa",
+    "trudnosc": 2,
+    "zlote": ["Synekdocha", "Litota", "Anakolut", "Pleonazm", "Paralelizm"],
+    "odpowiedzi": [
+      ["Metafora", "Przenośnia"], ["Porównanie"], ["Epitet"], ["Personifikacja", "Uosobienie"],
+      ["Ożywienie", "Animizacja"], ["Onomatopeja", "Wyraz dźwiękonaśladowczy"], ["Anafora"], ["Epifora"],
+      ["Hiperbola", "Wyolbrzymienie"], ["Oksymoron"], ["Apostrofa"], ["Pytanie retoryczne"],
+      ["Wykrzyknienie"], ["Inwersja", "Szyk przestawny"], ["Powtórzenie"], ["Wyliczenie", "Enumeracja"],
+      ["Eufemizm"], ["Ironia"], ["Sarkazm"], ["Peryfraza", "Omówienie"], ["Synekdocha"], ["Metonimia"],
+      ["Alegoria"], ["Symbol"], ["Kontrast", "Antyteza"], ["Paralelizm"], ["Aliteracja"], ["Neologizm"],
+      ["Archaizm"], ["Kolokwializm"], ["Dialektyzm"], ["Zdrobnienie", "Deminutywum"],
+      ["Zgrubienie", "Augmentatywum"], ["Elipsa"], ["Gradacja", "Stopniowanie"], ["Litota"],
+      ["Paradoks"], ["Pleonazm"], ["Tautologia"], ["Kalambur", "Gra słów"], ["Anakolut"], ["Rym"]
+    ]
+  },
+  {
+    "id": "znaki-interpunkcyjne",
+    "nazwa": "Znaki interpunkcyjne i typograficzne (wpisz nazwę)",
+    "kategoria": "język i słowa",
+    "trudnosc": 2,
+    "zlote": ["Półpauza", "Grawis", "Ampersand", "Promil", "Nawias ostrokątny"],
+    "odpowiedzi": [
+      ["Kropka"], ["Przecinek"], ["Średnik"], ["Dwukropek"], ["Wykrzyknik"], ["Pytajnik", "Znak zapytania"],
+      ["Cudzysłów"], ["Apostrof"], ["Myślnik", "Pauza"], ["Łącznik", "Dywiz"], ["Półpauza"],
+      ["Wielokropek", "Trzy kropki"], ["Nawias okrągły", "Nawias"], ["Nawias kwadratowy"],
+      ["Nawias klamrowy", "Klamra"], ["Nawias ostrokątny"], ["Ukośnik", "Slash"],
+      ["Ukośnik wsteczny", "Backslash"], ["Małpa", "Małpka"], ["Gwiazdka", "Asterysk"],
+      ["Kratka", "Hasztag", "Hashtag", "Krzyżyk", "Płotek"], ["Procent"], ["Promil"], ["Ampersand"],
+      ["Tylda", "Falka"], ["Daszek"], ["Podkreślnik", "Podłoga"], ["Pionowa kreska"], ["Paragraf"],
+      ["Plus"], ["Minus"], ["Znak równości", "Równa się"], ["Znak mniejszości", "Mniejsze niż"],
+      ["Znak większości", "Większe niż"], ["Dolar"], ["Euro"], ["Funt"], ["Stopień"], ["Grawis"]
+    ]
+  },
+  {
+    "id": "alfabety-i-pisma",
+    "nazwa": "Alfabety i pisma świata",
+    "kategoria": "język i słowa",
+    "trudnosc": 3,
+    "zlote": ["Ogham", "Głagolica", "Tifinagh", "Pismo linearne B", "Sylabariusz czirokeski"],
+    "odpowiedzi": [
+      ["Alfabet łaciński", "Łacinka", "Łaciński"], ["Cyrylica"], ["Alfabet grecki", "Grecki"],
+      ["Pismo arabskie", "Arabskie", "Alfabet arabski"], ["Alfabet hebrajski", "Hebrajski"],
+      ["Dewanagari", "Devanagari"], ["Hangul", "Hangeul", "Alfabet koreański"], ["Hiragana"], ["Katakana"],
+      ["Kanji"], ["Pismo chińskie", "Chińskie znaki", "Hanzi"], ["Alfabet gruziński", "Gruziński"],
+      ["Alfabet ormiański", "Ormiański"], ["Pismo tajskie", "Tajskie"], ["Pismo khmerskie", "Khmerskie"],
+      ["Pismo tybetańskie", "Tybetańskie"], ["Pismo etiopskie", "Ge'ez", "Etiopskie"],
+      ["Runy", "Pismo runiczne", "Futhark"], ["Ogham", "Ogam"], ["Hieroglify", "Hieroglify egipskie"],
+      ["Pismo klinowe"], ["Alfabet Braille'a", "Braille", "Brajl"], ["Głagolica"],
+      ["Pismo bengalskie", "Bengalskie"], ["Pismo tamilskie", "Tamilskie"], ["Gurmukhi", "Pismo pendżabskie"],
+      ["Pismo syngaleskie", "Syngaleskie"], ["Pismo birmańskie", "Birmańskie"],
+      ["Pismo laotańskie", "Laotańskie"], ["Pismo mongolskie", "Mongolskie"],
+      ["Pismo gudźarati", "Gudźarati"], ["Pismo telugu", "Telugu"], ["Alfabet fenicki", "Fenicki"],
+      ["Pismo linearne B", "Linearne B"], ["Pismo Majów", "Glify Majów"],
+      ["Sylabariusz czirokeski", "Czirokeski"], ["Tifinagh"]
+    ]
   }
 ]

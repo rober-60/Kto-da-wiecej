@@ -379,6 +379,7 @@ h3 { font-size: 18px; }
 details summary { cursor: pointer; color: var(--ink); font-weight: 700; }
 details ol, details ul { padding-left: 20px; margin: 8px 0 0; }
 details li { margin-bottom: 4px; }
+.rules.extras { margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--line); padding-left: 20px; }
 
 /* ---------- powiadomienie ---------- */
 
@@ -422,6 +423,11 @@ details li { margin-bottom: 4px; }
 .settings-sum { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
 .settings-sum span { white-space: nowrap; }
 @media (max-width: 420px) { .settings-sum { font-size: 12px; column-gap: 6px; } }
+/* „Więcej opcji” w ustawieniach: oddzielone kreską, zwinięte domyślnie. */
+.settings .more { border-top: 2px dashed var(--line); padding-top: 10px; margin-top: 4px; }
+.settings .more summary { display: list-item; list-style: disclosure-closed inside; }
+.settings .more[open] summary { list-style: disclosure-open inside; }
+.settings .more summary b::after { content: none; }
 .slider { display: flex; flex-direction: column; gap: 6px; }
 .slider input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
 

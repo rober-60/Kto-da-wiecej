@@ -310,15 +310,33 @@
           </div>
           ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki.')}
           ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
-          ${topicsSettings()}
           <div class="muted small">Kategorie (kliknij, żeby wyłączyć)</div>
           <div class="cats">${cats}</div>
-          <label class="opt"><input type="checkbox" id="openTopics" ${st.openTopics ? 'checked' : ''}>
-            Tematy otwarte z bazy <span class="muted small">(bez listy, decyduje głosowanie)</span></label>
+          ${moreOptions()}
+        </div>
+      </details>`;
+  }
+
+  /** Rzadziej zmieniane opcje, schowane pod „Więcej opcji”. W podsumowaniu widać, co odbiega od domyślnych. */
+  function moreOptions() {
+    const st = S.settings;
+    const changed = [
+      !st.steal && 'bez przejęcia',
+      !st.golden && 'bez złotych',
+      st.topicSource !== 'mixed' && SOURCES.find(([v]) => v === st.topicSource)?.[1].toLowerCase(),
+      !st.openTopics && 'bez otwartych',
+      st.customTopics.length && `własne: ${st.customTopics.length}`,
+      st.awayLoses && 'wyjście z karty = porażka',
+    ].filter(Boolean);
+    return `
+      <details class="more" ${detailsAttrs('more')}>
+        <summary>Więcej opcji${changed.length ? ` <span class="muted small">· ${esc(changed.join(', '))}</span>` : ''}</summary>
+        <div class="stack" style="margin-top:10px">
           <label class="opt"><input type="checkbox" id="steal" ${st.steal ? 'checked' : ''}>
             Przejęcie po wtopie <span class="muted small">(gracz z drugą stawką próbuje dokończyć)</span></label>
           <label class="opt"><input type="checkbox" id="golden" ${st.golden ? 'checked' : ''}>
             Złote odpowiedzi <span class="muted small">(mało oczywiste pozycje: +1 ekstra)</span></label>
+          ${topicsSettings()}
           <label class="opt"><input type="checkbox" id="awayLoses" ${st.awayLoses ? 'checked' : ''}>
             Wyjście z karty w trakcie wymieniania – porażka</label>
         </div>
@@ -352,6 +370,8 @@
       <div class="seg seg3">${SOURCES.map(
         ([v, label]) => `<button class="btn ${st.topicSource === v ? 'on' : ''}" data-act="topicSource" data-v="${v}">${label}</button>`,
       ).join('')}</div>
+      <label class="opt"><input type="checkbox" id="openTopics" ${st.openTopics ? 'checked' : ''}>
+        Tematy otwarte z bazy <span class="muted small">(bez listy, decyduje głosowanie)</span></label>
       <div class="muted small">Własne tematy <b>${st.customTopics.length}/${lim.count}</b>
         <span class="muted">· działają jak tematy otwarte</span></div>
       ${customTopicList(true)}
@@ -379,20 +399,22 @@
   const rules = () => `
     <details class="card" ${detailsAttrs('rules')}>
       <summary>Jak grać?</summary>
-      <ol>
-        <li>Wszyscy widzą temat, np. „Państwa Europy”.</li>
-        <li>Po kolei licytujecie, ile rzeczy z tego tematu wymienicie. Kto spasuje, odpada z licytacji. Na decyzję jest ${times().turn} s.</li>
-        <li>Zwycięzca licytacji wpisuje odpowiedzi: ma ${baseSecs()} s + ${times().answerPerItem} s za każdą zadeklarowaną pozycję. Pozostali patrzą na żywo i mogą zakwestionować odpowiedź.</li>
-        <li>Odpowiedzi spoza listy rozstrzyga głosowanie (remis na korzyść odpowiadającego).</li>
+      <ol class="rules">
+        <li><b>Temat</b>, np. „Państwa Europy”.</li>
+        <li><b>Licytacja:</b> ile z tego wymienisz? Podbijasz albo pasujesz (${times().turn} s).</li>
+        <li><b>Wymienianie:</b> kto dał najwięcej, wpisuje: ${baseSecs()} s + ${times().answerPerItem} s za pozycję. Inni mogą zakwestionować odpowiedź, wtedy decyduje głosowanie.</li>
+        <li><b>Punkty:</b> udało się → +stawka, wtopa → −połowa stawki.</li>
+      </ol>
+      <ul class="rules extras">
         ${
           S?.settings?.steal === false
-            ? '<li>Udało się: + stawka. Nie udało się: − połowa stawki, a gracz z drugą najwyższą stawką dostaje +1.</li>'
-            : `<li>Udało się: + stawka. Nie udało się: − połowa stawki.</li>
-               <li>Po wtopie gracz z drugą najwyższą stawką ma szansę na przejęcie: dopisuje brakujące pozycje. Udane przejęcie daje mu + połowę stawki, nieudane +1.</li>`
+            ? '<li><b>Po wtopie</b> drugi w licytacji dostaje +1.</li>'
+            : '<li><b>Przejęcie:</b> po wtopie drugi w licytacji może dokończyć. Uda się → +połowa stawki, nie → +1.</li>'
         }
-        ${S?.settings?.golden === false ? '' : '<li>Złote odpowiedzi (mało oczywiste pozycje) dają +1 ekstra, nawet gdy runda się nie uda. Złote błyskają dopiero po zaliczeniu.</li>'}
-      </ol>
-      <p class="small muted">Gra dla 2 – 10 osób.</p>
+        ${S?.settings?.golden === false ? '' : '<li><b>Złote odpowiedzi:</b> mało oczywiste pozycje dają +1 ekstra, nawet przy wtopie.</li>'}
+        ${S?.settings?.openTopics === false && !S?.settings?.customTopics?.length ? '' : '<li><b>Temat otwarty:</b> nie ma listy, każdą odpowiedź zatwierdza głosowanie.</li>'}
+      </ul>
+      <p class="small muted">Gra dla 2–10 osób.</p>
     </details>`;
 
   // ---------- ekrany ----------

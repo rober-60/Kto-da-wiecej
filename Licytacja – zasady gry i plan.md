@@ -77,6 +77,8 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 - **Źródło tematów:** „baza + własne” (domyślnie), „tylko własne”, „tylko baza”. Przy „baza + własne” najpierw losowo wypadają wszystkie własne tematy (każdy raz), potem tematy z bazy. „Tylko własne” wymaga co najmniej jednego tematu, inaczej start gry pokazuje błąd.
 - **Tematy otwarte z bazy** (domyślnie włączone): pozwala wyłączyć wbudowane tematy otwarte.
 
+**Układ ustawień w lobby:** domyślne wartości mają dawać dobrą grę bez zmieniania czegokolwiek. Na wierzchu są tylko najczęściej zmieniane: koniec gry, dwa czasy i kategorie. Przejęcie, złote odpowiedzi, źródło tematów, tematy otwarte, własne tematy i „wyjście z karty – porażka” są schowane pod rozwijanym „Więcej opcji”. Jego nagłówek wymienia opcje zmienione względem domyślnych. „Jak grać?” to krótkie punkty do przeczytania w ok. 30 sekund.
+
 ## Punktacja i koniec gry
 
 Za udaną licytację dostaje się tyle punktów, ile wynosiła stawka. Nieudana kosztuje połowę stawki, zaokrągloną w górę, więc ryzyko się opłaca, ale nie za wszelką cenę.
