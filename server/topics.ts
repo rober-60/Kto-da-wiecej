@@ -73,10 +73,18 @@ export function customTopic(name: string, key: string): Topic {
   return { id: `wlasny:${key}`, nazwa: name, kategoria: 'własne', trudnosc: 0, odpowiedzi: [], otwarty: true, index: buildIndex([]), gold: new Set() };
 }
 
-export const CATEGORIES: { id: string; count: number }[] = [...new Set(TOPICS.map((t) => t.kategoria))]
+/**
+ * `byDifficulty` i `openByDifficulty`: liczba tematów z listą i tematów otwartych o trudności 1, 2 i 3,
+ * żeby lobby mogło liczyć tematy po filtrze trudności i opcji tematów otwartych.
+ */
+export const CATEGORIES: { id: string; count: number; byDifficulty: number[]; openByDifficulty: number[] }[] = [...new Set(TOPICS.map((t) => t.kategoria))]
   .sort((a, b) => {
     const ia = CATEGORY_ORDER.indexOf(a);
     const ib = CATEGORY_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'pl');
   })
-  .map((id) => ({ id, count: TOPICS.filter((t) => t.kategoria === id).length }));
+  .map((id) => {
+    const list = TOPICS.filter((t) => t.kategoria === id);
+    const by = (open: boolean) => [1, 2, 3].map((d) => list.filter((t) => t.trudnosc === d && !!t.otwarty === open).length);
+    return { id, count: list.length, byDifficulty: by(false), openByDifficulty: by(true) };
+  });

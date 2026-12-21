@@ -121,8 +121,16 @@ export interface Times {
   vote: number; // głosowanie: podstawa, do której dochodzi T.voteAnswer za każdą odpowiedź do sprawdzenia
 }
 
+export type PresetId = 'klasyczna' | 'szybka';
+
 export interface Settings {
+  /** Gotowy tryb albo „własna”, gdy gospodarz zmienił cokolwiek poza kategoriami. */
+  preset: PresetId | 'wlasna';
   endMode: 'rounds' | 'points';
+  /** Przy endMode 'rounds': ile razy każdy gracz zaczyna licytację (1–3). */
+  roundsPerPlayer: number;
+  /** Dozwolone poziomy trudności tematów z bazy (1–3); własne tematy ich nie mają. */
+  difficulty: number[];
   categories: string[];
   awayLoses: boolean;
   /** Przejęcie po wtopie przez gracza z drugą stawką. */
@@ -147,11 +155,37 @@ export const TIME_RANGES: Record<keyof Times, { min: number; max: number; step: 
   answerPerItem: { min: 3, max: 10, step: 1, def: 4 },
   vote: { min: 10, max: 60, step: 5, def: 10 },
 };
-const defaultTimes = (): Times => ({
-  turn: TIME_RANGES.turn.def,
-  answerPerItem: TIME_RANGES.answerPerItem.def,
-  vote: TIME_RANGES.vote.def,
-});
+export const ROUNDS_PER_PLAYER = { min: 1, max: 3 };
+
+/** Wartości, które ustawia gotowy tryb. Kategorie, źródło tematów i własne tematy zostają bez zmian. */
+type PresetValues = Pick<Settings, 'endMode' | 'roundsPerPlayer' | 'difficulty' | 'steal' | 'golden' | 'openTopics' | 'awayLoses' | 'times'>;
+
+export const PRESETS: Record<PresetId, PresetValues> = {
+  // Klasyczna = dotychczasowe ustawienia domyślne.
+  klasyczna: {
+    endMode: 'rounds',
+    roundsPerPlayer: 2,
+    difficulty: [1, 2, 3],
+    steal: true,
+    golden: true,
+    openTopics: true,
+    awayLoses: false,
+    times: { turn: TIME_RANGES.turn.def, answerPerItem: TIME_RANGES.answerPerItem.def, vote: TIME_RANGES.vote.def },
+  },
+  // Szybka: mniej rund, bez trudnych tematów i bez etapów, które wydłużają rundę (przejęcie, tematy otwarte).
+  szybka: {
+    endMode: 'rounds',
+    roundsPerPlayer: 1,
+    difficulty: [1, 2],
+    steal: false,
+    golden: true,
+    openTopics: false,
+    awayLoses: false,
+    times: { turn: 10, answerPerItem: 3, vote: 10 },
+  },
+};
+
+const presetValues = (id: PresetId): PresetValues => structuredClone(PRESETS[id]);
 
 export type Action =
   | { type: 'start' }
@@ -214,15 +248,11 @@ export class Room {
   hostId = '';
   phase: Phase = 'lobby';
   settings: Settings = {
-    endMode: 'rounds',
+    preset: 'klasyczna',
+    ...presetValues('klasyczna'),
     categories: CATEGORIES.map((c) => c.id),
-    awayLoses: false,
-    steal: true,
-    golden: true,
     topicSource: 'mixed',
-    openTopics: true,
     customTopics: [],
-    times: defaultTimes(),
   };
   roundNo = 0;
   totalRounds = 0;
@@ -495,7 +525,24 @@ export class Room {
 
   private updateSettings(s: Partial<Settings>): string | null {
     if (this.phase !== 'lobby' && this.phase !== 'gameover') return 'Ustawienia można zmienić tylko przed grą.';
+    if (Array.isArray(s.difficulty)) {
+      const valid = [1, 2, 3].filter((d) => s.difficulty!.includes(d));
+      if (valid.length === 0) return 'Zostaw włączony co najmniej jeden poziom trudności.';
+    }
+    if (s.preset === 'klasyczna' || s.preset === 'szybka') {
+      Object.assign(this.settings, presetValues(s.preset));
+      this.settings.preset = s.preset;
+    } else if (s.preset === 'wlasna') {
+      this.settings.preset = 'wlasna';
+    }
+    // Zmiana czegokolwiek poza kategoriami i samym trybem oznacza tryb „Własna”.
+    if (Object.keys(s).some((k) => k !== 'preset' && k !== 'categories')) this.settings.preset = 'wlasna';
     if (s.endMode === 'rounds' || s.endMode === 'points') this.settings.endMode = s.endMode;
+    if (s.roundsPerPlayer !== undefined) {
+      const n = Math.round(Number(s.roundsPerPlayer));
+      if (Number.isFinite(n)) this.settings.roundsPerPlayer = Math.min(ROUNDS_PER_PLAYER.max, Math.max(ROUNDS_PER_PLAYER.min, n));
+    }
+    if (Array.isArray(s.difficulty)) this.settings.difficulty = [1, 2, 3].filter((d) => s.difficulty!.includes(d));
     if (typeof s.awayLoses === 'boolean') this.settings.awayLoses = s.awayLoses;
     if (typeof s.steal === 'boolean') this.settings.steal = s.steal;
     if (typeof s.golden === 'boolean') this.settings.golden = s.golden;
@@ -547,7 +594,7 @@ export class Room {
     }
     for (const p of this.players) p.score = 0;
     this.roundNo = 0;
-    this.totalRounds = this.settings.endMode === 'rounds' ? this.players.length * 2 : 0;
+    this.totalRounds = this.settings.endMode === 'rounds' ? this.players.length * this.settings.roundsPerPlayer : 0;
     this.usedTopics.clear();
     this.winners = [];
     this.walkover = false;
@@ -612,7 +659,7 @@ export class Room {
   }
 
   private pickTopic(): Topic {
-    const { topicSource, customTopics, categories, openTopics } = this.settings;
+    const { topicSource, customTopics, categories, openTopics, difficulty } = this.settings;
     const random = (list: Topic[]) => list[Math.floor(Math.random() * list.length)];
     const take = (t: Topic) => (this.usedTopics.add(t.id), t);
 
@@ -627,7 +674,10 @@ export class Room {
       }
     }
 
-    let pool = TOPICS.filter((t) => categories.includes(t.kategoria) && (openTopics || !t.otwarty));
+    const allowed = (t: Topic) => categories.includes(t.kategoria) && (openTopics || !t.otwarty);
+    let pool = TOPICS.filter((t) => allowed(t) && difficulty.includes(t.trudnosc));
+    // Gdy filtr trudności nic nie zostawia, ignorujemy go; gdy nawet kategorie nic nie dają, losujemy z całej bazy.
+    if (pool.length === 0) pool = TOPICS.filter(allowed);
     if (pool.length === 0) pool = TOPICS.filter((t) => !t.otwarty);
     let fresh = pool.filter((t) => !this.usedTopics.has(t.id));
     if (fresh.length === 0) {
@@ -1127,6 +1177,8 @@ export class Room {
       categories: CATEGORIES,
       pointsToWin: POINTS_TO_WIN,
       timeRanges: TIME_RANGES,
+      presets: PRESETS,
+      roundsPerPlayerRange: ROUNDS_PER_PLAYER,
       answerBaseSecs: T.answerBase / 1000,
       stealTimes: { baseSecs: T.stealBase / 1000, maxSecs: T.stealMax / 1000 },
       customTopicLimits: { count: MAX_CUSTOM_TOPICS, minLen: CUSTOM_TOPIC_LEN.min, maxLen: CUSTOM_TOPIC_LEN.max },

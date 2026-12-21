@@ -197,6 +197,43 @@ try {
 
   for (const b of [A, B, C2]) b.socket.disconnect();
 
+  // --- Tryby gry, długość gry i filtr trudności ---
+  {
+    const P = makeBot('Patryk', 'Patryk-token-pr1');
+    const R = makeBot('Róża', 'Roza-token-pr1');
+    const room = await emit(P, 'create', { token: P.token, nick: 'Patryk' });
+    P.id = room.playerId;
+    R.id = (await emit(R, 'join', { code: room.code, token: R.token, nick: 'Róża' })).playerId;
+    let w = await until(P, (s) => s.players.length === 2);
+    const k = w.presets.klasyczna;
+    check(
+      w.settings.preset === 'klasyczna' && w.settings.roundsPerPlayer === 2 && w.settings.difficulty.length === 3 && w.settings.times.turn === k.times.turn,
+      'nowy pokój: tryb klasyczny (dotychczasowe domyślne)',
+    );
+    await act(P, 'settings', { settings: { preset: 'szybka' } });
+    w = await until(P, (s) => s.settings.preset === 'szybka');
+    const q = w.presets.szybka;
+    check(
+      w.settings.roundsPerPlayer === q.roundsPerPlayer && !w.settings.steal && !w.settings.openTopics && w.settings.times.answerPerItem === q.times.answerPerItem && w.settings.difficulty.join() === '1,2',
+      'tryb szybki ustawia swoje wartości',
+    );
+    await act(P, 'settings', { settings: { categories: ['geografia', 'polska'] } });
+    w = await until(P, (s) => s.settings.categories.length === 2);
+    check(w.settings.preset === 'szybka', 'zmiana kategorii nie zmienia trybu');
+    check((await act(P, 'settings', { settings: { difficulty: [] } })).error, 'bez żadnej trudności: błąd');
+    await act(P, 'settings', { settings: { difficulty: [3, 7], roundsPerPlayer: 9 } });
+    w = await until(P, (s) => s.settings.preset === 'wlasna');
+    check(w.settings.difficulty.join() === '3' && w.settings.roundsPerPlayer === 3, 'inna zmiana → „Własna”; trudność odfiltrowana, rundy przycięte do 3');
+    check(w.settings.times.answerPerItem === q.times.answerPerItem, '„Własna” zaczyna od wartości poprzedniego trybu');
+    await act(P, 'settings', { settings: { roundsPerPlayer: 1 } });
+    await until(P, (s) => s.settings.roundsPerPlayer === 1);
+    await act(P, 'start');
+    w = await until(P, (s) => s.phase === 'topic');
+    check(w.totalRounds === 2, `każdy zaczyna 1× → ${w.totalRounds} rundy przy 2 graczach`);
+    check(w.round.topic.trudnosc === 3 && ['geografia', 'polska'].includes(w.round.topic.kategoria), `filtr trudności: ${w.round.topic.nazwa} (${w.round.topic.trudnosc})`);
+    for (const b of [P, R]) b.socket.disconnect();
+  }
+
   // --- Przejęcie nieudane, limit 40 s i wyłączona opcja ---
   {
     const D = makeBot('Dorota', 'Dorota-token-st1');

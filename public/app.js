@@ -284,64 +284,136 @@
       </div>`;
   }
 
+  const PRESET_NAMES = { klasyczna: 'Klasyczna', szybka: 'Szybka', wlasna: 'Własna' };
+  const DIFF_NAMES = ['łatwe', 'średnie', 'trudne'];
+  const rundy = (n) => (n === 1 ? 'runda' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'rundy' : 'rund');
+  const lengthLabel = (v) => (v.endMode === 'points' ? `do ${S.pointsToWin} pkt` : `każdy zaczyna ${v.roundsPerPlayer}×`);
+  // Do szacunków w lobby liczymy co najmniej 2 graczy (mniej nie zacznie gry).
+  const playerCount = () => Math.max(2, S.players.filter((p) => p.connected).length);
+
+  /** Przybliżony czas gry w minutach: runda to temat, licytacja, młotek, wymienianie ok. 4 pozycji, głosowanie i wynik. */
+  function estimate(v) {
+    if (v.endMode === 'points') return null;
+    const t = v.times;
+    const round = 5 + t.turn * 2 + 2.6 + baseSecs() + t.answerPerItem * 4 + (v.openTopics ? t.vote : 3) + 9 + (v.steal ? 8 : 0);
+    const rounds = playerCount() * v.roundsPerPlayer;
+    return { rounds, min: Math.max(1, Math.round((rounds * round) / 60)) };
+  }
+
+  /** Ile tematów z bazy pasuje do kategorii, trudności i opcji tematów otwartych (własne liczone osobno). */
+  const topicCount = (c, diff, open = S.settings.openTopics) =>
+    [0, 1, 2].reduce((sum, i) => sum + (diff.includes(i + 1) ? c.byDifficulty[i] + (open ? c.openByDifficulty[i] : 0) : 0), 0);
+
+  function presetTile(id) {
+    const st = S.settings;
+    let d = 'Wszystkie<br>opcje';
+    if (id !== 'wlasna') {
+      const e = estimate(S.presets[id]);
+      d = e ? `${e.rounds} ${rundy(e.rounds)}<br>ok. ${e.min} min` : lengthLabel(S.presets[id]);
+    }
+    return `<button class="mode-tile ${st.preset === id ? 'on' : ''}" data-act="preset" data-v="${id}"><b>${PRESET_NAMES[id]}</b><span class="d">${d}</span></button>`;
+  }
+
+  /** Chipy pod nagłówkiem: tryb, długość, dwa czasy, a przy „Własnej” to, co odbiega od trybu klasycznego. */
+  function settingsChips() {
+    const st = S.settings;
+    const chips = [`<span class="mode">${PRESET_NAMES[st.preset]}</span>`, lengthLabel(st), `${st.times.turn} s na decyzję`, `${st.times.answerPerItem} s na odpowiedź`];
+    if (st.preset === 'wlasna') {
+      const k = S.presets.klasyczna;
+      chips.push(
+        ...[
+          st.difficulty.length < 3 && `trudność: ${st.difficulty.map((d) => DIFF_NAMES[d - 1]).join(', ')}`,
+          !st.steal && 'bez przejęcia',
+          !st.golden && 'bez złotych',
+          !st.openTopics && 'bez otwartych',
+          st.topicSource !== 'mixed' && SOURCES.find(([v]) => v === st.topicSource)?.[1].toLowerCase(),
+          st.customTopics.length && `własne: ${st.customTopics.length}`,
+          st.awayLoses && 'wyjście z karty = porażka',
+          st.times.vote !== k.times.vote && `głosowanie ${st.times.vote} s`,
+        ].filter(Boolean),
+      );
+    }
+    return chips.map((c) => (c.startsWith('<span') ? c : `<span>${esc(c)}</span>`)).join('');
+  }
+
   function settingsCard() {
     const st = S.settings;
+    const custom = st.preset === 'wlasna';
     const cats = S.categories
       .map((c) => {
         const on = st.categories.includes(c.id);
-        return `<span class="cat ${on ? 'on' : ''}" data-act="cat" data-v="${esc(c.id)}">${esc(c.id)} <span class="muted">${c.count}</span></span>`;
+        const n = topicCount(c, st.difficulty);
+        return `<span class="cat ${on ? 'on' : ''} ${n ? '' : 'empty'}" data-act="cat" data-v="${esc(c.id)}">${esc(c.id)} <span class="muted">${n}</span></span>`;
       })
       .join('');
-    const summary = [
-      st.endMode === 'rounds' ? 'każdy zaczyna 2×' : `do ${S.pointsToWin} pkt`,
-      `${st.times.turn} s na decyzję`,
-      `${st.times.answerPerItem} s na odpowiedź`,
-    ]
-      .map((x) => `<span>${x}</span>`)
-      .join('');
+    // Ostrzeżenia o puli tematów: pusta (serwer wtedy pomija filtr trudności) albo mniejsza niż liczba rund.
+    const pool = S.categories.filter((c) => st.categories.includes(c.id)).reduce((sum, c) => sum + topicCount(c, st.difficulty), 0);
+    const e = estimate(st);
+    let warn = '';
+    if (st.topicSource !== 'custom') {
+      if (pool === 0) warn = 'Przy tych kategoriach i trudności nie ma tematów. Gra pominie filtr trudności.';
+      else if (e && pool + st.customTopics.length < e.rounds) warn = `Tylko ${pool} tematów na ${e.rounds} ${rundy(e.rounds)}: tematy mogą się powtórzyć.`;
+    }
+    const v = S.presets[st.preset];
+    const presetSum = custom
+      ? ''
+      : `<div class="muted small preset-sum">${[
+          lengthLabel(v),
+          `${v.times.turn} s na decyzję`,
+          `${v.times.answerPerItem} s na odpowiedź`,
+          v.difficulty.length === 3 ? 'wszystkie trudności' : `tematy ${v.difficulty.map((d) => DIFF_NAMES[d - 1]).join(' i ')}`,
+          v.steal ? 'z przejęciem' : 'bez przejęcia',
+          !v.openTopics && 'bez tematów otwartych',
+        ]
+          .filter(Boolean)
+          .join(' · ')}. Zmienisz to w trybie „Własna”.</div>`;
     return `
       <details class="card settings" ${detailsAttrs('settings')}>
-        <summary><b>Ustawienia gry</b><div class="muted small settings-sum">${summary}</div></summary>
-        <div class="stack" style="margin-top:12px">
-          <div class="muted small">Koniec gry</div>
-          <div class="seg">
-            <button class="btn ${st.endMode === 'rounds' ? 'on' : ''}" data-act="mode" data-v="rounds">Każdy zaczyna 2×</button>
-            <button class="btn ${st.endMode === 'points' ? 'on' : ''}" data-act="mode" data-v="points">Do ${S.pointsToWin} pkt</button>
-          </div>
-          ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki.')}
-          ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
-          <div class="muted small">Kategorie (kliknij, żeby wyłączyć)</div>
+        <summary><b>Ustawienia gry</b><div class="sum-chips">${settingsChips()}</div></summary>
+        <div class="stack" style="margin-top:14px">
+          <div class="modes">${['klasyczna', 'szybka', 'wlasna'].map(presetTile).join('')}</div>
+          ${presetSum}
+          ${custom ? customSettings() : ''}
+          <div class="${custom ? 'opt-group group' : 'muted small'}">${custom ? 'Kategorie' : 'Kategorie (kliknij, żeby wyłączyć)'}</div>
           <div class="cats">${cats}</div>
-          ${moreOptions()}
+          ${warn ? `<div class="warn">${warn}</div>` : ''}
         </div>
       </details>`;
   }
 
-  /** Rzadziej zmieniane opcje, schowane pod „Więcej opcji”. W podsumowaniu widać, co odbiega od domyślnych. */
-  function moreOptions() {
+  /** Tryb „Własna”: wszystkie opcje w trzech grupach. */
+  function customSettings() {
     const st = S.settings;
-    const changed = [
-      !st.steal && 'bez przejęcia',
-      !st.golden && 'bez złotych',
-      st.topicSource !== 'mixed' && SOURCES.find(([v]) => v === st.topicSource)?.[1].toLowerCase(),
-      !st.openTopics && 'bez otwartych',
-      st.customTopics.length && `własne: ${st.customTopics.length}`,
-      st.awayLoses && 'wyjście z karty = porażka',
-      st.times.vote !== S.timeRanges.vote.def && `głosowanie ${st.times.vote} s`,
-    ].filter(Boolean);
+    const e = estimate(st);
+    const lengths = [1, 2, 3, 'pts']
+      .map((l) => {
+        const on = l === 'pts' ? st.endMode === 'points' : st.endMode === 'rounds' && st.roundsPerPlayer === l;
+        return `<button class="btn ${on ? 'on' : ''}" data-act="length" data-v="${l}">${l === 'pts' ? `${S.pointsToWin} pkt` : `${l}×`}</button>`;
+      })
+      .join('');
+    const totals = [1, 2, 3].map((d) => S.categories.reduce((sum, c) => sum + topicCount(c, [d]), 0));
+    const diffs = DIFF_NAMES.map(
+      (n, i) =>
+        `<span class="cat ${st.difficulty.includes(i + 1) ? 'on' : ''}" data-act="diff" data-v="${i + 1}"><span class="stars">${'★'.repeat(i + 1)}</span> ${n} <span class="muted">${totals[i]}</span></span>`,
+    ).join('');
     return `
-      <details class="more" ${detailsAttrs('more')}>
-        <summary>Więcej opcji${changed.length ? ` <span class="muted small">· ${esc(changed.join(', '))}</span>` : ''}</summary>
-        <div class="stack" style="margin-top:10px">
-          <div class="opt-group">Zasady</div>
-          ${checkOpt('steal', 'Przejęcie po wtopie', 'Drugi w licytacji może dokończyć.')}
-          ${checkOpt('golden', 'Złote odpowiedzi', 'Mało oczywiste pozycje dają +1.')}
-          ${checkOpt('awayLoses', 'Wyjście z karty = porażka', 'Dotyczy tylko wymieniania.')}
-          ${slider('vote', 'Czas na głosowanie', `Plus ${VOTE_PER_ANSWER} s za każdą odpowiedź do sprawdzenia.`)}
-          <div class="opt-group">Tematy</div>
-          ${topicsSettings()}
-        </div>
-      </details>`;
+      <div class="opt-group group">Gra</div>
+      <div class="muted small">Długość gry</div>
+      <div class="seg seg4">${lengths}</div>
+      <div class="muted small hint">${
+        e ? `Każdy zaczyna licytację ${st.roundsPerPlayer}×: przy ${playerCount()} graczach to ${e.rounds} ${rundy(e.rounds)}.` : `Gra trwa, aż ktoś zdobędzie ${S.pointsToWin} pkt.`
+      }</div>
+      <div class="muted small">Trudność tematów</div>
+      <div class="cats diff">${diffs}</div>
+      ${slider('turn', 'Czas na decyzję w licytacji', 'Tyle ma gracz na podbicie stawki.')}
+      ${slider('answerPerItem', 'Czas na jedną odpowiedź', answerExample(st.times.answerPerItem))}
+      <div class="opt-group group">Zasady</div>
+      ${checkOpt('steal', 'Przejęcie po wtopie', 'Drugi w licytacji może dokończyć.')}
+      ${checkOpt('golden', 'Złote odpowiedzi', 'Mało oczywiste pozycje dają +1.')}
+      ${checkOpt('awayLoses', 'Wyjście z karty = porażka', 'Dotyczy tylko wymieniania.')}
+      ${slider('vote', 'Czas na głosowanie', `Plus ${VOTE_PER_ANSWER} s za każdą odpowiedź do sprawdzenia.`)}
+      <div class="opt-group group">Tematy</div>
+      ${topicsSettings()}`;
   }
 
   const VOTE_PER_ANSWER = 2;
@@ -1422,9 +1494,19 @@
         }
         break;
       }
-      case 'mode':
-        send('settings', { settings: { endMode: v } });
+      case 'preset':
+        if (v !== S.settings.preset) send('settings', { settings: { preset: v } });
         break;
+      case 'length':
+        send('settings', { settings: v === 'pts' ? { endMode: 'points' } : { endMode: 'rounds', roundsPerPlayer: Number(v) } });
+        break;
+      case 'diff': {
+        const set = new Set(S.settings.difficulty);
+        const d = Number(v);
+        set.has(d) ? set.delete(d) : set.add(d);
+        send('settings', { settings: { difficulty: [...set] } });
+        break;
+      }
       case 'topicSource':
         send('settings', { settings: { topicSource: v } });
         break;

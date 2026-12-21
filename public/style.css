@@ -435,15 +435,29 @@ details li { margin-bottom: 4px; }
 .settings summary b::after { content: ' ▾'; font-weight: 400; }
 .settings[open] summary b::after { content: ' ▴'; }
 .settings summary .muted { font-weight: 500; }
-/* Podsumowanie ustawień: pierwsza pozycja z lewej, druga na środku, trzecia z prawej. */
-.settings-sum { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
-.settings-sum span { white-space: nowrap; }
-@media (max-width: 420px) { .settings-sum { font-size: 12px; column-gap: 6px; } }
-/* „Więcej opcji” w ustawieniach: oddzielone kreską, zwinięte domyślnie. */
-.settings .more { border-top: 2px dashed var(--line); padding-top: 10px; margin-top: 4px; }
-.settings .more summary { display: list-item; list-style: disclosure-closed inside; }
-.settings .more[open] summary { list-style: disclosure-open inside; }
-.settings .more summary b::after { content: none; }
+/* Podsumowanie ustawień: małe chipy od lewej, zawijane na telefonie. Pierwszy to tryb gry. */
+.sum-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sum-chips span { background: var(--panel); border: 2px solid var(--line); border-radius: 99px; padding: 1px 9px; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.sum-chips span.mode { background: var(--yellow); }
+/* Kafelki gotowych trybów: Klasyczna, Szybka, Własna. */
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-tile {
+  appearance: none; text-align: left; cursor: pointer; color: var(--ink);
+  background: var(--panel); border: var(--bw) solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm);
+  padding: 9px 10px 10px; min-height: 70px; display: flex; flex-direction: column; gap: 2px;
+}
+.mode-tile b { font-size: 16px; font-weight: 800; }
+.mode-tile .d { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.mode-tile.on { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: var(--shadow); }
+.mode-tile.on .d { color: var(--ink); }
+.preset-sum { margin-top: -4px; font-weight: 600; }
+.settings .group { border-top: 2px dashed var(--line); padding-top: 12px; }
+.seg4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.seg4 .btn { padding-left: 2px; padding-right: 2px; font-size: 14px; }
+.settings .hint { margin-top: -6px; }
+.cat.empty { opacity: 0.45; }
+.diff .stars { letter-spacing: -1px; }
+.warn { background: var(--yellow-2); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; }
 .slider { display: flex; flex-direction: column; gap: 6px; }
 .slider input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
 

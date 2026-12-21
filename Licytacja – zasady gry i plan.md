@@ -77,7 +77,20 @@ Na start jest tryb mieszany: gra sama zalicza odpowiedzi z listy tematu, a reszt
 - **Źródło tematów:** „baza + własne” (domyślnie), „tylko własne”, „tylko baza”. Przy „baza + własne” najpierw losowo wypadają wszystkie własne tematy (każdy raz), potem tematy z bazy. „Tylko własne” wymaga co najmniej jednego tematu, inaczej start gry pokazuje błąd.
 - **Tematy otwarte z bazy** (domyślnie włączone): pozwala wyłączyć wbudowane tematy otwarte.
 
-**Układ ustawień w lobby:** domyślne wartości mają dawać dobrą grę bez zmieniania czegokolwiek. Na wierzchu są tylko najczęściej zmieniane: koniec gry, dwa czasy i kategorie. Reszta jest schowana pod rozwijanym „Więcej opcji”, w dwóch grupach: „Zasady” (przejęcie, złote odpowiedzi, „wyjście z karty = porażka”, czas na głosowanie) i „Tematy” (źródło tematów, tematy otwarte, własne tematy). Każda opcja ma pogrubioną nazwę i jednolinijkowy opis pod spodem. Jego nagłówek wymienia opcje zmienione względem domyślnych. „Jak grać?” to krótkie punkty do przeczytania w ok. 30 sekund.
+**Układ ustawień w lobby:** domyślne wartości mają dawać dobrą grę bez zmieniania czegokolwiek. Pod nagłówkiem „Ustawienia gry” podsumowanie w postaci małych chipów od lewej (na telefonie zawijanych): tryb, długość gry i dwa czasy, a w trybie „Własna” także to, co odbiega od klasycznego. Na górze rozwiniętych ustawień są trzy kafelki gotowych trybów; każdy pokazuje liczbę rund i przybliżony czas gry dla obecnej liczby graczy:
+
+| | Klasyczna (domyślna) | Szybka |
+| --- | --- | --- |
+| Długość gry | każdy zaczyna 2× | każdy zaczyna 1× |
+| Czas na decyzję / na odpowiedź / na głosowanie | 10 s / 4 s / 10 s | 10 s / 3 s / 10 s |
+| Trudność tematów | wszystkie | łatwe i średnie |
+| Przejęcie, tematy otwarte | tak | nie (każde dokłada etap do rundy) |
+| Złote odpowiedzi | tak | tak |
+
+Przy gotowym trybie widać tylko kafelki, jedną linijkę o tym, co tryb ustawia, i kategorie (one dotyczą treści, nie tempa, więc są w każdym trybie i nie zmieniają trybu). Tryb „Własna” zaczyna od wartości ostatnio wybranego trybu i pokazuje wszystkie opcje w trzech grupach: „Gra” (długość gry, trudność tematów, dwa czasy), „Zasady” (przejęcie, złote odpowiedzi, „wyjście z karty = porażka”, czas na głosowanie) i „Tematy” (źródło tematów, tematy otwarte, własne tematy). Każda zmiana poza kategoriami przełącza na „Własną”. „Jak grać?” to krótkie punkty do przeczytania w ok. 30 sekund.
+
+- **Długość gry:** każdy zaczyna licytację 1×, 2× albo 3× (tyle samo razy każdy, więc liczba rund to wielokrotność liczby graczy), albo gra do 30 pkt.
+- **Trudność tematów:** łatwe, średnie, trudne (co najmniej jedna). Liczby przy kategoriach pokazują tematy po filtrze. Gdy kategorie i trudność nie zostawiają żadnego tematu, gra pomija filtr trudności; gdy tematów jest mniej niż rund, lobby ostrzega, że mogą się powtórzyć.
 
 ## Punktacja i koniec gry
 
@@ -90,7 +103,7 @@ Za udaną licytację dostaje się tyle punktów, ile wynosiła stawka. Nieudana 
 
 - Odpowiedzi „do sprawdzenia” liczą się w liczniku warunkowo. Po rundzie odbywa się głosowanie i dopiero wtedy jest wynik.
 - Wynik może zejść poniżej zera.
-- **Koniec gry:** domyślnie po tym, jak każdy gracz dwa razy zaczynał licytację. Opcjonalnie gra kończy się, gdy ktoś dobije do 30 punktów.
+- **Koniec gry:** domyślnie po tym, jak każdy gracz dwa razy zaczynał licytację (w trybie „Własna” 1–3 razy). Opcjonalnie gra kończy się, gdy ktoś dobije do 30 punktów.
 - Przy remisie decyduje jedna dogrywka z jednym tematem dla remisujących.
 - **Ekran wyniku rundy** mieści się na jednym ekranie telefonu: werdykt, jedna linijka „X zalicza 2 z 4”, linijka o przejęciu albo +1, od razu tabela z punktami, potem „Nie padło m.in.” (4 pozycje i „i jeszcze N”) i zwinięte listy odpowiedzi.
 - **Przebieg gry:** na ekranie końca gry rozwijana sekcja pokazuje każdą rundę: temat, kto wymieniał, ile z ilu, punkty i wszystkie odpowiedzi (zaliczone, odrzucone, złote, niesprawdzone), także z przejęcia.
