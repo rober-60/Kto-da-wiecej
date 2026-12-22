@@ -229,19 +229,22 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 
 /* ---------- temat ---------- */
 
-.topic-hero { text-align: center; padding: 28px 8px; }
-.topic-hero .name {
-  display: table;
-  font-size: 30px;
-  font-weight: 800;
-  margin: 16px auto 12px;
-  background: var(--yellow);
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 5px 5px 0 var(--ink);
-  padding: 10px 20px;
+/* Zawieszka wyjeżdża spod górnego paska, więc scena przycina to, co ponad nią. */
+.lot-stage { overflow: clip; padding: 0 12px 16px; }
+.lot { margin: 0 auto; width: 100%; max-width: 330px; transform-origin: 50% 0; animation: lot-drop 1.5s both; }
+@keyframes lot-drop {
+  0% { transform: translateY(-110%) rotate(0); animation-timing-function: cubic-bezier(.4,0,.8,1); }
+  24% { transform: translateY(0) rotate(5deg); animation-timing-function: ease-in-out; }
+  46% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
+  68% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(-1.5deg); }
 }
-.topic-hero .muted { color: var(--ink); font-weight: 700; }
+.lot-string { display: block; margin: 0 auto -15px; position: relative; z-index: 1; }
+.lot-tag { background: var(--panel); border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink); padding: 34px 18px 20px; text-align: center; }
+.lot-name { font-family: var(--font-display); font-size: 34px; line-height: 1.15; margin: 12px 0 10px; overflow-wrap: anywhere; }
+.lot-note { font-size: 14px; font-weight: 700; }
+.lot-ask { text-align: center; font-weight: 800; font-size: 20px; margin: 10px 0 12px; }
+.lot-name.long { font-size: 25px; }
 .topic-line { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .topic-line .name { font-weight: 800; font-size: 19px; }
 
@@ -322,7 +325,8 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 .answer-form { display: flex; gap: 8px; }
 .answer-form .input { font-size: 18px; }
 
-h3 { font-size: 18px; }
+/* Nagłówki sekcji pismem z logo. */
+h3, .title { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.2; }
 
 /* ---------- wynik ---------- */
 
@@ -395,7 +399,18 @@ h3 { font-size: 18px; }
 details summary { cursor: pointer; color: var(--ink); font-weight: 700; }
 details ol, details ul { padding-left: 20px; margin: 8px 0 0; }
 details li { margin-bottom: 4px; }
-.rules.extras { margin-top: 10px; padding-top: 8px; border-top: 2px dashed var(--line); padding-left: 20px; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 18px; }
+.steps li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; }
+.step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--yellow); border: var(--bw) solid var(--ink); font-family: var(--font-display); font-size: 20px; display: grid; place-items: center; }
+.steps b { display: block; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.steps p { margin: 2px 0 0; font-size: 15px; }
+.talk { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.talk span { border: 2px solid var(--ink); padding: 3px 11px; font-weight: 700; font-size: 14px; border-radius: 13px 13px 13px 2px; background: var(--panel-2); }
+.talk span:nth-child(2) { border-radius: 13px 13px 2px 13px; background: var(--yellow-2); }
+.pts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 6px; font-size: 15px; align-items: baseline; }
+.pts strong { font-size: 19px; font-weight: 900; text-align: right; }
+.rules .extras { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--line); display: grid; gap: 10px; font-size: 15px; }
+.rules .extras p { margin: 0; }
 
 /* ---------- powiadomienie ---------- */
 
@@ -656,48 +671,52 @@ kbd {
 /* ---------- młotek: koniec licytacji ---------- */
 
 .sold { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding-bottom: 10vh; }
-.gavel-scene { width: min(300px, 80vw); overflow: visible; }
 
-/* Trzy uderzenia po 0,7 s; uderzenie w 62% cyklu. */
-.gavel {
-  transform-box: view-box;
-  transform-origin: 222px 100px;
-  transform: rotate(28deg);
-  /* Po trzecim uderzeniu (1,834 s) młotek zostaje na podstawce. */
-  animation:
-    gavel-strike 0.7s cubic-bezier(0.5, 0, 0.75, 0) 3 both,
-    gavel-rest 0.2s linear 1.834s forwards;
-}
-@keyframes gavel-rest {
-  from, to { transform: rotate(0deg); }
-}
+/* Jedna oś czasu 2,6 s (T.sold). Trafienia: 0,434 s, 1,134 s i 1,834 s, tak jak dźwięki w sounds(). */
+/* Powiększone „Sprzedane!” i konfetti nie mogą na chwilę włączać pasków przewijania. */
+.gavel-hit { overflow: clip; overflow-clip-margin: 14px; animation: sold-shake .34s linear 1.834s; }
+.gavel-scene { margin-top: 34px; width: min(300px, 80vw); overflow: visible; }
+.gavel { transform-box: view-box; transform-origin: 222px 100px; animation: gavel-strike 2.6s linear both; }
 @keyframes gavel-strike {
-  0% { transform: rotate(28deg); }
-  40% { transform: rotate(40deg); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6); }
-  62% { transform: rotate(0deg); animation-timing-function: ease-out; }
-  74% { transform: rotate(7deg); }
-  100% { transform: rotate(28deg); }
+  0% { transform: rotate(22deg); animation-timing-function: ease-out; }
+  10% { transform: rotate(36deg); animation-timing-function: cubic-bezier(.7,0,1,.7); }
+  16.7% { transform: rotate(0); animation-timing-function: ease-out; }
+  20% { transform: rotate(7deg); animation-timing-function: ease-in-out; }
+  36% { transform: rotate(42deg); animation-timing-function: cubic-bezier(.7,0,1,.7); }
+  43.6% { transform: rotate(0); animation-timing-function: ease-out; }
+  47% { transform: rotate(8deg); animation-timing-function: cubic-bezier(.3,0,.3,1); }
+  63% { transform: rotate(46deg); animation-timing-function: cubic-bezier(.8,0,1,.6); }
+  70.5% { transform: rotate(0); animation-timing-function: ease-out; }
+  75% { transform: rotate(13deg); animation-timing-function: ease-in; }
+  80% { transform: rotate(0); animation-timing-function: ease-out; }
+  82.5% { transform: rotate(3deg); animation-timing-function: ease-in; }
+  85%, 100% { transform: rotate(0); }
 }
-.gavel-block { animation: block-thud 0.7s linear 3; }
-@keyframes block-thud {
-  0%, 61% { transform: none; }
-  64% { transform: translateY(2px); }
-  70%, 100% { transform: none; }
+.gavel-block { transform-box: fill-box; transform-origin: 50% 100%; animation: gavel-squash 2.6s linear both; }
+@keyframes gavel-squash {
+  0%, 16.6% { transform: none; } 17.8% { transform: scale(1.04, .84); } 21% { transform: none; }
+  43.5% { transform: none; } 44.7% { transform: scale(1.05, .8); } 48% { transform: none; }
+  70.4% { transform: none; } 71.8% { transform: scale(1.12, .6); } 75% { transform: scale(.97, 1.08); } 78%, 100% { transform: none; }
 }
-.gavel-ring {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ring 0.7s linear 3;
+.gavel-rays { transform-box: view-box; transform-origin: 70px 131px; opacity: 0; animation: gavel-rays .32s ease-out forwards; }
+.gavel-rays.r1 { animation-delay: .434s; --s: .75; } .gavel-rays.r2 { animation-delay: 1.134s; --s: 1; } .gavel-rays.r3 { animation-delay: 1.834s; animation-duration: .5s; --s: 1.6; }
+@keyframes gavel-rays { 0% { opacity: 1; transform: scale(calc(var(--s) * .45)); } 60% { opacity: 1; } 100% { opacity: 0; transform: scale(var(--s)); } }
+.gavel-bit { transform-box: fill-box; transform-origin: center; opacity: 0; animation: gavel-bit .75s 1.834s forwards; }
+@keyframes gavel-bit {
+  0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.1,.7,.4,1); }
+  45% { opacity: 1; transform: translate(calc(var(--x) * .65), var(--y)) rotate(160deg); animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+  99% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), 90px) rotate(360deg); }
 }
-@keyframes ring {
-  0%, 61% { opacity: 0; transform: scale(0.4); }
-  63% { opacity: 0.9; transform: scale(0.5); }
-  100% { opacity: 0; transform: scale(1.7); }
-}
+@keyframes sold-shake { 0%,100% { transform: none; } 15% { transform: translate(0,7px); } 35% { transform: translate(-4px,-4px); } 55% { transform: translate(3px,3px); } 78% { transform: translate(-1px,-2px); } }
+.sold-calls { position: relative; width: 100%; height: 132px; margin-top: 10px; }
+.call { position: absolute; inset: 8px 0 auto; font-family: var(--font-display); font-size: 27px; opacity: 0; }
+.call.c1 { animation: call-say .7s .434s both; }
+.call.c2 { font-size: 32px; animation: call-say .7s 1.134s both; }
+@keyframes call-say { 0% { opacity: 0; transform: translateY(10px) rotate(-2deg); } 14%, 88% { opacity: 1; transform: rotate(-2deg); } 100% { opacity: 0; transform: rotate(-2deg); } }
+.sold-done { position: absolute; inset: 0 0 auto; font-family: var(--font-display); font-size: min(50px, 12.5vw); line-height: 1.15; animation: sold-slam .24s 1.834s cubic-bezier(.3,0,.4,1.5) both; }
+@keyframes sold-slam { from { opacity: 0; transform: scale(2.3) rotate(5deg); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(-4deg); } }
+.sold-who { position: absolute; left: 50%; top: 82px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--panel); border: var(--bw) solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 5px 14px; font-weight: 800; font-size: 18px; animation: sold-who .25s 2.05s ease-out both; }
+@keyframes sold-who { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 .steal-title { font-family: var(--font-display); font-size: 56px; line-height: 1.15; color: var(--yellow); animation: steal-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 .steal-who { font-size: 20px; font-weight: 700; animation: call-in 0.3s ease-out 0.35s both; }
@@ -709,18 +728,14 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .steal-title, .steal-who, .steal-intro .muted { animation: none; }
 }
-.sold-calls { min-height: 104px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.call { opacity: 0; font-weight: 800; font-size: 18px; color: var(--ink); animation: call-in 0.25s ease-out both; }
-.call.c1 { animation-delay: 0.43s; }
-.call.c2 { animation-delay: 1.13s; }
-.call.c3 { animation-delay: 1.83s; font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1.2; color: var(--yellow); }
 @keyframes call-in {
   from { opacity: 0; transform: scale(1.4); }
   to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gavel, .gavel-block, .gavel-ring { animation: none; }
-  .gavel { transform: rotate(0deg); }
-  .call { animation: none; opacity: 1; }
+  .gavel-hit, .gavel, .gavel-block, .sold-done, .sold-who, .lot { animation: none; }
+  .sold-done { transform: rotate(-4deg); }
+  .sold-who { transform: translateX(-50%); }
+  .gavel-rays, .gavel-bit, .call { display: none; }
 }

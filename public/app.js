@@ -369,7 +369,7 @@
           .join(' · ')}. Zmienisz to w trybie „Własna”.</div>`;
     return `
       <details class="card settings" ${detailsAttrs('settings')}>
-        <summary><b>Ustawienia gry</b><div class="sum-chips">${settingsChips()}</div></summary>
+        <summary><b class="title">Ustawienia gry</b><div class="sum-chips">${settingsChips()}</div></summary>
         <div class="stack" style="margin-top:14px">
           <div class="modes">${['klasyczna', 'szybka', 'wlasna'].map(presetTile).join('')}</div>
           ${presetSum}
@@ -474,26 +474,38 @@
       </div>`;
   }
 
-  const rules = () => `
-    <details class="card" ${detailsAttrs('rules')}>
-      <summary>Jak grać?</summary>
-      <ol class="rules">
-        <li><b>Temat</b>, np. „Państwa Europy”.</li>
-        <li><b>Licytacja:</b> ile z tego wymienisz? Podbijasz albo pasujesz (${times().turn} s).</li>
-        <li><b>Wymienianie:</b> kto dał najwięcej, wpisuje: ${baseSecs()} s + ${times().answerPerItem} s za pozycję. Inni mogą zakwestionować odpowiedź, wtedy decyduje głosowanie.</li>
-        <li><b>Punkty:</b> udało się → +stawka, wtopa → −połowa stawki.</li>
+  /** Instrukcja na przykładzie stawki 6; czas i dopiski na dole zależą od ustawień pokoju. */
+  const RULES_BID = 6;
+  const sekundy = (n) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'sekundy' : 'sekund');
+  const rules = () => {
+    const secs = secsFor(RULES_BID);
+    const st = S?.settings;
+    const step = (n, title, body) => `<li><span class="step-num">${n}</span><div><b>${title}</b>${body}</div></li>`;
+    return `
+    <details class="card rules" ${detailsAttrs('rules')}>
+      <summary><span class="title">Jak grać?</span></summary>
+      <ol class="steps">
+        ${step(1, 'Wypada temat', '<p>Na przykład państwa Europy.</p>')}
+        ${step(2, 'Licytujecie, ile wymienicie', '<div class="talk"><span>Dam cztery!</span><span>A ja sześć!</span></div>')}
+        ${step(3, 'Kto dał najwięcej, wpisuje', `<p>Przy stawce ${RULES_BID} masz na to ${secs} ${sekundy(secs)}. Gdy odpowiedź budzi wątpliwości, głosuje reszta graczy.</p>`)}
+        ${step(
+          4,
+          'Wpadają punkty',
+          `<div class="pts"><strong class="delta pos">+${RULES_BID}</strong><span>masz wszystkie sześć</span>
+           <strong class="delta neg">−${RULES_BID / 2}</strong><span>zabrakło choćby jednej</span></div>`,
+        )}
       </ol>
-      <ul class="rules extras">
+      <div class="extras">
         ${
-          S?.settings?.steal === false
-            ? '<li><b>Po wtopie</b> drugi w licytacji dostaje +1.</li>'
-            : '<li><b>Przejęcie:</b> po wtopie drugi w licytacji może dokończyć. Uda się → +połowa stawki, nie → +1.</li>'
+          st?.steal === false
+            ? '<p>Nie udało się? Osoba z drugą stawką dostaje 1 punkt.</p>'
+            : '<p>Nie udało się? Osoba z drugą stawką może dokończyć i zgarnąć połowę punktów. Za nieudaną próbę też jest 1 punkt.</p>'
         }
-        ${S?.settings?.golden === false ? '' : '<li><b>Złote odpowiedzi:</b> mało oczywiste pozycje dają +1 ekstra, nawet przy wtopie.</li>'}
-        ${S?.settings?.openTopics === false && !S?.settings?.customTopics?.length ? '' : '<li><b>Temat otwarty:</b> nie ma listy, każdą odpowiedź zatwierdza głosowanie.</li>'}
-      </ul>
-      <p class="small muted">Gra dla 2–10 osób.</p>
+        ${st?.golden === false ? '' : '<p>Za nieoczywiste, <b>złote odpowiedzi</b> jest dodatkowy punkt.</p>'}
+        ${st?.openTopics === false && !st?.customTopics?.length ? '' : '<p>W <b>tematach otwartych</b> nie ma listy odpowiedzi, o wszystkim decydujecie głosowaniem.</p>'}
+      </div>
     </details>`;
+  };
 
   // ---------- ekrany ----------
 
@@ -689,7 +701,7 @@
       })
       .join('');
     return `<details class="card history" ${detailsAttrs('history')}>
-        <summary><b>Przebieg gry</b> <span class="muted small">(${list.length} ${list.length === 1 ? 'runda' : list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 12 || list.length % 100 > 14) ? 'rundy' : 'rund'})</span></summary>
+        <summary><span class="title">Przebieg gry</span> <span class="muted small">(${list.length} ${list.length === 1 ? 'runda' : list.length % 10 >= 2 && list.length % 10 <= 4 && (list.length % 100 < 12 || list.length % 100 > 14) ? 'rundy' : 'rund'})</span></summary>
         <div class="stack" style="margin-top:10px">${rounds}</div>
       </details>`;
   }
@@ -735,22 +747,36 @@
       <div id="goBottom" class="go-bottom">${gameoverBottom()}</div>`;
   }
 
-  function renderTopic() {
+  const LEVELS = ['łatwy temat', 'średni temat', 'trudny temat'];
+
+  /** Temat zjeżdża na sznurku jak zawieszka z aukcji. Ekran budujemy raz, żeby zmiana stanu nie wznawiała animacji. */
+  function renderTopic(rebuild) {
     const r = S.round;
     const t = r.topic;
-    app.innerHTML = `
-      ${topbar()}
-      <div class="topic-hero">
-        <span class="chip">${esc(t.kategoria)}${t.otwarty ? '' : ` · ${'●'.repeat(t.trudnosc)}${'○'.repeat(3 - t.trudnosc)}`}</span>
-        <div class="name">${esc(t.nazwa)}</div>
-        ${t.otwarty ? '<div class="open-label">temat otwarty – decyduje głosowanie</div>' : ''}
-        <div class="muted">Ile z tego wymienisz?</div>
-      </div>
-      ${timer()}
-      <div class="spacer"></div>
-      <p class="center muted">${r.tiebreak ? `Dogrywka dla: ${r.eligible.map(nick).join(', ')}. ` : ''}Licytację zaczyna <b>${nick(r.starterId)}</b>.</p>
+    const bottom = `
+      <p class="center">${r.tiebreak ? `Dogrywka dla: ${r.eligible.map(nick).join(', ')}. ` : ''}Zaczyna <b>${nick(r.starterId)}</b></p>
       <div class="spacer"></div>
       ${scoreboard()}`;
+    if (!rebuild && document.getElementById('topicBottom')) {
+      refreshTopbar();
+      document.getElementById('topicBottom').innerHTML = bottom;
+      return;
+    }
+    app.innerHTML = `
+      ${topbar()}
+      <div class="lot-stage"><div class="lot">
+        <svg class="lot-string" width="60" height="66" viewBox="0 0 60 66" aria-hidden="true">
+          <path d="M30 0V50" stroke="#141414" stroke-width="3.5"/><circle cx="30" cy="54" r="8" fill="#74c2f7" stroke="#141414" stroke-width="3.5"/></svg>
+        <div class="lot-tag">
+          <span class="chip">${esc(t.kategoria)}</span>
+          <div class="lot-name ${t.nazwa.length > 28 ? 'long' : ''}">${esc(t.nazwa)}</div>
+          <div class="lot-note">${t.otwarty ? 'temat otwarty, decyduje głosowanie' : LEVELS[t.trudnosc - 1]}</div>
+        </div>
+      </div></div>
+      <div class="lot-ask">Ile z tego wymienisz?</div>
+      ${timer()}
+      <div class="spacer"></div>
+      <div id="topicBottom">${bottom}</div>`;
   }
 
   function renderBidding() {
@@ -848,34 +874,41 @@
       <polygon points="${d}" fill="#ffe81a" stroke="#141414" stroke-width="4" stroke-linejoin="round"/></svg>`;
   })();
 
+  // Kreski przy uderzeniu i konfetti po trzecim: punkt trafienia to (70, 131).
+  const GAVEL_RAYS = [-168, -150, -128, -52, -30, -12]
+    .map((deg) => {
+      const c = Math.cos((deg * Math.PI) / 180);
+      const q = Math.sin((deg * Math.PI) / 180);
+      return `<line x1="${70 + c * 52}" y1="${131 + q * 34}" x2="${70 + c * 78}" y2="${131 + q * 56}"/>`;
+    })
+    .join('');
+  const GAVEL_BITS = [[-105, -70], [-72, -105], [-38, -80], [34, -95], [66, -65], [98, -90]]
+    .map(
+      ([x, y], i) =>
+        `<rect class="gavel-bit" style="--x:${x}px;--y:${y}px" x="${64 + i * 2}" y="124" width="${i % 2 ? 9 : 12}" height="${i % 2 ? 9 : 7}" rx="2" fill="${i % 2 ? '#fff' : '#ffe81a'}" stroke="#141414" stroke-width="2.5"/>`,
+    )
+    .join('');
+  const GAVEL_SHAPE = `<rect x="84" y="93" width="142" height="14" rx="7"/><rect x="50" y="72" width="40" height="56" rx="6"/><rect x="44" y="68" width="52" height="15" rx="6"/><rect x="44" y="117" width="52" height="15" rx="6"/>`;
   const GAVEL_SVG = `
-    <svg class="gavel-scene" viewBox="0 0 240 170" aria-hidden="true">
-      <ellipse class="gavel-ring" cx="70" cy="136" rx="46" ry="9"/>
-      <g class="gavel-block">
-        <rect x="20" y="149" width="108" height="12" rx="5" fill="#141414"/>
-        <rect x="24" y="131" width="92" height="16" rx="5" fill="#ffe81a" stroke="#141414" stroke-width="3"/>
-        <rect x="16" y="145" width="108" height="12" rx="5" fill="#ffe81a" stroke="#141414" stroke-width="3"/>
-      </g>
-      <g class="gavel">
-        <g stroke="#141414" stroke-width="3" stroke-linejoin="round" fill="#ffe81a">
-          <rect x="88" y="94" width="137" height="12" rx="6"/>
-          <rect x="50" y="70" width="40" height="60" rx="9"/>
-          <rect x="46" y="76" width="48" height="10" rx="5"/>
-          <rect x="46" y="114" width="48" height="10" rx="5"/>
-        </g>
-      </g>
-    </svg>`;
+    <svg class="gavel-scene" viewBox="0 -40 240 210" aria-hidden="true">
+    <g class="gavel-block" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"><rect x="10" y="150" width="124" height="16" rx="6" fill="#141414"/><rect x="24" y="133" width="92" height="15" rx="5" fill="#fff"/><rect x="8" y="146" width="124" height="15" rx="6" fill="#ffe81a"/></g>
+    ${['r1','r2','r3'].map((r) => `<g class="gavel-rays ${r}" stroke="#141414" stroke-width="5" stroke-linecap="round">${GAVEL_RAYS}</g>`).join('')}
+    <g class="gavel" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"><g transform="translate(4 -1)" fill="#141414">${GAVEL_SHAPE}</g><g fill="#ffe81a">${GAVEL_SHAPE}<rect x="186" y="93" width="40" height="14" rx="7" fill="#141414"/></g>
+      <path d="M59 90v20M96 98h74" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+    ${GAVEL_BITS}</svg>`;
 
   function renderSold() {
+    const r = S.round;
     app.innerHTML = `
       ${topbar()}
       ${topicLine()}
-      <div class="sold">
+      <div class="sold gavel-hit">
         ${GAVEL_SVG}
         <div class="sold-calls">
           <div class="call c1">Po raz pierwszy…</div>
           <div class="call c2">Po raz drugi…</div>
-          <div class="call c3 outlined">Sprzedane!</div>
+          <div class="sold-done outlined">Sprzedane!</div>
+          <div class="sold-who">${r.answererId === me ? `Wymieniasz ${r.target}` : `${nick(r.answererId)} wymienia ${r.target}`}</div>
         </div>
       </div>`;
   }
@@ -1168,7 +1201,7 @@
         renderGameover(rebuild);
         break;
       case 'topic':
-        renderTopic();
+        renderTopic(rebuild);
         break;
       case 'bidding':
         renderBidding();
