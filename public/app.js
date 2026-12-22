@@ -765,11 +765,11 @@
     app.innerHTML = `
       ${topbar()}
       <div class="lot-stage"><div class="lot">
-        <svg class="lot-string" width="60" height="66" viewBox="0 0 60 66" aria-hidden="true">
-          <path d="M30 0V50" stroke="#141414" stroke-width="3.5"/><circle cx="30" cy="54" r="8" fill="#74c2f7" stroke="#141414" stroke-width="3.5"/></svg>
+        <svg class="lot-string" width="60" height="96" viewBox="0 0 60 96" aria-hidden="true">
+          <path d="M30 -900V80" stroke="#141414" stroke-width="3.5"/><circle cx="30" cy="84" r="8" fill="#74c2f7" stroke="#141414" stroke-width="3.5"/></svg>
         <div class="lot-tag">
           <span class="chip">${esc(t.kategoria)}</span>
-          <div class="lot-name ${t.nazwa.length > 28 ? 'long' : ''}">${esc(t.nazwa)}</div>
+          <div class="lot-name ${t.nazwa.length > 28 || t.nazwa.split(/\s+/).some((w) => w.length > 11) ? 'long' : ''}">${esc(t.nazwa)}</div>
           <div class="lot-note">${t.otwarty ? 'temat otwarty, decyduje głosowanie' : LEVELS[t.trudnosc - 1]}</div>
         </div>
       </div></div>
