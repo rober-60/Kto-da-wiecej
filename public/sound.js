@@ -192,22 +192,24 @@
       <div class="card prefs-card">
         <div class="row"><h3 class="grow">Ustawienia</h3>
           <button class="btn small ghost" data-close aria-label="Zamknij">✕</button></div>
-        <label class="opt"><input type="checkbox" id="pSound" ${prefs.sound ? 'checked' : ''}> Dźwięki</label>
+        <label class="opt"><input type="checkbox" id="pSound" ${prefs.sound ? 'checked' : ''}><span class="opt-text"><b>Dźwięki</b></span></label>
         <div class="slider">
-          <div class="row"><span class="grow">Głośność</span><b id="pVolumeOut">${vol}%</b></div>
-          <input type="range" id="pVolume" min="0" max="100" step="5" value="${vol}" ${prefs.sound ? '' : 'disabled'}>
+          <div class="row"><span class="grow">Głośność</span><b class="val" id="pVolumeOut">${vol}%</b></div>
+          <input class="range" type="range" id="pVolume" aria-label="Głośność" min="0" max="100" step="5" value="${vol}" style="--p:${vol}%" ${prefs.sound ? '' : 'disabled'}>
         </div>
         <button class="btn small" data-test>Zagraj dźwięk próbny</button>
-        ${
+        <div class="group">${
           canVibrate
-            ? `<label class="opt"><input type="checkbox" id="pVibrate" ${prefs.vibrate ? 'checked' : ''}> Wibracje
-                 <span class="muted small">(np. gdy przychodzi twoja kolej)</span></label>`
-            : '<p class="muted small">Ta przeglądarka nie obsługuje wibracji.</p>'
-        }
-        <div class="kbd-hint prefs-keys">
-          <div class="muted small">Skróty klawiszowe w licytacji</div>
-          <div class="small"><kbd>Spacja</kbd>, <kbd>↑</kbd> lub <kbd>Enter</kbd> – najniższa możliwa stawka</div>
-          <div class="small"><kbd>P</kbd> lub <kbd>↓</kbd> – pas</div>
+            ? `<label class="opt"><input type="checkbox" id="pVibrate" ${prefs.vibrate ? 'checked' : ''}>
+                 <span class="opt-text"><b>Wibracje</b><span class="muted small">Na przykład gdy przychodzi twoja kolej.</span></span></label>`
+            : '<span class="muted small">Ta przeglądarka nie obsługuje wibracji.</span>'
+        }</div>
+        <div class="kbd-hint group">
+          <div class="opt-group">Klawisze w licytacji</div>
+          <div class="keys">
+            <span><kbd>Spacja</kbd> <kbd>↑</kbd> <kbd>Enter</kbd></span><span>najniższa możliwa stawka</span>
+            <span><kbd>P</kbd> <kbd>↓</kbd></span><span>pas</span>
+          </div>
         </div>
         <p class="muted small">Ustawienia są zapisane na tym urządzeniu.</p>
         <button class="btn primary" data-close>Gotowe</button>

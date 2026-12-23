@@ -473,7 +473,8 @@ details li { margin-bottom: 4px; }
 .mode-tile.on { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: var(--shadow); }
 .mode-tile.on .d { color: var(--ink); }
 .preset-sum { margin-top: -4px; font-weight: 600; }
-.settings .group { border-top: 2px dashed var(--line); padding-top: 12px; }
+/* Cienka linia między grupami opcji (ustawienia gry i panel pod trybikiem). */
+.group { border-top: 1.5px solid #b9cbd9; padding-top: 14px; }
 .seg4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .seg4 .btn { padding-left: 2px; padding-right: 2px; font-size: 14px; }
 .settings .hint { margin-top: -6px; }
@@ -481,7 +482,15 @@ details li { margin-bottom: 4px; }
 .diff .stars { letter-spacing: -1px; }
 .warn { background: var(--yellow-2); border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; }
 .slider { display: flex; flex-direction: column; gap: 6px; }
-.slider input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
+input.range[type="range"] { appearance: none; display: block; width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 12px; border: 2px solid var(--line); border-radius: 99px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6eef4 var(--p)); }
+.range::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: var(--panel); border: 2.5px solid var(--line); }
+.range::-moz-range-track { height: 8px; border: 2px solid var(--line); border-radius: 99px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6eef4 var(--p)); }
+.range::-moz-range-thumb { width: 21px; height: 21px; border-radius: 50%; background: var(--panel); border: 2.5px solid var(--line); }
+.range:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 99px; }
+.range:disabled { opacity: .4; cursor: default; }
+/* Wartość suwaka w żółtej ramce. */
+.val { flex: none; min-width: 52px; text-align: center; background: var(--yellow); border: 2px solid var(--line); border-radius: 99px; padding: 1px 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* ---------- wyzwanie dnia ---------- */
 
@@ -596,7 +605,6 @@ details li { margin-bottom: 4px; }
 :root { --zoom: 1; }
 .deco { display: none; }
 .kbd-hint { display: none; }
-.prefs-keys > div + div { margin-top: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .kbd-hint { display: block; }
 }
@@ -673,8 +681,7 @@ kbd {
 }
 #prefs.open { display: flex; }
 .prefs-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
-.prefs-card .opt input { accent-color: var(--ink); }
-.prefs-card input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin-top: 10px; font-size: 14px; align-items: center; }
 
 /* ---------- młotek: koniec licytacji ---------- */
 

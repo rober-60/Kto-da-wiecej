@@ -19,6 +19,11 @@
   let offset = 0; // różnica zegara serwer - klient
   let view = ''; // klucz aktualnie zbudowanego ekranu
   let lastAnswerId = -1;
+  // Żółte wypełnienie suwaka idzie za palcem (dotyczy też panelu pod trybikiem).
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.classList?.contains('range')) t.style.setProperty('--p', `${((t.value - t.min) / (t.max - t.min)) * 100}%`);
+  });
   let dragging = false; // gospodarz przeciąga suwak w lobby
   let topicDraft = ''; // wpisywany własny temat: przetrwa przerysowanie lobby
 
@@ -278,8 +283,8 @@
     const v = times()[key];
     return `
       <div class="slider">
-        <div class="row"><span>${label}</span><span class="grow"></span><b data-out="${key}">${v} s</b></div>
-        <input type="range" min="${r.min}" max="${r.max}" step="${r.step}" value="${v}" data-time="${key}">
+        <div class="row"><span>${label}</span><span class="grow"></span><b class="val" data-out="${key}">${v} s</b></div>
+        <input class="range" type="range" min="${r.min}" max="${r.max}" step="${r.step}" value="${v}" data-time="${key}" aria-label="${label}" style="--p:${((v - r.min) / (r.max - r.min)) * 100}%">
         <div class="muted small" data-hint="${key}">${hint}</div>
       </div>`;
   }

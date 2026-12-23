@@ -80,7 +80,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - Sounds are synthesized with Web Audio, with no audio files. The audio context unlocks on the first tap.
   - `app.js` plays them from state diffs in `sounds(prev, next)`. An answer turning golden plays `gold` and flashes once (`shine()` remembers which answers already flashed, since lists are re-rendered). The 3 s countdown tick comes from `tick()`.
   - The gear button (`data-act="prefs"`) opens a per-device panel: sound on/off, volume and vibration. It is stored in `localStorage` under `lic.prefs`.
-  - These are personal settings, separate from the host's game settings.
+  - These are personal settings, separate from the host's game settings, but the panel uses the same parts: `.opt` checkboxes, `.range` sliders (yellow fill driven by the `--p` variable, updated by one `input` listener in `app.js`), the value in a yellow `.val` pill, and a thin line between groups (`.group`).
 - **Desktop:** the layout is mobile-first, a single column at most 560 px wide.
   - At ≥1000 px width, `public/deco.js` draws decorative stickers in the side margins (`.deco`, hidden on phones).
   - At the same width the `.topbar` is fixed across the whole window (room code in the top-left corner; pause, gear and "Wyjdź" in the top-right), and the home screen gear (`.home-top`) is fixed in the top-right corner. The lobby then shows the title "Kto Da Więcej" in one line at the very top, between the corners of the bar, which has no background there (`.lobby-logo`, desktop only).
