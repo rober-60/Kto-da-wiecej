@@ -452,7 +452,9 @@ details li { margin-bottom: 4px; }
   z-index: 20;
 }
 
-.settings summary { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+/* Klika się tylko napis ze strzałką (patrz obsługa kliknięć w app.js); zapas wokół niego jest dla palca. */
+.settings summary { list-style: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; cursor: default; }
+.settings summary .title { cursor: pointer; padding: 8px; margin: -8px; }
 .settings summary::-webkit-details-marker { display: none; }
 .settings summary b::after { content: ' ▾'; font-weight: 400; }
 .settings[open] summary b::after { content: ' ▴'; }

@@ -1483,6 +1483,8 @@
   // ---------- kliknięcia ----------
 
   app.addEventListener('click', (e) => {
+    // Ustawienia gry zwija tylko napis ze strzałką, nie chipy ani puste miejsce obok (detail 0 = klawiatura).
+    if (e.detail && e.target.closest('.settings > summary') && !e.target.closest('.title')) e.preventDefault();
     const b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
     const v = b.dataset.v;
