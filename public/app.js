@@ -575,7 +575,7 @@
         <div class="lobby-logo logo-text outlined">Kto Da Więcej</div>
         <div class="card stack center">
           <div class="muted small">Kod pokoju</div>
-          <div class="room-code">${esc(S.code)}</div>
+          <div class="room-code outlined">${esc(S.code)}</div>
           <div class="row">
             <input class="input small" readonly value="${esc(link)}" id="link">
             <button class="btn" data-act="copy">Kopiuj</button>

@@ -195,7 +195,7 @@
         <label class="opt"><input type="checkbox" id="pSound" ${prefs.sound ? 'checked' : ''}><span class="opt-text"><b>Dźwięki</b></span></label>
         <div class="slider">
           <div class="row"><span class="grow">Głośność</span><b class="val" id="pVolumeOut">${vol}%</b></div>
-          <input class="range" type="range" id="pVolume" aria-label="Głośność" min="0" max="100" step="5" value="${vol}" style="--p:${vol}%" ${prefs.sound ? '' : 'disabled'}>
+          <input class="range" type="range" id="pVolume" aria-label="Głośność" min="0" max="100" step="1" value="${vol}" style="--p:${vol}%" ${prefs.sound ? '' : 'disabled'}>
         </div>
         <button class="btn small" data-test>Zagraj dźwięk próbny</button>
         <div class="group">${

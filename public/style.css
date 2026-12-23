@@ -416,7 +416,7 @@ details li { margin-bottom: 4px; }
 .talk span:nth-child(2) { border-radius: 13px 13px 2px 13px; background: var(--yellow-2); }
 .pts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin-top: 6px; font-size: 15px; align-items: baseline; }
 .pts strong { font-size: 19px; font-weight: 900; text-align: right; }
-.rules .extras { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--line); display: grid; gap: 10px; font-size: 15px; }
+.rules .extras { margin-top: 18px; padding-top: 14px; border-top: 1.5px solid #b9cbd9; display: grid; gap: 10px; font-size: 15px; }
 .rules .extras p { margin: 0; }
 
 /* ---------- powiadomienie ---------- */

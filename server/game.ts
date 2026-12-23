@@ -151,9 +151,9 @@ export const CUSTOM_TOPIC_LEN = { min: 3, max: 60 };
 
 /** Zakresy suwaków. `def` to wartość domyślna z planu gry. */
 export const TIME_RANGES: Record<keyof Times, { min: number; max: number; step: number; def: number }> = {
-  turn: { min: 5, max: 30, step: 5, def: 10 },
+  turn: { min: 5, max: 30, step: 1, def: 10 },
   answerPerItem: { min: 3, max: 10, step: 1, def: 4 },
-  vote: { min: 10, max: 60, step: 5, def: 10 },
+  vote: { min: 10, max: 60, step: 1, def: 10 },
 };
 export const ROUNDS_PER_PLAYER = { min: 1, max: 3 };
 

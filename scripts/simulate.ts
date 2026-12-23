@@ -73,7 +73,10 @@ try {
     check(st.settings.times.turn === 30, 'czas spoza zakresu przycięty do maksimum (30 s)');
     check(st.settings.times.vote === 10, 'czas głosowania przycięty do minimum (10 s)');
     check((await act(B, 'settings', { settings: { times: { turn: 5 } } })).error, 'czasy zmienia tylko gospodarz');
-    await act(A, 'settings', { settings: { times: { answerPerItem: 4, turn: 10 } } });
+    await act(A, 'settings', { settings: { times: { turn: 6, vote: 13 } } });
+    const fine = await until(A, (s) => s.settings.times.turn === 6);
+    check(fine.settings.times.vote === 13, 'czasy ustawia się co 1 s (6 s i 13 s)');
+    await act(A, 'settings', { settings: { times: { answerPerItem: 4, turn: 10, vote: 10 } } });
     await until(A, (s) => s.settings.times.turn === 10);
   }
   await act(A, 'start');
