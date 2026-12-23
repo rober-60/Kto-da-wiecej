@@ -22,6 +22,9 @@
   --thumb: 60px;
   --font: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  /* Pismo z logo ma dwa rozmiary: tytuł ekranu (żółty z obrysem) i nagłówek (czarny). */
+  --title: clamp(36px, 11vw, 46px);
+  --head: 24px;
 }
 
 * { box-sizing: border-box; }
@@ -262,8 +265,9 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-display);
   font-size: 66px;
-  font-weight: 900;
+  font-weight: 400;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--panel);
@@ -285,7 +289,7 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 /* ---------- wymienianie ---------- */
 
 .counter { text-align: center; padding: 6px 0 10px; }
-.counter .num { font-size: 56px; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.counter .num { font-family: var(--font-display); font-size: 56px; font-weight: 400; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .counter .num .target { color: var(--panel); }
 .counter .sub { color: var(--ink); font-weight: 700; font-size: 14px; min-height: 20px; }
 
@@ -329,12 +333,12 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; }
 .answer-form .input { font-size: 18px; }
 
 /* Nagłówki sekcji pismem z logo. */
-h3, .title { font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.2; }
+h3, .title { font-family: var(--font-display); font-weight: 400; font-size: var(--head); line-height: 1.2; }
 
 /* ---------- wynik ---------- */
 
 .verdict { text-align: center; padding: 18px 0 8px; font-weight: 700; }
-.verdict .big { font-family: var(--font-display); font-weight: 400; font-size: 42px; line-height: 1.15; margin-bottom: 8px; }
+.verdict .big { font-family: var(--font-display); font-weight: 400; font-size: var(--title); line-height: 1.15; margin-bottom: 8px; }
 .verdict.win .big { color: var(--yellow); }
 .verdict.lose .big { color: #ff6b5e; }
 .verdict .big {
@@ -483,7 +487,7 @@ details li { margin-bottom: 4px; }
 
 .daily-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; background: var(--yellow); }
 .daily-btn:active { transform: translate(2px, 2px); box-shadow: none; }
-.daily-btn-title { font-family: var(--font-display); font-size: 26px; line-height: 1.15; }
+.daily-btn-title { font-family: var(--font-display); font-weight: 400; font-size: var(--head); line-height: 1.2; }
 .daily-btn .muted { color: var(--ink); }
 .daily-rules { margin: 0; padding-left: 20px; }
 .daily-rules li { margin-bottom: 4px; }
@@ -492,7 +496,7 @@ details li { margin-bottom: 4px; }
 /* ---------- koniec gry: podium ---------- */
 
 .go-hero { position: relative; text-align: center; padding: 6px 0 4px; overflow: hidden; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
-.go-title { font-family: var(--font-display); font-size: clamp(28px, 10vw, 40px); line-height: 1.15; word-break: break-word; animation: call-in 0.4s ease-out both; }
+.go-title { font-family: var(--font-display); font-weight: 400; font-size: var(--title); line-height: 1.15; word-break: break-word; animation: call-in 0.4s ease-out both; }
 .go-sub { font-weight: 700; margin-top: 4px; }
 .podium {
   display: grid;
@@ -546,8 +550,9 @@ details li { margin-bottom: 4px; }
   border-bottom-width: 0;
   border-radius: 12px 12px 0 0;
   box-shadow: 5px 0 0 var(--ink);
+  font-family: var(--font-display);
   font-size: 44px;
-  font-weight: 900;
+  font-weight: 400;
 }
 .block .outlined { color: var(--panel); }
 .pos0 .block { height: 128px; font-size: 56px; }
@@ -716,12 +721,12 @@ kbd {
 .call.c1 { animation: call-say .7s .434s both; }
 .call.c2 { font-size: 32px; animation: call-say .7s 1.134s both; }
 @keyframes call-say { 0% { opacity: 0; transform: translateY(10px) rotate(-2deg); } 14%, 88% { opacity: 1; transform: rotate(-2deg); } 100% { opacity: 0; transform: rotate(-2deg); } }
-.sold-done { position: absolute; inset: 0 0 auto; font-family: var(--font-display); font-size: min(50px, 12.5vw); line-height: 1.15; animation: sold-slam .24s 1.834s cubic-bezier(.3,0,.4,1.5) both; }
+.sold-done { position: absolute; inset: 0 0 auto; font-family: var(--font-display); font-weight: 400; font-size: var(--title); line-height: 1.15; animation: sold-slam .24s 1.834s cubic-bezier(.3,0,.4,1.5) both; }
 @keyframes sold-slam { from { opacity: 0; transform: scale(2.3) rotate(5deg); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(-4deg); } }
 .sold-who { position: absolute; left: 50%; top: 82px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--panel); border: var(--bw) solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 5px 14px; font-weight: 800; font-size: 18px; animation: sold-who .25s 2.05s ease-out both; }
 @keyframes sold-who { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-.steal-title { font-family: var(--font-display); font-size: 56px; line-height: 1.15; color: var(--yellow); animation: steal-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.steal-title { font-family: var(--font-display); font-weight: 400; font-size: var(--title); line-height: 1.15; color: var(--yellow); animation: steal-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 .steal-who { font-size: 20px; font-weight: 700; animation: call-in 0.3s ease-out 0.35s both; }
 .steal-intro .muted { color: var(--ink); animation: call-in 0.3s ease-out 0.6s both; }
 @keyframes steal-pop {

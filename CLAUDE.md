@@ -73,7 +73,7 @@ The server is authoritative. All game state and all timers live in the server pr
   - colours live in CSS variables in `:root`, so a future theme only overrides them (e.g. `[data-theme="…"]`);
   - the logo mark, the bid "burst" and the gavel are inline SVG in `app.js` (`LOGO_MARK`, `BURST`, `GAVEL_SVG`);
   - `.outlined` gives text the logo's black outline;
-  - section headings (`h3`, `.title` in card summaries) use Shrikhand.
+  - Shrikhand has two sizes, set in `:root`: `--title` for screen titles (yellow with the black outline) and `--head` for section headings (black: `h3`, `.title`, `.daily-btn-title`). Exceptions: the logo, the topic name, the gavel calls. Big outlined digits use Shrikhand too; the room code is plain black Rubik, so it is easy to copy.
 - **Topic reveal (`renderTopic`):** the topic drops in on a string like an auction tag (`.lot`). The string runs up past the top of the window, behind the top bar and banners (`.lot-stage` has `z-index: -1`, so `#app` needs `isolation: isolate`). It is built once per `view` key; later updates refresh only the top bar and `#topicBottom`, so the animation never restarts.
 - **Gavel (`renderSold`, `.gavel-hit`):** one 2.6 s CSS timeline matching `T.sold`, with hits at 0.434, 1.134 and 1.834 s. The sound timers in `sounds()` use the same moments, so change them together. The third hit adds confetti, a shake, "Sprzedane!" and a plate with who names how many. `.gavel-hit` clips its overflow so the enlarged text never causes scrollbars. All of it respects `prefers-reduced-motion`.
 - **Sound and player settings (`public/sound.js`, loaded before `app.js`):** exposes `window.Sfx`.
