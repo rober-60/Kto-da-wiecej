@@ -11,43 +11,54 @@
   const sticker = (shapes, extra = '') =>
     `<g transform="translate(5 6)" ${SW}>${shapes(INK)}</g><g ${SW}>${shapes(YEL)}</g>${extra}`;
 
-  const text = (x, y, t, size) =>
-    `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Rubik, system-ui, sans-serif" font-weight="900" font-size="${size}" fill="${INK}">${t}</text>`;
+  // Kształty są celowo trochę krzywe, jak rysowane ręką: żadnych idealnych prostokątów i kół.
+  const text = (x, y, t, size, rot = -4) =>
+    `<text transform="translate(${x} ${y}) rotate(${rot})" text-anchor="middle" dominant-baseline="central" font-family="Shrikhand, Georgia, serif" font-size="${size}" fill="${INK}">${t}</text>`;
+  const strokes = (d, w = 3, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+  // Tabliczka: deseczka na trzonku owiniętym taśmą.
   const paddle = (label) =>
     sticker(
-      (f) => `<rect x="-9" y="30" width="18" height="78" rx="9" fill="${f}"/><rect x="-38" y="-40" width="76" height="76" rx="12" fill="${f}"/>`,
-      `<rect x="-29" y="-31" width="58" height="58" rx="7" fill="none" stroke="${INK}" stroke-width="3"/>${label ? text(0, -2, label, 38) : ''}`,
+      (f) => `<path d="M-8 30 L-10 95 Q-9 108 1 107 Q11 106 10 94 L7 30Z" fill="${f}"/>
+        <path d="M-38 -31 Q-39 -41 -28 -41 L27 -38 Q38 -38 37 -28 L40 25 Q41 36 30 36 L-28 39 Q-38 39 -38 29Z" fill="${f}"/>`,
+      `<path d="M-9 74 L-10 95 Q-9 108 1 107 Q11 106 10 94 L9 73Z" fill="#fff" ${SW}/>${strokes('M-8 85 L9 80 M-8 96 L9 91')}
+       ${strokes('M-28 -17 Q-29 -31 -17 -31 M-9 -31 L-5 -31', 4, '#fff')}${text(1, -1, label, 44)}`,
     );
 
+  // Młotek jak w logo: głowica z dwiema obręczami, trzonek zwężany ku głowicy.
   const gavel = () =>
     sticker(
-      (f) => `<rect x="10" y="-8" width="104" height="16" rx="8" fill="${f}"/>
-        <rect x="-30" y="-32" width="52" height="64" rx="11" fill="${f}"/>
-        <rect x="-35" y="-26" width="62" height="12" rx="6" fill="${f}"/>
-        <rect x="-35" y="14" width="62" height="12" rx="6" fill="${f}"/>`,
+      (f) => `<path d="M16 -6 L104 -10 Q116 -9 116 1 Q115 11 104 10 L16 7Z" fill="${f}"/>
+        <path d="M-27 -33 Q-3 -38 20 -32 Q26 0 21 33 Q-3 38 -28 32 Q-34 0 -27 -33Z" fill="${f}"/>`,
+      `<path d="M84 -9 L104 -10 Q116 -9 116 1 Q115 11 104 10 L84 9Z" fill="${INK}" ${SW}/>
+       <g fill="#fff" ${SW}><path d="M-35 -25 Q-4 -31 27 -25 L27 -14 Q-4 -20 -36 -13Z"/><path d="M-36 14 Q-4 20 27 13 L27 24 Q-4 31 -35 25Z"/></g>
+       ${strokes('M-20 -6 L-20 6 M-11 -8 L-11 1')}${strokes('M34 -1 L68 -2', 3.5, '#fff')}`,
     );
 
   const bubble = (label) =>
     sticker(
-      (f) => `<path d="M0 -30c24 0 40 13 40 30s-16 30-40 30c-5 0-10-1-14-2l-18 12 5-17c-8-6-13-14-13-23 0-17 16-30 40-30z" fill="${f}"/>`,
-      label ? text(0, 0, label, 26) : '',
+      (f) => `<path d="M-3 -31 Q26 -34 37 -17 Q46 1 33 16 Q20 30 -8 27 L-29 41 L-24 22 Q-42 12 -40 -5 Q-37 -28 -3 -31Z" fill="${f}"/>`,
+      `${strokes('M-28 -9 Q-24 -20 -11 -22', 4, '#fff')}${text(-1, -1, label, 32)}`,
     );
 
+  // Promienie różnej długości, żeby gwiazda nie wyglądała jak z szablonu.
   const burst = (label) => {
-    const pts = [];
-    for (let i = 0; i < 24; i++) {
-      const r = i % 2 ? 30 : 42;
-      const a = (Math.PI * i) / 12;
-      pts.push(`${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`);
-    }
-    return sticker((f) => `<polygon points="${pts.join(' ')}" fill="${f}"/>`, text(0, 1, label, 30));
+    const long = [46, 40, 48, 41, 44, 49, 40, 46, 42, 47, 41];
+    const pts = long.flatMap((r, i) => [[r, i / 11], [29 + (i % 3) * 2, (i + 0.5) / 11]].map(([d, t]) => `${(d * Math.cos(t * 2 * Math.PI)).toFixed(1)},${(d * Math.sin(t * 2 * Math.PI)).toFixed(1)}`));
+    return sticker((f) => `<polygon points="${pts.join(' ')}" fill="${f}"/>`, text(0, 0, label, 38, 6));
   };
 
-  const coin = () => sticker((f) => `<ellipse cx="0" cy="0" rx="20" ry="13" fill="${f}"/>`, `<path d="M-12 -2q12 -7 24 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`);
+  // Mały stosik monet, każda trochę przesunięta; jeden wspólny cień.
+  const coin = () =>
+    sticker(
+      (f) => [[3, 13], [-3, 2], [2, -9]]
+        .map(([x, y]) => `<path transform="translate(${x} ${y})" d="M-25 -2 Q-24 -13 1 -13 Q25 -12 25 -1 L25 7 Q23 18 -1 18 Q-25 17 -25 7Z" fill="${f}"/>`)
+        .join(''),
+      `<g transform="translate(2 -9)">${strokes('M-25 -1 Q-22 9 0 9 Q23 9 25 -1')}${strokes('M-11 -3 Q-1 -8 11 -4', 3.5, '#fff')}</g>`,
+    );
 
   const sparkle = (r) =>
-    `<path d="M0 ${-r}Q0 0 ${r} 0Q0 0 0 ${r}Q0 0 ${-r} 0Q0 0 0 ${-r}Z" fill="${YEL}" ${SW.replace('4', '3')}/>`;
+    `<path d="M1 ${-r * 1.25}Q2 -2 ${r} 1Q2 2 -1 ${r * 1.1}Q-2 2 ${-r * 0.9} -1Q-2 -2 1 ${-r * 1.25}Z" fill="#fff" ${SW.replace('4', '3')}/>`;
 
   // [x, y, obrót, skala, kształt]
   const LEFT = [
@@ -68,7 +79,7 @@
     [140, 540, 0, 1, burst('!')],
     [60, 640, 0, 1, coin()],
     [150, 730, -28, 0.85, gavel()],
-    [210, 850, 8, 0.9, paddle('')],
+    [205, 840, 8, 0.9, paddle('9')],
   ];
 
   const svg = (items) =>
